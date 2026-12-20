@@ -7,6 +7,7 @@ import {
   InstitutionalReveal,
   SectionHeadingBox,
 } from "@/components/MotionPrimitives";
+import { PillarSynergyDiagram } from "@/components/InstitutionalCharts";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -111,6 +112,10 @@ export default function AboutPage() {
             description="The foundation's comprehensive charitable mandate is structured across seven interconnected pillars of social development."
             accent="gold"
           />
+
+          <InstitutionalReveal>
+            <PillarSynergyDiagram />
+          </InstitutionalReveal>
 
           <div className="space-y-6">
             {ABOUT_PILLARS.map((pillar, index) => (

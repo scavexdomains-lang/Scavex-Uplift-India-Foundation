@@ -65,13 +65,23 @@ function loadRazorpayCheckoutScript(): Promise<boolean> {
 export function DonationExperience() {
   const searchParams = useSearchParams();
   const initialPurpose = searchParams.get("purpose") || undefined;
+  const initialAmountRaw = Number(searchParams.get("amount"));
+  const hasValidInitialAmount = Number.isFinite(initialAmountRaw) && initialAmountRaw >= 1;
+  const isPresetMatch = SUGGESTED_DONATION_AMOUNTS.includes(
+    initialAmountRaw as (typeof SUGGESTED_DONATION_AMOUNTS)[number]
+  );
+
   const defaultPurpose =
     DONATION_CATEGORIES.find((c) => c.title === initialPurpose)?.title ||
     DONATION_CATEGORIES[8].title;
 
   const [selectedPurpose, setSelectedPurpose] = useState<string>(defaultPurpose);
-  const [selectedPreset, setSelectedPreset] = useState<number | "custom">(1000);
-  const [customAmount, setCustomAmount] = useState<string>("1000");
+  const [selectedPreset, setSelectedPreset] = useState<number | "custom">(
+    hasValidInitialAmount ? (isPresetMatch ? initialAmountRaw : "custom") : 1000
+  );
+  const [customAmount, setCustomAmount] = useState<string>(
+    hasValidInitialAmount ? String(initialAmountRaw) : "1000"
+  );
 
   // Donor form state
   const [donorType, setDonorType] = useState<"Individual" | "Organisation">("Individual");

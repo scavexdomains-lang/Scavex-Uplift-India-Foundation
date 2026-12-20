@@ -8,6 +8,7 @@ import {
   InstitutionalReveal,
   SectionHeadingBox,
 } from "@/components/MotionPrimitives";
+import { CharterScopeChart } from "@/components/InstitutionalCharts";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -52,6 +53,13 @@ export default function CharityServicesPage() {
               </div>
             </nav>
           </HeroEntrance>
+        </div>
+      </section>
+
+      {/* Mandate Scope Visual Chart */}
+      <section className="py-12 sm:py-16 bg-[#F8F7F2] border-b border-[#123C32]/10">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+          <CharterScopeChart />
         </div>
       </section>
 

@@ -3,6 +3,7 @@ import { Manrope, Plus_Jakarta_Sans, Cormorant_Garamond, Inter } from "next/font
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { ScrollProgressBar } from "@/components/InstitutionalCharts";
 import { SITE_META } from "@/data/foundation";
 import { getOrganizationJsonLd } from "@/lib/seo";
 
@@ -73,6 +74,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
 
+        <ScrollProgressBar />
         <Header />
 
         <main id="main-content" tabIndex={-1} className="flex-1 outline-none">

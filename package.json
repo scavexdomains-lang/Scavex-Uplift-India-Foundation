@@ -7,6 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "export:html": "node scripts/export-static-html.mjs",
     "lint": "eslint",
     "typecheck": "tsc --noEmit"
   },

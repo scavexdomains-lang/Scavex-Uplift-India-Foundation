@@ -25,6 +25,11 @@ import {
   DevelopmentDomainExplorer,
   ObjectivesInteractiveExplorer,
 } from "@/components/HomeInteractiveShowcase";
+import {
+  CharterScopeChart,
+  DonorFundingShowcase,
+  PillarSynergyDiagram,
+} from "@/components/InstitutionalCharts";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -38,7 +43,7 @@ export default function HomePage() {
   return (
     <div className="bg-white text-[#252B29]">
       {/* =====================================================================
-          SECTION 01 — LUMINOUS LIGHT HERO + HIGHLIGHTED SCAVEX LOGO OPENING
+          SECTION 01 — LUMINOUS LIGHT HERO + HIGHLIGHTED SCAVEX LOGO + VISUAL COLLAGE
       ===================================================================== */}
       <section className="relative pt-28 pb-16 sm:pt-36 sm:pb-24 light-mesh-hero overflow-hidden border-b border-[#123C32]/10">
         <div
@@ -48,12 +53,12 @@ export default function HomePage() {
 
         <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
           {/* Highlighted Opening Logo Showcase Pedestal */}
-          <div className="mb-10 sm:mb-14">
+          <div className="mb-10 sm:mb-12">
             <LogoHighlightBeacon>
-              <div className="rounded-3xl bg-white/95 backdrop-blur-md border border-[#C6A052]/40 p-5 sm:p-8 logo-halo-pulse">
+              <div className="rounded-3xl bg-white/95 backdrop-blur-md border border-[#C6A052]/45 p-5 sm:p-7 logo-halo-pulse">
                 <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                   <div className="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-                    <div className="px-5 py-3.5 rounded-2xl bg-[#F8F7F2] border border-[#123C32]/12 shadow-inner">
+                    <div className="px-5 py-3 rounded-2xl bg-[#F8F7F2] border border-[#123C32]/12 shadow-inner">
                       <Image
                         src="/images/scavex-logo.webp"
                         alt="Scavex Uplift India Foundation Official Logo"
@@ -91,11 +96,11 @@ export default function HomePage() {
             </LogoHighlightBeacon>
           </div>
 
-          {/* Main Hero Split: Highlighted Headline Box + Framed Documentary Visual */}
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Main Hero Split: Highlighted Headline Box + Multi-Photo Documentary Collage */}
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <HeroEntrance delay={0.08}>
-                <div className="rounded-2xl bg-white border border-[#123C32]/12 p-6 sm:p-8 shadow-[0_12px_36px_rgba(18,60,50,0.06)] relative overflow-hidden">
+                <div className="rounded-2xl bg-white border border-[#123C32]/12 p-6 sm:p-8 shadow-[0_14px_40px_rgba(18,60,50,0.06)] relative overflow-hidden">
                   <div
                     aria-hidden="true"
                     className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#087D58] via-[#C6A052] to-[#123C32]"
@@ -125,29 +130,30 @@ export default function HomePage() {
               </HeroEntrance>
 
               <HeroEntrance delay={0.24}>
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
                   <Link
-                    href="/about"
+                    href="/funds-and-donations"
                     className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs sm:text-sm tracking-[0.08em] uppercase hover:opacity-95 transition-opacity shadow-md"
                   >
-                    <span>EXPLORE OUR MISSION</span>
+                    <span>SUPPORT OUR FOUNDATION</span>
                     <ArrowRight className="w-4 h-4 text-[#E9D8AE]" aria-hidden="true" />
                   </Link>
                   <Link
-                    href="/funds-and-donations"
+                    href="/about"
                     className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 py-3.5 rounded-xl bg-white border-2 border-[#C6A052] text-[#123C32] font-bold text-xs sm:text-sm tracking-[0.08em] uppercase hover:bg-[#FAF6EC] transition-colors shadow-sm"
                   >
-                    <span>SUPPORT OUR FOUNDATION</span>
+                    <span>EXPLORE OUR MISSION</span>
                     <ArrowUpRight className="w-4 h-4 text-[#087D58]" aria-hidden="true" />
                   </Link>
                 </div>
               </HeroEntrance>
             </div>
 
-            <HeroEntrance delay={0.2} className="lg:col-span-6">
-              <div className="relative">
-                <figure className="rounded-3xl overflow-hidden bg-white p-2.5 border border-[#123C32]/12 shadow-[0_20px_50px_rgba(18,60,50,0.10)]">
-                  <div className="relative rounded-2xl overflow-hidden h-[290px] sm:h-[400px] lg:h-[430px]">
+            {/* Right: Rich Multi-Photo Documentary Collage + Charter Metric Strip */}
+            <HeroEntrance delay={0.18} className="lg:col-span-6">
+              <div className="grid grid-cols-12 gap-3.5">
+                <figure className="col-span-12 rounded-3xl overflow-hidden bg-white p-2 border border-[#123C32]/12 shadow-lg">
+                  <div className="relative rounded-2xl overflow-hidden h-[230px] sm:h-[290px]">
                     <Image
                       src={REPRESENTATIVE_IMAGES.heroCommunity.src}
                       alt={REPRESENTATIVE_IMAGES.heroCommunity.alt}
@@ -158,15 +164,59 @@ export default function HomePage() {
                       className="object-cover"
                     />
                   </div>
-                  <figcaption className="px-3 pt-3 pb-1 text-xs text-[#252B29]/70 flex items-center justify-between gap-2">
+                  <figcaption className="px-3 pt-2.5 pb-1 text-[11px] text-[#252B29]/70 flex items-center justify-between gap-2">
                     <span>{REPRESENTATIVE_IMAGES.heroCommunity.caption}</span>
-                    <span className="text-[11px] font-bold text-[#087D58] shrink-0">
-                      7 Core Objectives
-                    </span>
+                    <span className="font-bold text-[#087D58] shrink-0">Representative Visual</span>
                   </figcaption>
                 </figure>
+
+                <div className="col-span-6 rounded-2xl overflow-hidden bg-white p-1.5 border border-[#123C32]/10 shadow-sm">
+                  <div className="relative rounded-xl overflow-hidden h-28 sm:h-36">
+                    <Image
+                      src={REPRESENTATIVE_IMAGES.educationSkills.src}
+                      alt={REPRESENTATIVE_IMAGES.educationSkills.alt}
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 24vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+
+                <div className="col-span-6 rounded-2xl overflow-hidden bg-white p-1.5 border border-[#123C32]/10 shadow-sm">
+                  <div className="relative rounded-xl overflow-hidden h-28 sm:h-36">
+                    <Image
+                      src={REPRESENTATIVE_IMAGES.environmentAgriculture.src}
+                      alt={REPRESENTATIVE_IMAGES.environmentAgriculture.alt}
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 24vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
               </div>
             </HeroEntrance>
+          </div>
+
+          {/* Factual Charter Architecture Strip (100% Real Mandate Metrics) */}
+          <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { value: "07", label: "Institutional Objective Pillars" },
+              { value: "10", label: "Charity Service Categories" },
+              { value: "79", label: "Stated Focus Initiatives" },
+              { value: "100%", label: "Server-Verified Payment & PDF Receipts" },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-2xl bg-white/90 border border-[#123C32]/10 px-5 py-4 shadow-2xs flex items-center gap-4"
+              >
+                <span className="font-display font-extrabold text-2xl sm:text-3xl text-[#087D58]">
+                  {stat.value}
+                </span>
+                <span className="text-xs sm:text-sm font-semibold text-[#123C32] leading-snug">
+                  {stat.label}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -255,57 +305,119 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          SECTION 03 — OUR CORE OBJECTIVES (Interactive 7-Pillar Light Stage)
+          SECTION 03 — CORE OBJECTIVES + INTERACTIVE SVG SYNERGY WHEEL
       ===================================================================== */}
       <section className="py-16 sm:py-24 bg-white light-institutional-grid">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <SectionHeadingBox
             eyebrow="Our Core Objectives"
             title="A Broad Vision for a Better Society"
-            description="Select any of the seven institutional objective pillars below to inspect its focus and explore the corresponding charity service initiatives."
+            description="Inspect our seven institutional objective pillars below through both interactive visual previews and our architectural synergy wheel."
             accent="gold"
           />
 
           <ObjectivesInteractiveExplorer />
+
+          <InstitutionalReveal>
+            <PillarSynergyDiagram />
+          </InstitutionalReveal>
         </div>
       </section>
 
       {/* =====================================================================
-          SECTION 04 — INTERACTIVE DEVELOPMENT FOCUS EXPLORER (Clean, Non-Dumped)
+          SECTION 04 — VISUAL CHARITABLE FOCUS + INTERACTIVE SCOPE GRAPH
       ===================================================================== */}
       <section className="py-16 sm:py-24 light-sage-wash border-y border-[#123C32]/10">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <SectionHeadingBox
-            eyebrow="Our Charitable Focus"
+            eyebrow="Our Charitable Focus & Data Scope"
             title="Working Across Multiple Areas of Social Development"
-            description="Browse our dedicated development domains—from education and sustainable agriculture to women's welfare, cricket, cultural heritage, science awareness, and humanitarian preparedness."
+            description="Explore each development domain below, inspect the visual gallery across all focus areas, and review the distribution of 79 charitable initiatives across our 10 directory categories."
             align="center"
             accent="forest"
           />
 
           <DevelopmentDomainExplorer />
 
-          {/* Clean 8-Area Quick Directory Strip */}
-          <div className="pt-4">
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-              {CHARITABLE_FOCUS_AREAS.map((area) => (
-                <Link
-                  key={area.title}
-                  href={area.href}
-                  className="p-3.5 rounded-xl bg-white/90 border border-[#123C32]/10 hover:border-[#087D58] hover:shadow-sm transition-all text-center flex flex-col items-center justify-center gap-1.5"
-                >
-                  <span className="text-xs font-bold text-[#123C32] leading-snug">
-                    {area.title}
-                  </span>
-                </Link>
+          {/* 8-Image Thematic Gallery Mosaic (All Photography Immediately Visible) */}
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <h3 className="font-display font-bold text-2xl text-[#123C32]">
+                  Thematic Visual Overview
+                </h3>
+                <p className="text-xs sm:text-sm text-[#252B29]/75">
+                  Representative documentary imagery across all eight social development themes.
+                </p>
+              </div>
+              <Link
+                href="/gallery"
+                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#087D58] hover:text-[#123C32]"
+              >
+                <span>Open Full Masonry Gallery</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {CHARITABLE_FOCUS_AREAS.map((area, idx) => (
+                <InstitutionalReveal key={area.title} delay={idx * 0.04}>
+                  <Link
+                    href={area.href}
+                    className="group block rounded-2xl overflow-hidden bg-white border border-[#123C32]/12 shadow-sm hover:shadow-lg transition-all h-full"
+                  >
+                    <div className="relative h-44 overflow-hidden bg-[#EAF0E9]">
+                      <Image
+                        src={area.image.src}
+                        alt={area.image.alt}
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="p-4 space-y-1.5">
+                      <h4 className="font-display font-bold text-base text-[#123C32] group-hover:text-[#087D58] transition-colors">
+                        {area.title}
+                      </h4>
+                      <p className="text-xs text-[#252B29]/75 leading-relaxed line-clamp-2">
+                        {area.note}
+                      </p>
+                    </div>
+                  </Link>
+                </InstitutionalReveal>
               ))}
             </div>
           </div>
+
+          {/* Interactive Mandate Scope Bar Chart */}
+          <InstitutionalReveal>
+            <CharterScopeChart />
+          </InstitutionalReveal>
         </div>
       </section>
 
       {/* =====================================================================
-          SECTION 05 — NON-PROFIT COMMITMENT & LUMINOUS FINAL CTA
+          SECTION 05 — DONOR FUNDING ACCELERATOR & OFFICIAL RECEIPT PREVIEW
+      ===================================================================== */}
+      <section className="py-16 sm:py-24 bg-[#F8F7F2] border-b border-[#123C32]/10">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <SectionHeadingBox
+            eyebrow="Support Our Mission"
+            title="Transparent Voluntary Funding & Instant Receipts"
+            description="Every voluntary contribution is processed via Razorpay with server-side signature verification and acknowledged with an official electronic PDF Donation Receipt."
+            align="center"
+            accent="gold"
+          />
+
+          <InstitutionalReveal>
+            <DonorFundingShowcase />
+          </InstitutionalReveal>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 06 — NON-PROFIT GOVERNANCE & LUMINOUS FINAL CTA
       ===================================================================== */}
       <section className="py-16 sm:py-24 bg-white">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -363,7 +475,6 @@ export default function HomePage() {
             })}
           </div>
 
-          {/* Luminous Champagne & Ivory Final CTA Card */}
           <InstitutionalReveal>
             <div className="rounded-3xl bg-gradient-to-br from-[#F8F7F2] via-white to-[#FAF6EC] border-2 border-[#C6A052]/40 p-8 sm:p-12 lg:p-14 text-center space-y-6 shadow-[0_20px_50px_rgba(18,60,50,0.06)]">
               <span className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#EAF0E9] border border-[#087D58]/20 text-xs font-bold uppercase tracking-[0.2em] text-[#087D58]">
