@@ -763,19 +763,41 @@ const homeBody = `
   <div aria-hidden="true" class="absolute inset-0 light-institutional-grid opacity-75 pointer-events-none"></div>
   <div class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8">
     <div class="mb-8 sm:mb-12">
-      <div class="rounded-3xl bg-white/95 backdrop-blur-md border border-[#C6A052]/50 p-5 sm:p-8 lg:p-9 logo-halo-pulse">
-        <div class="flex flex-col xl:flex-row items-center justify-between gap-6 lg:gap-8">
-          <div class="flex flex-col md:flex-row items-center gap-5 sm:gap-7 text-center md:text-left w-full xl:w-auto">
-            <div class="px-5 py-4 sm:px-8 sm:py-5 rounded-2xl bg-[#F8F7F2] border border-[#123C32]/12 shadow-inner shrink-0">
+      <div class="rounded-[28px] bg-white/95 backdrop-blur-md border border-[#C6A052]/55 p-4 sm:p-6 lg:p-8 shadow-[0_22px_60px_rgba(18,60,50,0.09)] relative overflow-hidden">
+        <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#123C32] via-[#C6A052] to-[#087D58]"></div>
+        <div class="grid lg:grid-cols-12 gap-5 lg:gap-7 items-stretch pt-1">
+          <div class="lg:col-span-7 rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#F8F7F2] via-white to-[#EAF0E9]/65 border-2 border-[#C6A052]/45 px-5 py-6 sm:px-8 sm:py-8 flex flex-col items-center justify-center text-center shadow-inner logo-halo-pulse relative overflow-hidden">
+            <div aria-hidden="true" class="absolute -left-10 -top-10 w-36 h-36 rounded-full bg-[#EAF0E9]/70 blur-2xl pointer-events-none"></div>
+            <div aria-hidden="true" class="absolute -right-10 -bottom-10 w-36 h-36 rounded-full bg-[#FAF6EC]/80 blur-2xl pointer-events-none"></div>
+            <div class="relative z-10 w-full flex flex-col items-center">
               <img src="/images/scavex-logo.webp" alt="Scavex Uplift India Foundation Official Logo" width="1560" height="463" fetchpriority="high" class="h-16 sm:h-24 lg:h-28 w-auto object-contain mx-auto" />
-            </div>
-            <div class="space-y-2.5 min-w-0">
-              <span class="font-brand inline-block px-4 py-2 sm:px-5 sm:py-2.5 rounded-2xl bg-gradient-to-r from-[#EAF0E9] to-[#FAF6EC] border border-[#087D58]/30 text-xs sm:text-xl lg:text-2xl font-bold uppercase text-[#123C32] leading-snug shadow-2xs">SCAVEX UPLIFT INDIA FOUNDATION</span>
-              <p class="font-editorial italic text-xl sm:text-2xl lg:text-[26px] font-semibold text-[#087D58] leading-snug">${esc(SITE_META.tagline)}</p>
+              <div aria-hidden="true" class="w-28 sm:w-40 h-[2px] my-3.5 sm:my-4 bg-gradient-to-r from-transparent via-[#C6A052] to-transparent"></div>
+              <p class="font-brand text-xs sm:text-xl lg:text-[22px] font-bold uppercase text-[#123C32] leading-snug tracking-[0.06em] sm:tracking-[0.14em]">SCAVEX UPLIFT INDIA FOUNDATION</p>
+              <p class="font-editorial italic text-xl sm:text-2xl lg:text-[28px] font-semibold text-[#087D58] mt-1.5 leading-snug">${esc(SITE_META.tagline)}</p>
             </div>
           </div>
-          <div class="flex flex-wrap justify-center xl:justify-end gap-2">
-            ${["Education", "Empowerment", "Sustainability", "Social Responsibility"].map((p) => `<span class="px-3.5 py-1.5 rounded-full bg-[#FAF6EC] border border-[#C6A052]/40 text-xs sm:text-sm font-semibold text-[#123C32]">${p}</span>`).join("")}
+
+          <div class="lg:col-span-5 grid grid-cols-1 min-[360px]:grid-cols-2 gap-3 sm:gap-3.5">
+            ${[
+              { n: "01", t: "Education", d: "Knowledge, Skill & Media Literacy", accent: "border-l-[#087D58]" },
+              { n: "02", t: "Empowerment", d: "Women Welfare & Livelihoods", accent: "border-l-[#C6A052]" },
+              { n: "03", t: "Sustainability", d: "Ecology, Climate & Agriculture", accent: "border-l-[#123C32]" },
+              { n: "04", t: "Social Responsibility", d: "Civic Care, Health & Heritage", accent: "border-l-[#087D58]" },
+            ]
+              .map(
+                (item) => `
+              <div class="rounded-2xl bg-[#F8F7F2]/90 border border-[#123C32]/12 border-l-4 ${item.accent} p-4 sm:p-5 flex flex-col justify-between gap-2 shadow-2xs hover:bg-white hover:border-[#C6A052]/60 transition-all">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-white border border-[#C6A052]/40 font-mono text-[10px] font-bold text-[#8B6821]">PILLAR ${item.n}</span>
+                  <span class="w-2 h-2 rounded-full bg-[#087D58]/70" aria-hidden="true"></span>
+                </div>
+                <div class="space-y-1">
+                  <p class="font-display font-bold text-sm sm:text-base text-[#123C32] leading-snug">${item.t}</p>
+                  <p class="text-[11px] sm:text-xs text-[#252B29]/75 leading-relaxed">${item.d}</p>
+                </div>
+              </div>`
+              )
+              .join("")}
           </div>
         </div>
       </div>
