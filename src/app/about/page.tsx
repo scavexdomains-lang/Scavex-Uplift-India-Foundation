@@ -1,13 +1,13 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Compass, ShieldCheck, Target } from "lucide-react";
-import { ABOUT_PILLARS } from "@/data/foundation";
+import { ArrowRight, Compass, ShieldCheck, Target } from "lucide-react";
 import {
   HeroEntrance,
   InstitutionalReveal,
   SectionHeadingBox,
 } from "@/components/MotionPrimitives";
 import { PillarSynergyDiagram } from "@/components/InstitutionalCharts";
+import { AboutPillarsShowcase } from "@/components/AboutPillarsShowcase";
 import { Breadcrumbs } from "@/components/NavigationChrome";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -59,11 +59,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Section 02 & 03 — Vision & Mission (Luminous Light Cards) */}
+      {/* Section 02 & 03 — Vision & Mission */}
       <section className="py-16 sm:py-24 bg-[#F8F7F2] border-b border-[#123C32]/10">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
-            {/* Vision */}
             <InstitutionalReveal>
               <div className="h-full rounded-3xl bg-white p-8 sm:p-10 border border-[#123C32]/12 shadow-sm space-y-5 relative overflow-hidden">
                 <div
@@ -85,7 +84,6 @@ export default function AboutPage() {
               </div>
             </InstitutionalReveal>
 
-            {/* Mission */}
             <InstitutionalReveal delay={0.1}>
               <div className="h-full rounded-3xl bg-gradient-to-br from-white via-[#FAF6EC] to-[#EAF0E9]/60 p-8 sm:p-10 border border-[#C6A052]/40 shadow-sm space-y-5 relative overflow-hidden">
                 <div
@@ -110,13 +108,13 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Section 04 — Our Organisational Objectives (Seven Institutional Pillars) */}
-      <section className="py-16 sm:py-24 bg-white">
+      {/* Section 04 — Visual 7-Pillar Architecture, Distribution Chart & Editorial Pillar Spreads */}
+      <section className="py-16 sm:py-24 bg-white light-institutional-grid">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <SectionHeadingBox
             eyebrow="Seven Institutional Pillars"
             title="Our Organisational Objectives"
-            description="The foundation's comprehensive charitable mandate is structured across seven interconnected pillars of social development."
+            description="Explore the foundation's comprehensive charitable mandate through our interactive radial synergy wheel, strategic charter distribution graph, and detailed visual pillar profiles."
             accent="gold"
           />
 
@@ -124,52 +122,7 @@ export default function AboutPage() {
             <PillarSynergyDiagram />
           </InstitutionalReveal>
 
-          <div className="space-y-6">
-            {ABOUT_PILLARS.map((pillar, index) => (
-              <InstitutionalReveal key={pillar.number} delay={index * 0.04}>
-                <article
-                  className={`rounded-2xl p-7 sm:p-9 border transition-all hover:shadow-md ${
-                    index % 2 === 0
-                      ? "bg-[#F8F7F2] border-[#123C32]/12"
-                      : "bg-white border-[#123C32]/15 shadow-sm"
-                  }`}
-                >
-                  <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-                    <div className="lg:col-span-5 space-y-3">
-                      <span className="inline-block font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#EAF0E9] border border-[#087D58]/20 text-[#087D58]">
-                        PILLAR {pillar.number}
-                      </span>
-                      <h3 className="font-display font-bold text-2xl text-[#123C32]">
-                        {pillar.title}
-                      </h3>
-                      <p className="text-sm sm:text-base text-[#252B29]/85 leading-relaxed">
-                        {pillar.summary}
-                      </p>
-                    </div>
-                    <div className="lg:col-span-7">
-                      <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-[#087D58] mb-3">
-                        Stated Objectives
-                      </h4>
-                      <ul className="space-y-2.5">
-                        {pillar.objectives.map((obj) => (
-                          <li
-                            key={obj}
-                            className="flex items-start gap-3 text-sm sm:text-base text-[#252B29]/85"
-                          >
-                            <CheckCircle2
-                              className="w-4 h-4 text-[#087D58] shrink-0 mt-1"
-                              aria-hidden="true"
-                            />
-                            <span>{obj}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </article>
-              </InstitutionalReveal>
-            ))}
-          </div>
+          <AboutPillarsShowcase />
         </div>
       </section>
 
