@@ -764,23 +764,13 @@ const homeBody = `
   <div class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8">
     <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       <div class="lg:col-span-6 space-y-6">
-        <div class="rounded-3xl bg-white border border-[#123C32]/12 p-5 sm:p-8 shadow-[0_16px_46px_rgba(18,60,50,0.06)] relative overflow-hidden">
-          <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#123C32] via-[#087D58] to-[#C6A052]"></div>
-          <div aria-hidden="true" class="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-[#EAF0E9]/70 blur-2xl pointer-events-none"></div>
-
-          <div class="relative z-10 space-y-5">
-            <div class="flex flex-col items-center text-center sm:items-start sm:text-left space-y-3 pb-5 border-b border-[#123C32]/10">
-              <img src="/images/scavex-logo.webp" alt="Scavex Uplift India Foundation Official Logo" width="1560" height="463" fetchpriority="high" class="h-11 sm:h-14 w-auto object-contain" />
-              <div class="space-y-1">
-                <p class="font-brand text-[11px] sm:text-sm font-bold uppercase text-[#123C32] tracking-[0.08em] sm:tracking-[0.14em] leading-snug">SCAVEX UPLIFT INDIA FOUNDATION</p>
-                <p class="font-editorial italic text-xl sm:text-2xl font-semibold text-[#087D58] leading-snug">${esc(SITE_META.tagline)}</p>
-              </div>
-              <div aria-hidden="true" class="h-[2px] w-16 bg-gradient-to-r from-[#087D58] to-[#C6A052] rounded-full"></div>
-            </div>
-
-            <h1 class="font-display font-bold text-2xl sm:text-4xl lg:text-[42px] text-[#123C32] leading-[1.15] tracking-tight">Building Opportunities. <span class="text-[#087D58]">Empowering Communities.</span> Creating Lasting Change.</h1>
-          </div>
+        <div class="rounded-2xl bg-white/95 border border-[#123C32]/12 border-l-4 border-l-[#087D58] px-5 py-4 sm:px-6 sm:py-5 shadow-[0_10px_30px_rgba(18,60,50,0.05)] inline-flex flex-col items-center text-center sm:items-start sm:text-left w-full sm:w-auto">
+          <img src="/images/scavex-logo.webp" alt="Scavex Uplift India Foundation Official Logo" width="1560" height="463" fetchpriority="high" class="h-11 sm:h-13 w-auto object-contain" />
+          <p class="font-brand mt-1.5 text-[10px] sm:text-xs font-bold uppercase text-[#123C32] tracking-[0.08em] sm:tracking-[0.14em] leading-tight">SCAVEX UPLIFT INDIA FOUNDATION</p>
+          <p class="font-editorial italic text-lg sm:text-xl font-semibold text-[#087D58] mt-0.5 leading-tight">${esc(SITE_META.tagline)}</p>
         </div>
+
+        <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-[46px] text-[#123C32] leading-[1.13] tracking-tight">Building Opportunities. <span class="text-[#087D58]">Empowering Communities.</span> Creating Lasting Change.</h1>
         <div class="space-y-3 text-[15px] sm:text-[17px] text-[#252B29]/85 leading-relaxed">
           <p><span class="font-brand text-[0.82em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span> is committed to advancing education, social welfare, environmental sustainability, community development, cultural preservation and public awareness through charitable and development-oriented initiatives.</p>
           <p class="text-[#123C32] font-medium">Our vision is to encourage informed communities, promote opportunities for individuals and support initiatives that contribute to a more sustainable, educated and empowered society.</p>
