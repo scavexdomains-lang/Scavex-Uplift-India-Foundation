@@ -1,0 +1,873 @@
+export const SITE_META = {
+  name: "Scavex Uplift India Foundation",
+  shortName: "Scavex Uplift",
+  tagline: "Empowering Communities. Transforming Lives. Building a Better Tomorrow.",
+  supportingPhrase: "Education. Empowerment. Sustainability. Social Responsibility.",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://scavexuplift.org",
+  // Only populate verified contact details if configured via official environment variables
+  verifiedEmail: process.env.NEXT_PUBLIC_VERIFIED_EMAIL || "",
+  verifiedPhone: process.env.NEXT_PUBLIC_VERIFIED_PHONE || "",
+  verifiedAddress: process.env.NEXT_PUBLIC_VERIFIED_ADDRESS || "",
+};
+
+export const MAIN_NAV_ITEMS = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Charity Services", href: "/charity-services" },
+  { label: "Funds and Donations", href: "/funds-and-donations" },
+  { label: "Join With Us", href: "/join-with-us" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Contact Us", href: "/contact-us" },
+] as const;
+
+export const REPRESENTATIVE_IMAGES = {
+  heroCommunity: {
+    src: "/images/hero-community.webp",
+    alt: "Representative documentary visual of community educators and learners collaborating outdoors",
+    caption: "Representative thematic visual — Education and community collaboration",
+    width: 1600,
+    height: 900,
+  },
+  educationSkills: {
+    src: "/images/education-skills.webp",
+    alt: "Representative visual of youth participating in vocational skill development and academic learning",
+    caption: "Representative thematic visual — Education and skill development",
+    width: 1200,
+    height: 900,
+  },
+  environmentAgriculture: {
+    src: "/images/environment-agriculture.webp",
+    alt: "Representative visual of sustainable farmland, green crops, and natural water conservation",
+    caption: "Representative thematic visual — Environmental sustainability and agriculture",
+    width: 1600,
+    height: 900,
+  },
+  womenWelfare: {
+    src: "/images/women-welfare.webp",
+    alt: "Representative visual of women collaborating in an entrepreneurship and community workshop",
+    caption: "Representative thematic visual — Women welfare and entrepreneurship awareness",
+    width: 1200,
+    height: 900,
+  },
+  cricketDevelopment: {
+    src: "/images/cricket-development.webp",
+    alt: "Representative visual of young cricketers training with coaching guidance on a grass field",
+    caption: "Representative thematic visual — Cricket coaching and sports development",
+    width: 1200,
+    height: 900,
+  },
+  culturalHeritage: {
+    src: "/images/cultural-heritage.webp",
+    alt: "Representative visual of classical Indian stone temple architecture bathed in morning sunlight",
+    caption: "Representative thematic visual — Cultural and spiritual heritage preservation",
+    width: 1200,
+    height: 900,
+  },
+  scienceInnovation: {
+    src: "/images/science-innovation.webp",
+    alt: "Representative visual of students exploring a space planetarium model and telescope",
+    caption: "Representative thematic visual — Science, innovation, and space awareness",
+    width: 1200,
+    height: 900,
+  },
+  healthcareWellbeing: {
+    src: "/images/healthcare-wellbeing.webp",
+    alt: "Representative visual of a morning community yoga and preventive health awareness session",
+    caption: "Representative thematic visual — Healthcare awareness and yoga wellbeing",
+    width: 1200,
+    height: 900,
+  },
+  humanitarianSupport: {
+    src: "/images/humanitarian-support.webp",
+    alt: "Representative visual of volunteers organizing essential community relief supplies",
+    caption: "Representative thematic visual — Community welfare and humanitarian support",
+    width: 1200,
+    height: 900,
+  },
+  aboutVision: {
+    src: "/images/about-vision.webp",
+    alt: "Representative visual of an Indian educational and community campus courtyard at dusk",
+    caption: "Representative thematic visual — Institutional vision for social progress",
+    width: 1600,
+    height: 900,
+  },
+} as const;
+
+export interface CoreObjective {
+  number: string;
+  id: string;
+  title: string;
+  summary: string;
+  image: (typeof REPRESENTATIVE_IMAGES)[keyof typeof REPRESENTATIVE_IMAGES];
+  anchor: string;
+  theme: "emerald" | "forest" | "ivory" | "sage" | "gold" | "charcoal" | "white";
+}
+
+export const CORE_OBJECTIVES: CoreObjective[] = [
+  {
+    number: "01",
+    id: "education-knowledge",
+    title: "Education and Knowledge Development",
+    summary:
+      "Promoting academic education, skill development, language learning, cinema and media education, science awareness and knowledge-sharing initiatives.",
+    image: REPRESENTATIVE_IMAGES.educationSkills,
+    anchor: "/charity-services#education-skill-development",
+    theme: "ivory",
+  },
+  {
+    number: "02",
+    id: "social-welfare",
+    title: "Social Welfare and Community Development",
+    summary:
+      "Supporting humanitarian activities, community welfare, emergency assistance, women's welfare and social awareness.",
+    image: REPRESENTATIVE_IMAGES.humanitarianSupport,
+    anchor: "/charity-services#social-welfare-humanitarian",
+    theme: "sage",
+  },
+  {
+    number: "03",
+    id: "environmental-sustainability",
+    title: "Environmental Sustainability",
+    summary:
+      "Promoting conservation of natural resources, ecological balance, climate awareness and environmental responsibility.",
+    image: REPRESENTATIVE_IMAGES.environmentAgriculture,
+    anchor: "/charity-services#environmental-sustainability",
+    theme: "forest",
+  },
+  {
+    number: "04",
+    id: "agricultural-rural",
+    title: "Agricultural and Rural Development",
+    summary:
+      "Encouraging sustainable farming, agricultural development, rural advancement and farmer awareness.",
+    image: REPRESENTATIVE_IMAGES.environmentAgriculture,
+    anchor: "/charity-services#agriculture-rural-development",
+    theme: "white",
+  },
+  {
+    number: "05",
+    id: "cultural-spiritual",
+    title: "Cultural and Spiritual Heritage",
+    summary:
+      "Supporting cultural preservation, traditional knowledge, spiritual awareness, temple-related initiatives and spiritual tourism.",
+    image: REPRESENTATIVE_IMAGES.culturalHeritage,
+    anchor: "/charity-services#cultural-spiritual-heritage",
+    theme: "gold",
+  },
+  {
+    number: "06",
+    id: "healthcare-wellbeing",
+    title: "Healthcare and Public Wellbeing",
+    summary:
+      "Promoting preventive healthcare awareness, public health education, yoga, physical wellbeing and mental wellbeing.",
+    image: REPRESENTATIVE_IMAGES.healthcareWellbeing,
+    anchor: "/charity-services#healthcare-public-wellbeing",
+    theme: "emerald",
+  },
+  {
+    number: "07",
+    id: "sports-cricket",
+    title: "Sports and Cricket Development",
+    summary:
+      "Supporting cricket coaching, sports development, tournaments, talent identification and sporting infrastructure.",
+    image: REPRESENTATIVE_IMAGES.cricketDevelopment,
+    anchor: "/charity-services#sports-yoga-cricket",
+    theme: "charcoal",
+  },
+];
+
+export const CHARITABLE_FOCUS_AREAS = [
+  {
+    title: "Education and Skill Development",
+    note: "Academic education, language learning, vocational skills, employability, and media education.",
+    image: REPRESENTATIVE_IMAGES.educationSkills,
+    href: "/charity-services#education-skill-development",
+  },
+  {
+    title: "Women Empowerment",
+    note: "Women's welfare, entrepreneurship awareness, self-employment, and community leadership.",
+    image: REPRESENTATIVE_IMAGES.womenWelfare,
+    href: "/charity-services#women-welfare-entrepreneurship",
+  },
+  {
+    title: "Environmental Protection",
+    note: "Natural resource conservation, climate awareness, and ecological balance initiatives.",
+    image: REPRESENTATIVE_IMAGES.environmentAgriculture,
+    href: "/charity-services#environmental-sustainability",
+  },
+  {
+    title: "Agricultural Development",
+    note: "Sustainable farming practices, rural advancement, and farmer awareness programmes.",
+    image: REPRESENTATIVE_IMAGES.environmentAgriculture,
+    href: "/charity-services#agriculture-rural-development",
+  },
+  {
+    title: "Healthcare Awareness",
+    note: "Preventive health education, yoga, mental wellbeing, and public health campaigns.",
+    image: REPRESENTATIVE_IMAGES.healthcareWellbeing,
+    href: "/charity-services#healthcare-public-wellbeing",
+  },
+  {
+    title: "Community Welfare",
+    note: "Humanitarian assistance, emergency relief preparedness, and social support initiatives.",
+    image: REPRESENTATIVE_IMAGES.humanitarianSupport,
+    href: "/charity-services#social-welfare-humanitarian",
+  },
+  {
+    title: "Sports and Cricket",
+    note: "Cricket coaching, tournaments, talent identification, and sports infrastructure objectives.",
+    image: REPRESENTATIVE_IMAGES.cricketDevelopment,
+    href: "/charity-services#sports-yoga-cricket",
+  },
+  {
+    title: "Cultural Heritage",
+    note: "Traditional knowledge systems, spiritual awareness, temple support, and heritage preservation.",
+    image: REPRESENTATIVE_IMAGES.culturalHeritage,
+    href: "/charity-services#cultural-spiritual-heritage",
+  },
+] as const;
+
+export interface CharityCategory {
+  number: string;
+  id: string;
+  title: string;
+  description: string;
+  objectiveNote: string;
+  subcategories: string[];
+  image: (typeof REPRESENTATIVE_IMAGES)[keyof typeof REPRESENTATIVE_IMAGES];
+  donationCategory: string;
+  layoutVariant: "editorial-split" | "sage-feature" | "forest-spotlight" | "ivory-grid" | "heritage-panel";
+}
+
+export const CHARITY_CATEGORIES: CharityCategory[] = [
+  {
+    number: "01",
+    id: "education-skill-development",
+    title: "Education and Skill Development",
+    description:
+      "Promoting education in different forms and encouraging skill development, employability, entrepreneurship and livelihood opportunities.",
+    objectiveNote:
+      "The foundation aims to promote inclusive educational pathways spanning academic foundations, multilingual fluency, cinema and media literacy, traditional herbal knowledge, and career-oriented vocational training.",
+    subcategories: [
+      "Academic Education",
+      "Skill Development",
+      "Language Learning",
+      "Cinema and Media Education",
+      "Vocational Education",
+      "Employability Development",
+      "Entrepreneurship Education",
+      "Livelihood Development",
+      "Educational Workshops",
+      "Knowledge-Sharing Programmes",
+    ],
+    image: REPRESENTATIVE_IMAGES.educationSkills,
+    donationCategory: "Education and Skill Development",
+    layoutVariant: "editorial-split",
+  },
+  {
+    number: "02",
+    id: "science-innovation-research",
+    title: "Science, Innovation and Research Awareness",
+    description:
+      "Encouraging interest in scientific knowledge, innovation, life sciences and space research through educational initiatives and awareness programmes.",
+    objectiveNote:
+      "Our objectives include organising educational seminars, public science exposure programmes, and knowledge-sharing initiatives to cultivate curiosity in life sciences, space research, and applied innovation.",
+    subcategories: [
+      "Science Awareness",
+      "Innovation Awareness",
+      "Life Sciences Education",
+      "Space Research Awareness",
+      "Educational Seminars",
+      "Science Exposure Programmes",
+      "Knowledge-Sharing Initiatives",
+    ],
+    image: REPRESENTATIVE_IMAGES.scienceInnovation,
+    donationCategory: "Education and Skill Development",
+    layoutVariant: "forest-spotlight",
+  },
+  {
+    number: "03",
+    id: "environmental-sustainability",
+    title: "Environmental Sustainability",
+    description:
+      "Promoting environmental responsibility, conservation and awareness of sustainable practices.",
+    objectiveNote:
+      "The foundation seeks to support ecological balance, climate awareness, water and natural resource conservation, and community-level environmental stewardship.",
+    subcategories: [
+      "Environmental Awareness",
+      "Natural Resource Conservation",
+      "Climate Awareness",
+      "Ecological Balance",
+      "Environmental Education",
+      "Sustainability Initiatives",
+    ],
+    image: REPRESENTATIVE_IMAGES.environmentAgriculture,
+    donationCategory: "Environmental Sustainability",
+    layoutVariant: "sage-feature",
+  },
+  {
+    number: "04",
+    id: "agriculture-rural-development",
+    title: "Agriculture and Rural Development",
+    description:
+      "Supporting agricultural development, rural advancement and knowledge relating to sustainable farming.",
+    objectiveNote:
+      "The organisation intends to encourage sustainable agricultural practices, farmer awareness programmes, and rural community advancement through educational outreach.",
+    subcategories: [
+      "Agricultural Development",
+      "Rural Advancement",
+      "Sustainable Farming",
+      "Farmer Awareness",
+      "Agricultural Education",
+      "Rural Development Awareness",
+    ],
+    image: REPRESENTATIVE_IMAGES.environmentAgriculture,
+    donationCategory: "Agricultural and Rural Development",
+    layoutVariant: "ivory-grid",
+  },
+  {
+    number: "05",
+    id: "women-welfare-entrepreneurship",
+    title: "Women Welfare and Entrepreneurship",
+    description:
+      "Encouraging women's welfare, self-employment awareness, innovation and entrepreneurship opportunities.",
+    objectiveNote:
+      "The foundation aims to promote dignity, economic self-reliance, entrepreneurship awareness programmes, and inclusive community participation for women.",
+    subcategories: [
+      "Women Welfare",
+      "Entrepreneurship Awareness Programmes",
+      "Self-Employment Awareness",
+      "Innovation Awareness",
+      "Women Entrepreneurship",
+      "Community Participation",
+    ],
+    image: REPRESENTATIVE_IMAGES.womenWelfare,
+    donationCategory: "Women Welfare",
+    layoutVariant: "editorial-split",
+  },
+  {
+    number: "06",
+    id: "healthcare-public-wellbeing",
+    title: "Healthcare and Public Wellbeing",
+    description:
+      "Promoting awareness and educational initiatives relating to public health, preventive healthcare and personal wellbeing.",
+    objectiveNote:
+      "Our objectives include encouraging preventive healthcare literacy, yoga, physical and mental wellbeing, alongside responsible public awareness on sex education, AIDS awareness, alcohol de-addiction, anti-smoking, and anti-drug initiatives.",
+    subcategories: [
+      "Healthcare Awareness",
+      "Preventive Healthcare",
+      "Public Health Education",
+      "Physical Wellbeing",
+      "Mental Wellbeing",
+      "Yoga Awareness",
+      "Sex Education",
+      "AIDS Awareness",
+      "Alcohol De-addiction Awareness",
+      "Anti-Smoking Awareness",
+      "Anti-Drug Awareness",
+    ],
+    image: REPRESENTATIVE_IMAGES.healthcareWellbeing,
+    donationCategory: "Healthcare Awareness",
+    layoutVariant: "sage-feature",
+  },
+  {
+    number: "07",
+    id: "social-welfare-humanitarian",
+    title: "Social Welfare and Humanitarian Relief",
+    description:
+      "Supporting community welfare and humanitarian activities, including assistance during emergencies and natural disasters.",
+    objectiveNote:
+      "The foundation seeks to stand with communities in need through compassionate social welfare programmes, emergency preparedness, and humanitarian relief support subject to applicable laws.",
+    subcategories: [
+      "Social Welfare",
+      "Community Development",
+      "Humanitarian Assistance",
+      "Natural Disaster Assistance",
+      "Emergency Relief Awareness",
+      "Community Support Initiatives",
+    ],
+    image: REPRESENTATIVE_IMAGES.humanitarianSupport,
+    donationCategory: "Social Welfare and Humanitarian Relief",
+    layoutVariant: "ivory-grid",
+  },
+  {
+    number: "08",
+    id: "cultural-spiritual-heritage",
+    title: "Cultural and Spiritual Heritage",
+    description:
+      "Encouraging knowledge relating to traditional cultural and spiritual systems while supporting the preservation of heritage.",
+    objectiveNote:
+      "The organisation intends to encourage respectful study of astrology, spirituality, cultural sciences, and traditional knowledge systems, as well as supporting temple construction, spiritual tours, and heritage preservation subject to applicable laws.",
+    subcategories: [
+      "Astrology Knowledge Awareness",
+      "Spirituality",
+      "Cultural Sciences",
+      "Traditional Knowledge Systems",
+      "Temple Construction Support",
+      "Spiritual Tours",
+      "Cultural Heritage Preservation",
+      "Spiritual Heritage Preservation",
+    ],
+    image: REPRESENTATIVE_IMAGES.culturalHeritage,
+    donationCategory: "Cultural and Spiritual Heritage",
+    layoutVariant: "heritage-panel",
+  },
+  {
+    number: "09",
+    id: "sports-yoga-cricket",
+    title: "Sports, Yoga and Cricket Development",
+    description:
+      "Promoting sports and cricket development through training, coaching, tournaments, sporting events, talent development and infrastructure-related initiatives.",
+    objectiveNote:
+      "Our objectives include advancing structured cricket coaching, matches, leagues, talent scouting, yoga integration, and developing supportive facilities for players, coaches, officials, and sports enthusiasts.",
+    subcategories: [
+      "Sports Education",
+      "Yoga",
+      "Cricket Coaching",
+      "Cricket Training",
+      "Cricket Tournaments",
+      "Cricket Matches",
+      "Cricket Leagues",
+      "Cricket Events",
+      "Talent Scouting",
+      "Cricketing Skills Development",
+      "Sports Infrastructure",
+      "Facilities for Players",
+      "Facilities for Coaches",
+      "Facilities for Officials",
+      "Facilities for Sports Enthusiasts",
+    ],
+    image: REPRESENTATIVE_IMAGES.cricketDevelopment,
+    donationCategory: "Sports and Cricket Development",
+    layoutVariant: "forest-spotlight",
+  },
+  {
+    number: "10",
+    id: "cricket-institutional-collaboration",
+    title: "Cricket Institutional Collaboration",
+    description:
+      "The foundation's objectives include developing formal relationships, collaboration and institutional connections with recognised cricket bodies, subject to applicable laws and the necessary approvals.",
+    objectiveNote:
+      "Important Note: The associations named below represent stated institutional objectives of the foundation rather than existing affiliations, endorsements, or memberships.",
+    subcategories: [
+      "Tamil Nadu Cricket Association (TNCA) Relationship Development",
+      "Board of Control for Cricket in India (BCCI) Relationship Development",
+      "International Cricket Council (ICC) Relationship Development",
+      "National Cricket Body Collaboration",
+      "International Cricket Body Collaboration",
+      "Cricket Competition Activities",
+    ],
+    image: REPRESENTATIVE_IMAGES.cricketDevelopment,
+    donationCategory: "Sports and Cricket Development",
+    layoutVariant: "ivory-grid",
+  },
+];
+
+export const ABOUT_PILLARS = [
+  {
+    number: "01",
+    title: "Education and Knowledge Development",
+    summary:
+      "Advancing academic education, vocational and skill development, language learning, cinema and media education, traditional herbal knowledge, employability, entrepreneurship, and livelihood opportunities.",
+    objectives: [
+      "Promote formal and non-formal academic education and lifelong learning.",
+      "Facilitate skill development, vocational training, and employability workshops.",
+      "Encourage multilingual language learning and cinema and media education.",
+      "Foster entrepreneurship awareness and sustainable livelihood pathways.",
+    ],
+  },
+  {
+    number: "02",
+    title: "Social Welfare and Humanitarian Support",
+    summary:
+      "Supporting community welfare, emergency preparedness, and humanitarian relief activities, including compassionate assistance during natural disasters and crises.",
+    objectives: [
+      "Promote community welfare and inclusive social support initiatives.",
+      "Prepare and coordinate humanitarian relief activities during emergencies and natural disasters.",
+      "Encourage civic participation and shared community responsibility.",
+    ],
+  },
+  {
+    number: "03",
+    title: "Environment and Agricultural Sustainability",
+    summary:
+      "Promoting environmental stewardship, conservation of natural resources, climate awareness, ecological balance, sustainable farming practices, rural advancement, and farmer awareness.",
+    objectives: [
+      "Advance natural resource conservation, ecological balance, and climate awareness.",
+      "Promote sustainable farming methods and agricultural education.",
+      "Support rural development awareness and farmer-focused knowledge sharing.",
+    ],
+  },
+  {
+    number: "04",
+    title: "Women's Welfare and Entrepreneurship Awareness",
+    summary:
+      "Encouraging women's welfare, entrepreneurship awareness programmes, self-employment readiness, innovation, and stronger community participation.",
+    objectives: [
+      "Support women's welfare and equitable community participation.",
+      "Promote self-employment awareness and women-led entrepreneurship initiatives.",
+      "Encourage practical innovation and livelihood resilience.",
+    ],
+  },
+  {
+    number: "05",
+    title: "Healthcare and Public Wellbeing",
+    summary:
+      "Promoting preventive healthcare awareness, public health education, yoga, physical and mental wellbeing, and vital public awareness campaigns.",
+    objectives: [
+      "Advance preventive healthcare and public health literacy.",
+      "Encourage yoga, physical fitness, and mental wellbeing.",
+      "Promote responsible awareness on sex education, AIDS awareness, alcohol de-addiction, anti-smoking, and anti-drug initiatives.",
+    ],
+  },
+  {
+    number: "06",
+    title: "Culture, Spirituality and Heritage",
+    summary:
+      "Supporting cultural preservation, traditional knowledge systems, astrology and cultural sciences awareness, spirituality, temple construction initiatives, and spiritual tourism subject to applicable laws.",
+    objectives: [
+      "Encourage knowledge sharing around cultural sciences, astrology, spirituality, and traditional knowledge systems.",
+      "Support preservation of cultural and spiritual heritage and architectural traditions.",
+      "Facilitate lawful temple-related initiatives and spiritual tourism awareness.",
+    ],
+  },
+  {
+    number: "07",
+    title: "Sports, Cricket and Scientific Awareness",
+    summary:
+      "Promoting sports education, cricket coaching, tournaments, talent identification, sporting infrastructure, lawful collaboration with recognised cricket bodies, alongside science, life sciences, and space research awareness.",
+    objectives: [
+      "Develop cricket coaching, training programmes, matches, leagues, and supportive sports facilities for players, coaches, officials, and enthusiasts.",
+      "Pursue formal institutional relationships with recognised cricket organisations including TNCA, BCCI, ICC, and other national/international bodies subject to applicable laws and approvals.",
+      "Promote curiosity and seminars in science, innovation, life sciences, and space research awareness.",
+    ],
+  },
+] as const;
+
+export const DONATION_CATEGORIES = [
+  {
+    id: "education-skill-development",
+    title: "Education and Skill Development",
+    description:
+      "Supports voluntary charitable objectives across academic learning, vocational training, language education, and employability awareness.",
+    image: REPRESENTATIVE_IMAGES.educationSkills,
+  },
+  {
+    id: "environmental-sustainability",
+    title: "Environmental Sustainability",
+    description:
+      "Supports conservation awareness, ecological balance initiatives, and climate responsibility outreach.",
+    image: REPRESENTATIVE_IMAGES.environmentAgriculture,
+  },
+  {
+    id: "agricultural-rural-development",
+    title: "Agricultural and Rural Development",
+    description:
+      "Supports sustainable farming education, farmer awareness, and rural community advancement.",
+    image: REPRESENTATIVE_IMAGES.environmentAgriculture,
+  },
+  {
+    id: "women-welfare",
+    title: "Women Welfare",
+    description:
+      "Supports women's welfare, entrepreneurship awareness, self-employment readiness, and community participation.",
+    image: REPRESENTATIVE_IMAGES.womenWelfare,
+  },
+  {
+    id: "healthcare-awareness",
+    title: "Healthcare Awareness",
+    description:
+      "Supports preventive healthcare education, yoga, mental wellbeing, and public health awareness initiatives.",
+    image: REPRESENTATIVE_IMAGES.healthcareWellbeing,
+  },
+  {
+    id: "social-welfare-humanitarian-relief",
+    title: "Social Welfare and Humanitarian Relief",
+    description:
+      "Supports community welfare, emergency preparedness, and humanitarian assistance initiatives.",
+    image: REPRESENTATIVE_IMAGES.humanitarianSupport,
+  },
+  {
+    id: "cultural-spiritual-heritage",
+    title: "Cultural and Spiritual Heritage",
+    description:
+      "Supports cultural preservation, traditional knowledge systems, heritage conservation, and spiritual initiatives.",
+    image: REPRESENTATIVE_IMAGES.culturalHeritage,
+  },
+  {
+    id: "sports-cricket-development",
+    title: "Sports and Cricket Development",
+    description:
+      "Supports cricket coaching, youth talent identification, sporting events, and sports infrastructure objectives.",
+    image: REPRESENTATIVE_IMAGES.cricketDevelopment,
+  },
+  {
+    id: "general-foundation-support",
+    title: "General Foundation Support",
+    description:
+      "Supports the broader non-profit mission and institutional operations of Scavex Uplift India Foundation.",
+    image: REPRESENTATIVE_IMAGES.heroCommunity,
+  },
+] as const;
+
+export const SUGGESTED_DONATION_AMOUNTS = [100, 250, 500, 1000, 2500, 5000, 10000] as const;
+
+export const VOLUNTEER_PATHWAYS = [
+  {
+    number: "01",
+    title: "Volunteers",
+    description: "Individuals interested in participating in community and charitable activities.",
+    participationType: "Volunteer",
+  },
+  {
+    number: "02",
+    title: "Education Supporters",
+    description: "Individuals interested in educational awareness, skill development and knowledge-sharing initiatives.",
+    participationType: "Volunteer",
+  },
+  {
+    number: "03",
+    title: "Environmental Volunteers",
+    description: "People interested in environmental conservation, climate awareness and sustainability.",
+    participationType: "Volunteer",
+  },
+  {
+    number: "04",
+    title: "Sports and Cricket Supporters",
+    description: "Individuals interested in supporting cricket development, training, sports awareness and sporting activities.",
+    participationType: "Volunteer",
+  },
+  {
+    number: "05",
+    title: "Professional Contributors",
+    description: "Individuals willing to contribute relevant professional expertise, knowledge and skills.",
+    participationType: "Professional Contributor",
+  },
+  {
+    number: "06",
+    title: "Institutional and Organisational Collaborators",
+    description: "Organisations and institutions interested in lawful collaboration relating to the foundation's objectives.",
+    participationType: "Institutional Collaboration",
+  },
+] as const;
+
+export const VOLUNTEER_INTEREST_AREAS = [
+  "Education",
+  "Environment",
+  "Agriculture",
+  "Women Welfare",
+  "Healthcare Awareness",
+  "Social Welfare",
+  "Cultural Heritage",
+  "Spiritual Awareness",
+  "Sports",
+  "Cricket Development",
+  "Science Awareness",
+  "Other",
+] as const;
+
+export const VOLUNTEER_PARTICIPATION_TYPES = [
+  "Volunteer",
+  "Professional Contributor",
+  "Institutional Collaboration",
+  "Community Supporter",
+] as const;
+
+export const GALLERY_CATEGORIES = [
+  "Education and Skill Development",
+  "Environmental Awareness",
+  "Agriculture and Rural Development",
+  "Women Welfare",
+  "Social Welfare",
+  "Healthcare Awareness",
+  "Cultural and Spiritual Heritage",
+  "Sports and Cricket",
+  "Science and Innovation",
+  "Community Development",
+] as const;
+
+export const REPRESENTATIVE_GALLERY_ITEMS = [
+  {
+    id: "rep-1",
+    title: "Collaborative Community Learning",
+    category: "Community Development",
+    caption:
+      "Representative thematic photograph illustrating collaborative community education and shared planning. Actual foundation event photographs will be published here as activities occur.",
+    mediaUrl: REPRESENTATIVE_IMAGES.heroCommunity.src,
+    mediaType: "image" as const,
+    isRepresentative: true,
+    aspect: "landscape" as const,
+  },
+  {
+    id: "rep-2",
+    title: "Vocational Skill & Academic Development",
+    category: "Education and Skill Development",
+    caption:
+      "Representative thematic photograph illustrating classroom learning and vocational skill-building environments.",
+    mediaUrl: REPRESENTATIVE_IMAGES.educationSkills.src,
+    mediaType: "image" as const,
+    isRepresentative: true,
+    aspect: "portrait" as const,
+  },
+  {
+    id: "rep-3",
+    title: "Ecological Stewardship & Sustainable Farming",
+    category: "Environmental Awareness",
+    caption:
+      "Representative thematic photograph illustrating sustainable agriculture and natural resource conservation.",
+    mediaUrl: REPRESENTATIVE_IMAGES.environmentAgriculture.src,
+    mediaType: "image" as const,
+    isRepresentative: true,
+    aspect: "wide" as const,
+  },
+  {
+    id: "rep-4",
+    title: "Women Entrepreneurship & Enterprise Awareness",
+    category: "Women Welfare",
+    caption:
+      "Representative thematic photograph illustrating women collaborating in entrepreneurship and skill workshops.",
+    mediaUrl: REPRESENTATIVE_IMAGES.womenWelfare.src,
+    mediaType: "image" as const,
+    isRepresentative: true,
+    aspect: "square" as const,
+  },
+  {
+    id: "rep-5",
+    title: "Cricket Coaching & Youth Talent Pathways",
+    category: "Sports and Cricket",
+    caption:
+      "Representative thematic photograph illustrating structured cricket training and youth sports coaching.",
+    mediaUrl: REPRESENTATIVE_IMAGES.cricketDevelopment.src,
+    mediaType: "image" as const,
+    isRepresentative: true,
+    aspect: "landscape" as const,
+  },
+  {
+    id: "rep-6",
+    title: "Classical Architectural & Spiritual Heritage",
+    category: "Cultural and Spiritual Heritage",
+    caption:
+      "Representative thematic photograph illustrating Indian cultural architecture and heritage preservation.",
+    mediaUrl: REPRESENTATIVE_IMAGES.culturalHeritage.src,
+    mediaType: "image" as const,
+    isRepresentative: true,
+    aspect: "portrait" as const,
+  },
+  {
+    id: "rep-7",
+    title: "Science, Life Sciences & Space Awareness",
+    category: "Science and Innovation",
+    caption:
+      "Representative thematic photograph illustrating science education, astronomy awareness, and student inquiry.",
+    mediaUrl: REPRESENTATIVE_IMAGES.scienceInnovation.src,
+    mediaType: "image" as const,
+    isRepresentative: true,
+    aspect: "square" as const,
+  },
+  {
+    id: "rep-8",
+    title: "Preventive Health & Community Yoga",
+    category: "Healthcare Awareness",
+    caption:
+      "Representative thematic photograph illustrating community yoga, physical wellness, and preventive health awareness.",
+    mediaUrl: REPRESENTATIVE_IMAGES.healthcareWellbeing.src,
+    mediaType: "image" as const,
+    isRepresentative: true,
+    aspect: "landscape" as const,
+  },
+  {
+    id: "rep-9",
+    title: "Rural Advancement & Agricultural Outreach",
+    category: "Agriculture and Rural Development",
+    caption:
+      "Representative thematic photograph illustrating green farmland and farmer-centred sustainable growth.",
+    mediaUrl: REPRESENTATIVE_IMAGES.environmentAgriculture.src,
+    mediaType: "image" as const,
+    isRepresentative: true,
+    aspect: "square" as const,
+  },
+  {
+    id: "rep-10",
+    title: "Humanitarian Preparedness & Relief Coordination",
+    category: "Social Welfare",
+    caption:
+      "Representative thematic photograph illustrating community relief readiness and essential supply coordination.",
+    mediaUrl: REPRESENTATIVE_IMAGES.humanitarianSupport.src,
+    mediaType: "image" as const,
+    isRepresentative: true,
+    aspect: "portrait" as const,
+  },
+];
+
+export const ENQUIRY_CATEGORIES = [
+  "General Enquiry",
+  "Donation Enquiry",
+  "Volunteer Enquiry",
+  "Charity Services",
+  "Institutional Collaboration",
+  "Media Enquiry",
+  "Other",
+] as const;
+
+export const LEGAL_POLICIES = [
+  {
+    id: "privacy-policy",
+    title: "Privacy Policy",
+    body: [
+      "Scavex Uplift India Foundation collects personal information—such as your name, email address, mobile number, location details, and voluntary enquiry or application disclosures—solely to process donations, issue verified donation receipts, review volunteer participation applications, respond to enquiries, and maintain statutory records.",
+      "Donor and applicant records are stored securely with restricted administrative access and are never sold, rented, or publicly displayed. Where a donor selects the anonymous display option, their name is withheld from any optional public acknowledgements, while mandatory accounting and payment gateway verification records remain retained in accordance with applicable Indian laws.",
+      "You may submit a request via the Contact Us page to review, update, or request deletion of your personal contact details where permitted by recordkeeping obligations.",
+    ],
+  },
+  {
+    id: "terms-and-conditions",
+    title: "Terms and Conditions",
+    body: [
+      "By accessing this website, you agree to use its pages, forms, and payment interfaces strictly for lawful purposes aligned with the charitable objectives of Scavex Uplift India Foundation.",
+      "Content published on this site describes the institutional objectives and planned initiatives of the foundation. Representative imagery is clearly identified as thematic and does not constitute a claim of past projects unless explicitly documented.",
+      "All stated institutional collaborations—including references to recognised sports bodies such as TNCA, BCCI, or ICC—reflect aspirational organisational objectives subject to applicable laws and formal approvals.",
+    ],
+  },
+  {
+    id: "donation-policy",
+    title: "Donation Policy",
+    body: [
+      "All contributions made through the Funds and Donations page are strictly voluntary and non-commercial. Selection of a donation category indicates the donor's area of interest; unless a separate restricted-fund agreement is formally executed in writing, voluntary contributions are applied towards the foundation's wider charitable and non-profit objectives in accordance with applicable laws.",
+      "Donations are processed securely via Razorpay after server-side order creation and cryptographic signature verification. An official Donation Receipt (and not a GST tax invoice or commercial sales invoice) is generated solely for transactions verified as paid by the server.",
+      "Do not assume 80G tax-deduction eligibility, 12AB status, or FCRA eligibility unless expressly confirmed through official, verified registration disclosures published by the foundation. Foreign contributions are not solicited as FCRA-eligible contributions without valid statutory authorisation.",
+    ],
+  },
+  {
+    id: "refund-and-cancellation",
+    title: "Refund and Cancellation Policy",
+    body: [
+      "Voluntary charitable contributions, once verified and settled, are generally non-refundable as they are allocated towards charitable objectives.",
+      "Exceptions may be considered solely in cases of demonstrable technical error—such as duplicate debits for a single transaction or an unintended amount caused by a verified payment gateway malfunction—provided a written request with the Donation Reference and Razorpay Payment ID is submitted via Contact Us within 7 calendar days of the transaction.",
+      "Approved refunds, where applicable, are processed back to the original payment instrument subject to Razorpay settlement timelines and standard banking processing conditions.",
+    ],
+  },
+  {
+    id: "volunteer-disclaimer",
+    title: "Volunteer Participation Disclaimer",
+    body: [
+      "Submitting the Join With Us form registers an expression of interest to volunteer, contribute professionally, or explore lawful institutional collaboration. Submission of an application does not automatically confer membership, approved volunteer status, employment, or office-bearer authority.",
+      "All applications undergo administrative review based on alignment with charitable objectives and applicable compliance requirements.",
+    ],
+  },
+  {
+    id: "financial-transparency",
+    title: "Financial Transparency Statement",
+    body: [
+      "Scavex Uplift India Foundation is intended to carry out its activities on a non-profit and charitable basis, without a profit-earning motive. Income received is applied towards achieving its stated charitable and organisational objectives in accordance with applicable laws.",
+      "We do not publish speculative or fabricated expenditure ratios, beneficiary counts, or financial figures. Verified annual reports or statutory filings will be published through official channels as they become available.",
+    ],
+  },
+  {
+    id: "contact-communication",
+    title: "Contact and Communication Policy",
+    body: [
+      "All public enquiries, institutional collaboration proposals, donation assistance requests, and media queries may be submitted via the Contact Us page, which generates a unique tracking reference for administrative follow-up.",
+      "Official communications regarding donations, receipts, or participation applications are sent strictly using verified organisational channels.",
+    ],
+  },
+] as const;
