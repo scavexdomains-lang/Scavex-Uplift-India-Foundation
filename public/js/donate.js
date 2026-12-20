@@ -111,7 +111,7 @@
       const isDone = num < stepNum;
       ind.setAttribute("aria-current", isCurrent ? "step" : "false");
       ind.className =
-        "rounded-2xl p-3 sm:p-4 border transition-all text-center " +
+        "rounded-2xl px-2 py-2.5 sm:p-4 border transition-all text-center " +
         (isCurrent
           ? "bg-[#EAF0E9] border-[#087D58] shadow-xs"
           : isDone
@@ -121,7 +121,7 @@
       if (dot) {
         dot.textContent = isDone ? "✓" : String(num);
         dot.className =
-          "inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold mb-1 " +
+          "inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-bold mb-1 " +
           (isCurrent
             ? "bg-[#123C32] text-[#E9D8AE]"
             : isDone

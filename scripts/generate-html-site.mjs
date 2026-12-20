@@ -339,11 +339,11 @@ function charterMatrixHtml() {
             (mod) => `
           <article class="rounded-2xl bg-[#F8F7F2]/80 border border-[#123C32]/10 p-5 flex flex-col justify-between gap-4 hover:bg-white hover:border-[#087D58]/30 hover:shadow-md transition-all">
             <div class="space-y-3.5">
-              <div class="flex items-start gap-4">
-                <div class="relative w-18 h-18 rounded-xl overflow-hidden border border-[#123C32]/10 shrink-0 bg-[#EAF0E9]">
+              <div class="flex flex-col sm:flex-row sm:items-start gap-3.5 sm:gap-4">
+                <div class="relative w-16 h-16 sm:w-18 sm:h-18 rounded-xl overflow-hidden border border-[#123C32]/10 shrink-0 bg-[#EAF0E9]">
                   <img src="${mod.image.src}" alt="${esc(mod.image.alt)}" loading="lazy" class="w-full h-full object-cover" />
                 </div>
-                <div class="space-y-1">
+                <div class="space-y-1 min-w-0">
                   <span class="inline-block font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-[#EAF0E9] text-[#087D58]">OBJECT ${mod.code}</span>
                   <h4 class="font-display font-bold text-base sm:text-lg text-[#123C32] leading-snug">${esc(mod.title)}</h4>
                   <p class="text-xs text-[#252B29]/80 leading-relaxed">${esc(mod.summary)}</p>
@@ -761,65 +761,65 @@ const homeBody = `
 <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 light-mesh-hero overflow-hidden border-b border-[#123C32]/10">
   <div aria-hidden="true" class="absolute inset-0 light-institutional-grid opacity-75 pointer-events-none"></div>
   <div class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8">
-    <div class="mb-10 sm:mb-12">
-      <div class="rounded-3xl bg-white/95 backdrop-blur-md border border-[#C6A052]/45 p-5 sm:p-7 logo-halo-pulse">
-        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-            <div class="px-5 py-3 rounded-2xl bg-[#F8F7F2] border border-[#123C32]/12 shadow-inner">
-              <img src="/images/scavex-logo.webp" alt="Scavex Uplift India Foundation Official Logo" width="1560" height="463" fetchpriority="high" class="h-12 sm:h-16 w-auto object-contain" />
+    <div class="mb-8 sm:mb-12">
+      <div class="rounded-3xl bg-white/95 backdrop-blur-md border border-[#C6A052]/50 p-5 sm:p-8 lg:p-9 logo-halo-pulse">
+        <div class="flex flex-col xl:flex-row items-center justify-between gap-6 lg:gap-8">
+          <div class="flex flex-col md:flex-row items-center gap-5 sm:gap-7 text-center md:text-left w-full xl:w-auto">
+            <div class="px-5 py-4 sm:px-8 sm:py-5 rounded-2xl bg-[#F8F7F2] border border-[#123C32]/12 shadow-inner shrink-0">
+              <img src="/images/scavex-logo.webp" alt="Scavex Uplift India Foundation Official Logo" width="1560" height="463" fetchpriority="high" class="h-16 sm:h-24 lg:h-28 w-auto object-contain mx-auto" />
             </div>
-            <div class="space-y-1">
-              <span class="font-brand inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF0E9] border border-[#087D58]/20 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#087D58]">SCAVEX UPLIFT INDIA FOUNDATION</span>
-              <p class="font-editorial italic text-lg sm:text-xl text-[#123C32]">${esc(SITE_META.tagline)}</p>
+            <div class="space-y-2.5 min-w-0">
+              <span class="font-brand inline-block px-4 py-2 sm:px-5 sm:py-2.5 rounded-2xl bg-gradient-to-r from-[#EAF0E9] to-[#FAF6EC] border border-[#087D58]/30 text-xs sm:text-xl lg:text-2xl font-bold uppercase text-[#123C32] leading-snug shadow-2xs">SCAVEX UPLIFT INDIA FOUNDATION</span>
+              <p class="font-editorial italic text-xl sm:text-2xl lg:text-[26px] font-semibold text-[#087D58] leading-snug">${esc(SITE_META.tagline)}</p>
             </div>
           </div>
-          <div class="flex flex-wrap justify-center md:justify-end gap-2">
-            ${["Education", "Empowerment", "Sustainability", "Social Responsibility"].map((p) => `<span class="px-3 py-1.5 rounded-full bg-[#FAF6EC] border border-[#C6A052]/40 text-xs font-semibold text-[#123C32]">${p}</span>`).join("")}
+          <div class="flex flex-wrap justify-center xl:justify-end gap-2">
+            ${["Education", "Empowerment", "Sustainability", "Social Responsibility"].map((p) => `<span class="px-3.5 py-1.5 rounded-full bg-[#FAF6EC] border border-[#C6A052]/40 text-xs sm:text-sm font-semibold text-[#123C32]">${p}</span>`).join("")}
           </div>
         </div>
       </div>
     </div>
 
-    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       <div class="lg:col-span-6 space-y-6">
-        <div class="rounded-2xl bg-white border border-[#123C32]/12 p-6 sm:p-8 shadow-[0_14px_40px_rgba(18,60,50,0.06)] relative overflow-hidden">
+        <div class="rounded-2xl bg-white border border-[#123C32]/12 p-5 sm:p-8 shadow-[0_14px_40px_rgba(18,60,50,0.06)] relative overflow-hidden">
           <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#087D58] via-[#C6A052] to-[#123C32]"></div>
-          <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-[46px] text-[#123C32] leading-[1.12] tracking-tight">Building Opportunities. <span class="text-[#087D58]">Empowering Communities.</span> Creating Lasting Change.</h1>
+          <h1 class="font-display font-bold text-2xl sm:text-4xl lg:text-[46px] text-[#123C32] leading-[1.15] tracking-tight">Building Opportunities. <span class="text-[#087D58]">Empowering Communities.</span> Creating Lasting Change.</h1>
         </div>
-        <div class="space-y-3 text-base sm:text-[17px] text-[#252B29]/85 leading-relaxed">
+        <div class="space-y-3 text-[15px] sm:text-[17px] text-[#252B29]/85 leading-relaxed">
           <p><span class="font-brand text-[0.82em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span> is committed to advancing education, social welfare, environmental sustainability, community development, cultural preservation and public awareness through charitable and development-oriented initiatives.</p>
           <p class="text-[#123C32] font-medium">Our vision is to encourage informed communities, promote opportunities for individuals and support initiatives that contribute to a more sustainable, educated and empowered society.</p>
         </div>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
-          <a href="/funds-and-donations" class="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs sm:text-sm tracking-[0.08em] uppercase hover:opacity-95 shadow-md">SUPPORT OUR MISSION &rarr;</a>
-          <a href="/about" class="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 py-3.5 rounded-xl bg-white border-2 border-[#C6A052] text-[#123C32] font-bold text-xs sm:text-sm tracking-[0.08em] uppercase hover:bg-[#FAF6EC] shadow-sm">EXPLORE OUR MANDATE &nearr;</a>
+          <a href="/funds-and-donations" class="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-6 sm:px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs sm:text-sm tracking-[0.06em] sm:tracking-[0.08em] uppercase hover:opacity-95 shadow-md text-center">SUPPORT OUR MISSION &rarr;</a>
+          <a href="/about" class="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-6 sm:px-7 py-3.5 rounded-xl bg-white border-2 border-[#C6A052] text-[#123C32] font-bold text-xs sm:text-sm tracking-[0.06em] sm:tracking-[0.08em] uppercase hover:bg-[#FAF6EC] shadow-sm text-center">EXPLORE OUR MANDATE &nearr;</a>
         </div>
-        <div class="grid grid-cols-3 gap-2.5 pt-2">
-          <a href="/funds-and-donations" class="p-3 rounded-xl bg-white/85 border border-[#123C32]/12 hover:border-[#087D58] transition-all"><p class="font-display font-bold text-xs text-[#123C32]">For Donors &rarr;</p><p class="text-[11px] text-[#252B29]/70 mt-0.5">Razorpay + PDF Receipt</p></a>
-          <a href="/join-with-us" class="p-3 rounded-xl bg-white/85 border border-[#123C32]/12 hover:border-[#087D58] transition-all"><p class="font-display font-bold text-xs text-[#123C32]">For Volunteers &rarr;</p><p class="text-[11px] text-[#252B29]/70 mt-0.5">6 Participation Paths</p></a>
-          <a href="/charity-services" class="p-3 rounded-xl bg-white/85 border border-[#123C32]/12 hover:border-[#087D58] transition-all"><p class="font-display font-bold text-xs text-[#123C32]">Service Charter &rarr;</p><p class="text-[11px] text-[#252B29]/70 mt-0.5">${totalCats} Categories • ${totalSubs} Areas</p></a>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+          <a href="/funds-and-donations" class="p-3.5 rounded-xl bg-white/90 border border-[#123C32]/12 hover:border-[#087D58] transition-all flex sm:block items-center justify-between gap-2"><p class="font-display font-bold text-xs sm:text-sm text-[#123C32]">For Donors &rarr;</p><p class="text-[11px] text-[#252B29]/75 sm:mt-0.5">Razorpay + PDF Receipt</p></a>
+          <a href="/join-with-us" class="p-3.5 rounded-xl bg-white/90 border border-[#123C32]/12 hover:border-[#087D58] transition-all flex sm:block items-center justify-between gap-2"><p class="font-display font-bold text-xs sm:text-sm text-[#123C32]">For Volunteers &rarr;</p><p class="text-[11px] text-[#252B29]/75 sm:mt-0.5">6 Participation Paths</p></a>
+          <a href="/charity-services" class="p-3.5 rounded-xl bg-white/90 border border-[#123C32]/12 hover:border-[#087D58] transition-all flex sm:block items-center justify-between gap-2"><p class="font-display font-bold text-xs sm:text-sm text-[#123C32]">Service Charter &rarr;</p><p class="text-[11px] text-[#252B29]/75 sm:mt-0.5">${totalCats} Categories • ${totalSubs} Areas</p></a>
         </div>
       </div>
 
       <div class="lg:col-span-6">
         <div class="grid grid-cols-12 gap-3.5">
           <figure class="col-span-12 rounded-3xl overflow-hidden bg-white p-2 border border-[#123C32]/12 shadow-lg">
-            <div class="relative rounded-2xl overflow-hidden h-[230px] sm:h-[300px]">
+            <div class="relative rounded-2xl overflow-hidden h-[220px] sm:h-[300px]">
               <img src="${REPRESENTATIVE_IMAGES.heroCommunity.src}" alt="${esc(REPRESENTATIVE_IMAGES.heroCommunity.alt)}" fetchpriority="high" class="w-full h-full object-cover" />
             </div>
-            <figcaption class="px-3 pt-2.5 pb-1 text-[11px] text-[#252B29]/70 flex items-center justify-between gap-2"><span>${esc(REPRESENTATIVE_IMAGES.heroCommunity.caption)}</span><span class="font-bold text-[#087D58] shrink-0">Representative Visual</span></figcaption>
+            <figcaption class="px-3 pt-2.5 pb-1 text-[11px] text-[#252B29]/70 flex flex-wrap items-center justify-between gap-2"><span>${esc(REPRESENTATIVE_IMAGES.heroCommunity.caption)}</span><span class="font-bold text-[#087D58] shrink-0">Representative Visual</span></figcaption>
           </figure>
-          <div class="col-span-6 rounded-2xl overflow-hidden bg-white p-1.5 border border-[#123C32]/10 shadow-sm"><div class="relative rounded-xl overflow-hidden h-28 sm:h-36"><img src="${REPRESENTATIVE_IMAGES.educationSkills.src}" alt="${esc(REPRESENTATIVE_IMAGES.educationSkills.alt)}" class="w-full h-full object-cover" /></div></div>
-          <div class="col-span-6 rounded-2xl overflow-hidden bg-white p-1.5 border border-[#123C32]/10 shadow-sm"><div class="relative rounded-xl overflow-hidden h-28 sm:h-36"><img src="${REPRESENTATIVE_IMAGES.womenWelfare.src}" alt="${esc(REPRESENTATIVE_IMAGES.womenWelfare.alt)}" class="w-full h-full object-cover" /></div></div>
+          <div class="col-span-6 rounded-2xl overflow-hidden bg-white p-1.5 border border-[#123C32]/10 shadow-sm"><div class="relative rounded-xl overflow-hidden h-24 sm:h-36"><img src="${REPRESENTATIVE_IMAGES.educationSkills.src}" alt="${esc(REPRESENTATIVE_IMAGES.educationSkills.alt)}" class="w-full h-full object-cover" /></div></div>
+          <div class="col-span-6 rounded-2xl overflow-hidden bg-white p-1.5 border border-[#123C32]/10 shadow-sm"><div class="relative rounded-xl overflow-hidden h-24 sm:h-36"><img src="${REPRESENTATIVE_IMAGES.womenWelfare.src}" alt="${esc(REPRESENTATIVE_IMAGES.womenWelfare.alt)}" class="w-full h-full object-cover" /></div></div>
         </div>
       </div>
     </div>
 
-    <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="rounded-2xl bg-white/90 border border-[#123C32]/10 px-5 py-4 shadow-2xs flex items-center gap-4"><span class="font-display font-extrabold text-2xl sm:text-3xl text-[#087D58]">07</span><span class="text-xs sm:text-sm font-semibold text-[#123C32]">Institutional Objective Pillars</span></div>
-      <div class="rounded-2xl bg-white/90 border border-[#123C32]/10 px-5 py-4 shadow-2xs flex items-center gap-4"><span class="font-display font-extrabold text-2xl sm:text-3xl text-[#087D58]">${totalCats}</span><span class="text-xs sm:text-sm font-semibold text-[#123C32]">Charity Service Categories</span></div>
-      <div class="rounded-2xl bg-white/90 border border-[#123C32]/10 px-5 py-4 shadow-2xs flex items-center gap-4"><span class="font-display font-extrabold text-2xl sm:text-3xl text-[#087D58]">${totalSubs}</span><span class="text-xs sm:text-sm font-semibold text-[#123C32]">Stated Focus Initiatives</span></div>
-      <div class="rounded-2xl bg-white/90 border border-[#123C32]/10 px-5 py-4 shadow-2xs flex items-center gap-4"><span class="font-display font-extrabold text-2xl sm:text-3xl text-[#087D58]">100%</span><span class="text-xs sm:text-sm font-semibold text-[#123C32]">Server-Verified Payment &amp; PDF Receipts</span></div>
+    <div class="mt-10 sm:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="rounded-2xl bg-white/90 border border-[#123C32]/10 p-4 sm:px-5 sm:py-4 shadow-2xs flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4"><span class="font-display font-extrabold text-2xl sm:text-3xl text-[#087D58]">07</span><span class="text-xs sm:text-sm font-semibold text-[#123C32] leading-snug">Institutional Objective Pillars</span></div>
+      <div class="rounded-2xl bg-white/90 border border-[#123C32]/10 p-4 sm:px-5 sm:py-4 shadow-2xs flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4"><span class="font-display font-extrabold text-2xl sm:text-3xl text-[#087D58]">${totalCats}</span><span class="text-xs sm:text-sm font-semibold text-[#123C32] leading-snug">Charity Service Categories</span></div>
+      <div class="rounded-2xl bg-white/90 border border-[#123C32]/10 p-4 sm:px-5 sm:py-4 shadow-2xs flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4"><span class="font-display font-extrabold text-2xl sm:text-3xl text-[#087D58]">${totalSubs}</span><span class="text-xs sm:text-sm font-semibold text-[#123C32] leading-snug">Stated Focus Initiatives</span></div>
+      <div class="rounded-2xl bg-white/90 border border-[#123C32]/10 p-4 sm:px-5 sm:py-4 shadow-2xs flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4"><span class="font-display font-extrabold text-2xl sm:text-3xl text-[#087D58]">100%</span><span class="text-xs sm:text-sm font-semibold text-[#123C32] leading-snug">Verified Payments &amp; PDF Receipts</span></div>
     </div>
 
     <div class="mt-8 rounded-2xl bg-white/95 border border-[#C6A052]/40 p-5 sm:p-6 shadow-sm">
@@ -946,8 +946,8 @@ const homeBody = `
           <h3 class="font-display font-bold text-2xl sm:text-3xl text-[#123C32]">Empower Our Charitable Mission Today</h3>
           <div class="space-y-2.5">
             <p class="text-xs font-bold uppercase tracking-wider text-[#123C32]">1. Select Suggested Contribution</p>
-            <div class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
-              ${SUGGESTED_DONATION_AMOUNTS.map((a) => `<button type="button" data-quick-amt="${a}" aria-pressed="${a === 2500 ? "true" : "false"}" class="min-h-[46px] px-3 py-2 rounded-xl text-sm font-bold border border-[#123C32]/12 bg-[#F8F7F2] text-[#123C32]">&#8377;${a.toLocaleString("en-IN")}</button>`).join("")}
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              ${SUGGESTED_DONATION_AMOUNTS.map((a) => `<button type="button" data-quick-amt="${a}" aria-pressed="${a === 2500 ? "true" : "false"}" class="min-h-[48px] px-3 py-2 rounded-xl text-sm font-bold border border-[#123C32]/12 bg-[#F8F7F2] text-[#123C32]">&#8377;${a.toLocaleString("en-IN")}</button>`).join("")}
             </div>
           </div>
           <div class="space-y-2.5">
@@ -1347,11 +1347,11 @@ const donationsBody = `
 
   <section id="donation-form" class="py-14 sm:py-20 bg-white border-b border-[#123C32]/10 scroll-mt-24">
     <div class="max-w-[1220px] mx-auto px-5 sm:px-6 lg:px-8">
-      <nav aria-label="Donation progress" class="mb-10">
+      <nav aria-label="Donation progress" class="mb-8 sm:mb-10">
         <ol class="grid grid-cols-3 gap-2 sm:gap-4 max-w-3xl mx-auto">
-          <li data-step-badge="1" aria-current="step" class="rounded-2xl p-3 sm:p-4 border text-center bg-[#EAF0E9] border-[#087D58]"><span data-step-num class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold mb-1 bg-[#123C32] text-[#E9D8AE]">1</span><p class="font-display font-bold text-xs sm:text-sm text-[#123C32]">Amount &amp; Purpose</p></li>
-          <li data-step-badge="2" class="rounded-2xl p-3 sm:p-4 border text-center bg-[#F8F7F2]/60 border-[#123C32]/10 opacity-75"><span data-step-num class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold mb-1 bg-white text-[#123C32] border border-[#123C32]/20">2</span><p class="font-display font-bold text-xs sm:text-sm text-[#123C32]">Donor Particulars</p></li>
-          <li data-step-badge="3" class="rounded-2xl p-3 sm:p-4 border text-center bg-[#F8F7F2]/60 border-[#123C32]/10 opacity-75"><span data-step-num class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold mb-1 bg-white text-[#123C32] border border-[#123C32]/20">3</span><p class="font-display font-bold text-xs sm:text-sm text-[#123C32]">Review &amp; Pay</p></li>
+          <li data-step-badge="1" aria-current="step" class="rounded-2xl px-2 py-2.5 sm:p-4 border text-center bg-[#EAF0E9] border-[#087D58]"><span data-step-num class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-bold mb-1 bg-[#123C32] text-[#E9D8AE]">1</span><p class="font-display font-bold text-[11px] sm:text-sm text-[#123C32] leading-tight">Amount &amp; Purpose</p></li>
+          <li data-step-badge="2" class="rounded-2xl px-2 py-2.5 sm:p-4 border text-center bg-[#F8F7F2]/60 border-[#123C32]/10 opacity-75"><span data-step-num class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-bold mb-1 bg-white text-[#123C32] border border-[#123C32]/20">2</span><p class="font-display font-bold text-[11px] sm:text-sm text-[#123C32] leading-tight">Donor Particulars</p></li>
+          <li data-step-badge="3" class="rounded-2xl px-2 py-2.5 sm:p-4 border text-center bg-[#F8F7F2]/60 border-[#123C32]/10 opacity-75"><span data-step-num class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-bold mb-1 bg-white text-[#123C32] border border-[#123C32]/20">3</span><p class="font-display font-bold text-[11px] sm:text-sm text-[#123C32] leading-tight">Review &amp; Pay</p></li>
         </ol>
       </nav>
 

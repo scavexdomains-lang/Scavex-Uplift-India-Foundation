@@ -60,6 +60,7 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   letter-spacing: -0.02em;
+  overflow-wrap: break-word;
 }
 
 .font-editorial {
@@ -68,7 +69,14 @@ h1, h2, h3, h4, h5, h6 {
 
 .font-brand {
   font-family: var(--font-brand);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.05em;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 640px) {
+  .font-brand {
+    letter-spacing: 0.1em;
+  }
 }
 
 [hidden] {
