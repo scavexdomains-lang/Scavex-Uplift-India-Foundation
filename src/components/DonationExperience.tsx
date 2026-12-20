@@ -8,7 +8,6 @@ import {
   AlertCircle,
   CheckCircle2,
   Download,
-  FileSearch,
   HeartHandshake,
   Lock,
   ShieldCheck,
@@ -35,16 +34,6 @@ interface VerifiedSuccessData {
   donorName: string;
   paidAt: string;
   receiptToken: string;
-}
-
-interface LookupResult {
-  donationRef: string;
-  receiptNumber: string;
-  donorName: string;
-  amountInr: number;
-  purpose: string;
-  paidAt: string;
-  downloadUrl: string;
 }
 
 function loadRazorpayCheckoutScript(): Promise<boolean> {
@@ -105,14 +94,6 @@ export function DonationExperience() {
     text: string;
   } | null>(null);
   const [successData, setSuccessData] = useState<VerifiedSuccessData | null>(null);
-
-  // Secure Receipt Lookup State
-  const [lookupRef, setLookupRef] = useState("");
-  const [lookupEmail, setLookupEmail] = useState("");
-  const [lookupMobileLast4, setLookupMobileLast4] = useState("");
-  const [lookupLoading, setLookupLoading] = useState(false);
-  const [lookupError, setLookupError] = useState("");
-  const [lookupResult, setLookupResult] = useState<LookupResult | null>(null);
 
   const formSectionRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
@@ -310,34 +291,6 @@ export function DonationExperience() {
         text: "An unexpected error occurred while initiating checkout.",
       });
       setSubmitting(false);
-    }
-  };
-
-  const handleReceiptLookup = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLookupError("");
-    setLookupResult(null);
-    setLookupLoading(true);
-    try {
-      const res = await fetch("/api/donations/lookup", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          reference: lookupRef,
-          email: lookupEmail,
-          mobileLast4: lookupMobileLast4,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setLookupError(data.error || "Unable to locate matching verified receipt.");
-      } else {
-        setLookupResult(data);
-      }
-    } catch {
-      setLookupError("Network error while looking up receipt.");
-    } finally {
-      setLookupLoading(false);
     }
   };
 
@@ -980,118 +933,6 @@ export function DonationExperience() {
                 </button>
               </form>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECURE RECEIPT RETRIEVAL SECTION */}
-      <section
-        id="receipt-lookup"
-        className="py-16 bg-[#EAF0E9] border-t border-[#087D58]/15 scroll-mt-24"
-      >
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="rounded-2xl bg-white p-7 sm:p-10 border border-[#123C32]/15 shadow-sm space-y-6">
-            <div className="flex items-start gap-4">
-              <div className="w-11 h-11 rounded-xl bg-[#123C32] text-[#E9D8AE] flex items-center justify-center shrink-0">
-                <FileSearch className="w-5 h-5" aria-hidden="true" />
-              </div>
-              <div>
-                <h2 className="font-display font-bold text-2xl text-[#123C32]">
-                  Secure Donation Receipt Retrieval
-                </h2>
-                <p className="text-sm text-[#252B29]/75 mt-1">
-                  Already completed a verified contribution? Retrieve your official PDF Donation
-                  Receipt by verifying your reference, email address, and the last 4 digits of your
-                  registered mobile number.
-                </p>
-              </div>
-            </div>
-
-            <form onSubmit={handleReceiptLookup} className="grid sm:grid-cols-3 gap-4 items-end">
-              <div>
-                <label htmlFor="lookup-ref" className="block text-xs font-bold uppercase tracking-wider text-[#123C32] mb-1.5">
-                  Donation Ref / Receipt No.
-                </label>
-                <input
-                  id="lookup-ref"
-                  type="text"
-                  required
-                  value={lookupRef}
-                  onChange={(e) => setLookupRef(e.target.value)}
-                  placeholder="SUIF-DON-... or SUIF-RCT-..."
-                  className="field-control font-mono text-sm"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="lookup-email" className="block text-xs font-bold uppercase tracking-wider text-[#123C32] mb-1.5">
-                  Registered Email
-                </label>
-                <input
-                  id="lookup-email"
-                  type="email"
-                  required
-                  value={lookupEmail}
-                  onChange={(e) => setLookupEmail(e.target.value)}
-                  placeholder="name@example.com"
-                  className="field-control text-sm"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="lookup-mobile4" className="block text-xs font-bold uppercase tracking-wider text-[#123C32] mb-1.5">
-                  Last 4 Mobile Digits
-                </label>
-                <input
-                  id="lookup-mobile4"
-                  type="text"
-                  inputMode="numeric"
-                  maxLength={4}
-                  pattern="\d{4}"
-                  required
-                  value={lookupMobileLast4}
-                  onChange={(e) => setLookupMobileLast4(e.target.value.replace(/\D/g, ""))}
-                  placeholder="4321"
-                  className="field-control font-mono text-sm"
-                />
-              </div>
-
-              <div className="sm:col-span-3">
-                <button
-                  type="submit"
-                  disabled={lookupLoading}
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-2.5 rounded-lg bg-[#123C32] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#087D58] transition-colors"
-                >
-                  <span>{lookupLoading ? "Verifying..." : "Verify & Retrieve Receipt"}</span>
-                </button>
-              </div>
-            </form>
-
-            {lookupError && (
-              <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg p-3">
-                {lookupError}
-              </p>
-            )}
-
-            {lookupResult && (
-              <div className="p-5 rounded-xl bg-[#F8F7F2] border border-[#087D58]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="space-y-1 text-sm">
-                  <p className="font-bold text-[#123C32]">
-                    Receipt {lookupResult.receiptNumber} Verified
-                  </p>
-                  <p className="text-[#252B29]/80">
-                    ₹{lookupResult.amountInr.toLocaleString("en-IN")} • {lookupResult.purpose}
-                  </p>
-                </div>
-                <a
-                  href={lookupResult.downloadUrl}
-                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-lg bg-[#087D58] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#123C32] transition-colors shrink-0"
-                >
-                  <Download className="w-4 h-4" aria-hidden="true" />
-                  <span>Download PDF</span>
-                </a>
-              </div>
-            )}
           </div>
         </div>
       </section>

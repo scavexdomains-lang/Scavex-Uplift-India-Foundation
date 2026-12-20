@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MAIN_NAV_ITEMS, SITE_META } from "@/data/foundation";
 import { BrandLogo } from "./BrandLogo";
-import { ShieldCheck, FileText, ArrowRight } from "lucide-react";
+import { ShieldCheck, ArrowRight } from "lucide-react";
 
 export function Footer() {
   const pathname = usePathname();
@@ -151,13 +151,6 @@ export function Footer() {
               >
                 <span>Donate Now</span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#E9D8AE]" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/funds-and-donations#receipt-lookup"
-                className="inline-flex items-center justify-center gap-1.5 w-full px-4 py-2 rounded-lg bg-white border border-[#123C32]/20 text-[#123C32] text-xs font-semibold hover:bg-[#EAF0E9] transition-colors"
-              >
-                <FileText className="w-3.5 h-3.5 text-[#087D58]" aria-hidden="true" />
-                <span>Retrieve Receipt</span>
               </Link>
             </div>
           </div>

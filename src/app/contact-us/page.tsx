@@ -109,18 +109,12 @@ export default function ContactUsPage() {
 
               <div className="rounded-2xl bg-[#EAF0E9] border border-[#087D58]/20 p-6 space-y-3">
                 <h3 className="font-display font-bold text-base text-[#123C32]">
-                  Looking for a Donation Receipt?
+                  Donation &amp; Receipt Assistance
                 </h3>
                 <p className="text-xs sm:text-sm text-[#252B29]/80 leading-relaxed">
-                  Verified contributors can retrieve and download their PDF Donation Receipt
-                  immediately using our secure Receipt Retrieval portal.
+                  For questions regarding a past contribution or receipt, please submit a Donation
+                  Enquiry through the form with your donation reference number.
                 </p>
-                <Link
-                  href="/funds-and-donations#receipt-lookup"
-                  className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#087D58] hover:text-[#123C32] underline"
-                >
-                  Go to Secure Receipt Retrieval &rarr;
-                </Link>
               </div>
             </div>
           </div>

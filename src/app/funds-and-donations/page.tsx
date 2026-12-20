@@ -48,12 +48,6 @@ export default function FundsAndDonationsPage() {
                   <span>MAKE A CONTRIBUTION</span>
                   <ArrowDown className="w-4 h-4 text-[#E9D8AE]" aria-hidden="true" />
                 </a>
-                <a
-                  href="#receipt-lookup"
-                  className="inline-flex items-center gap-2 min-h-[50px] px-6 py-3 rounded-xl bg-white border border-[#123C32]/20 text-[#123C32] text-xs sm:text-sm font-semibold hover:bg-[#EAF0E9] transition-colors"
-                >
-                  <span>Retrieve Existing Receipt</span>
-                </a>
               </div>
             </div>
           </HeroEntrance>

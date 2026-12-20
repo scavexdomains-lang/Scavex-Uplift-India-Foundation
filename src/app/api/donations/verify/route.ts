@@ -130,7 +130,7 @@ export async function POST(req: Request) {
           status: "pending",
           donationRef: donation.donationRef,
           message:
-            "Your payment is currently pending confirmation from your bank. Once captured, your receipt will be available via Receipt Retrieval.",
+            "Your payment is currently pending confirmation from your bank. Once captured, our team can issue your receipt upon enquiry.",
         },
         { status: 202 }
       );
