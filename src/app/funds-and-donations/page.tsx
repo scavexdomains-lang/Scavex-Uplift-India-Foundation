@@ -39,7 +39,11 @@ export default function FundsAndDonationsPage() {
           <HeroEntrance delay={0.14}>
             <div className="max-w-3xl space-y-4 text-base sm:text-lg text-[#252B29]/85 leading-relaxed">
               <p>
-                Support the charitable objectives of Scavex Uplift India Foundation through
+                Support the charitable objectives of{" "}
+                <span className="font-brand text-[0.82em] text-[#123C32]">
+                  SCAVEX UPLIFT INDIA FOUNDATION
+                </span>{" "}
+                through
                 voluntary contributions.
               </p>
               <p>

@@ -1,7 +1,7 @@
 export const SITE_META = {
   name: "Scavex Uplift India Foundation",
   shortName: "Scavex Uplift",
-  tagline: "Empowering Communities. Transforming Lives. Building a Better Tomorrow.",
+  tagline: "Igniting India Infinitely",
   supportingPhrase: "Education. Empowerment. Sustainability. Social Responsibility.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://scavexuplift.org",
   // Only populate verified contact details if configured via official environment variables
@@ -461,6 +461,26 @@ export const CHARITY_CATEGORIES: CharityCategory[] = [
     donationCategory: "Sports and Cricket Development",
     layoutVariant: "ivory-grid",
   },
+  {
+    number: "11",
+    id: "civic-responsibility-political-awareness",
+    title: "Civic Responsibility and Political Awareness",
+    description:
+      "Promoting political awareness, civic responsibility, and civic empowerment among citizens through education, workshops, campaigns, and awareness programs in accordance with applicable laws.",
+    objectiveNote:
+      "All civic and public-awareness initiatives are conducted strictly as non-partisan educational outreach in accordance with applicable laws.",
+    subcategories: [
+      "Political Awareness Education",
+      "Civic Responsibility Programs",
+      "Civic Empowerment Workshops",
+      "Citizen Awareness Campaigns",
+      "Constitutional & Civic Literacy",
+      "Lawful Public Participation",
+    ],
+    image: REPRESENTATIVE_IMAGES.heroCommunity,
+    donationCategory: "General Foundation Support",
+    layoutVariant: "sage-feature",
+  },
 ];
 
 export const ABOUT_PILLARS = [
@@ -478,13 +498,14 @@ export const ABOUT_PILLARS = [
   },
   {
     number: "02",
-    title: "Social Welfare and Humanitarian Support",
+    title: "Social Welfare, Civic Empowerment and Humanitarian Support",
     summary:
-      "Supporting community welfare, emergency preparedness, and humanitarian relief activities, including compassionate assistance during natural disasters and crises.",
+      "Supporting community welfare, civic responsibility and political awareness under applicable laws, emergency preparedness, and humanitarian relief activities during natural disasters and crises.",
     objectives: [
+      "Promote political awareness, civic responsibility, and civic empowerment through education, workshops, campaigns, and awareness programs under applicable laws.",
       "Promote community welfare and inclusive social support initiatives.",
       "Prepare and coordinate humanitarian relief activities during emergencies and natural disasters.",
-      "Encourage civic participation and shared community responsibility.",
+      "Encourage active civic participation and shared community responsibility.",
     ],
   },
   {
@@ -653,6 +674,7 @@ export const VOLUNTEER_PATHWAYS = [
 
 export const VOLUNTEER_INTEREST_AREAS = [
   "Education",
+  "Civic Responsibility & Political Awareness",
   "Environment",
   "Agriculture",
   "Women Welfare",
@@ -665,6 +687,247 @@ export const VOLUNTEER_INTEREST_AREAS = [
   "Science Awareness",
   "Other",
 ] as const;
+
+export interface CharterActivityModule {
+  code: string;
+  title: string;
+  summary: string;
+  activities: string[];
+  legalNote?: string;
+  serviceHref: string;
+  image: (typeof REPRESENTATIVE_IMAGES)[keyof typeof REPRESENTATIVE_IMAGES];
+}
+
+export interface CharterClauseGroup {
+  clauseNumber: string;
+  shortLabel: string;
+  title: string;
+  subtitle: string;
+  modules: CharterActivityModule[];
+}
+
+/**
+ * Structured representation of all 4 Official Foundation Charter Clauses
+ * formatted into scannable graphical modules rather than dumped paragraphs.
+ */
+export const CHARTER_CLAUSES: CharterClauseGroup[] = [
+  {
+    clauseNumber: "01",
+    shortLabel: "Civic, Ecology, Rural & Heritage",
+    title: "Civic Empowerment, Sustainability, Rural Growth & Heritage",
+    subtitle: "Clause 1 — Citizen empowerment, natural conservation, sustainable agriculture, and traditional cultural preservation.",
+    modules: [
+      {
+        code: "1A",
+        title: "Political Awareness & Civic Empowerment",
+        summary: "Promoting political awareness, civic responsibility, and civic empowerment among citizens.",
+        activities: [
+          "Civic Education",
+          "Citizen Workshops",
+          "Awareness Campaigns",
+          "Lawful Empowerment Programs",
+        ],
+        legalNote: "Conducted strictly in accordance with applicable laws.",
+        serviceHref: "/charity-services#civic-responsibility-political-awareness",
+        image: REPRESENTATIVE_IMAGES.heroCommunity,
+      },
+      {
+        code: "1B",
+        title: "Environmental Sustainability & Climate Balance",
+        summary: "Working towards environmental sustainability, conservation of natural resources, and ecological balance.",
+        activities: [
+          "Natural Resource Conservation",
+          "Climate Awareness",
+          "Ecological Balance",
+          "Environmental Stewardship",
+        ],
+        serviceHref: "/charity-services#environmental-sustainability",
+        image: REPRESENTATIVE_IMAGES.environmentAgriculture,
+      },
+      {
+        code: "1C",
+        title: "Agriculture & Rural Advancement",
+        summary: "Supporting agriculture development, rural advancement, sustainable farming practices, and farmer outreach.",
+        activities: [
+          "Agriculture Development",
+          "Rural Advancement",
+          "Sustainable Farming Practices",
+          "Farmer Awareness Programs",
+        ],
+        serviceHref: "/charity-services#agriculture-rural-development",
+        image: REPRESENTATIVE_IMAGES.environmentAgriculture,
+      },
+      {
+        code: "1D",
+        title: "Cultural Sciences, Temples & Spiritual Heritage",
+        summary: "Encouraging traditional knowledge systems alongside preservation of cultural and spiritual heritage.",
+        activities: [
+          "Astrology & Cultural Sciences",
+          "Spirituality & Traditional Knowledge",
+          "Temple Construction Support",
+          "Spiritual Tours & Heritage Preservation",
+        ],
+        legalNote: "Subject to applicable laws.",
+        serviceHref: "/charity-services#cultural-spiritual-heritage",
+        image: REPRESENTATIVE_IMAGES.culturalHeritage,
+      },
+    ],
+  },
+  {
+    clauseNumber: "02",
+    shortLabel: "Education, Science & Preventive Health",
+    title: "Education, Scientific Curiosity, Livelihoods & Public Health",
+    subtitle: "Clause 2 — Holistic learning, space & life sciences awareness, employability, and preventive healthcare.",
+    modules: [
+      {
+        code: "2A",
+        title: "Education in All Forms & Wellbeing",
+        summary: "Promoting diverse educational pathways, sports, yoga, traditional herbals knowledge, and holistic wellbeing.",
+        activities: [
+          "Academic & Skill Education",
+          "Language Learning",
+          "Cinema & Media Education",
+          "Sports, Yoga & Traditional Herbals",
+          "Physical & Mental Wellbeing",
+        ],
+        serviceHref: "/charity-services#education-skill-development",
+        image: REPRESENTATIVE_IMAGES.educationSkills,
+      },
+      {
+        code: "2B",
+        title: "Science, Innovation & Space Research Awareness",
+        summary: "Promoting curiosity in science, life sciences, innovation, and space research awareness.",
+        activities: [
+          "Science Exposure Programs",
+          "Educational Seminars",
+          "Life Sciences Awareness",
+          "Space Research Initiatives",
+        ],
+        serviceHref: "/charity-services#science-innovation-research",
+        image: REPRESENTATIVE_IMAGES.scienceInnovation,
+      },
+      {
+        code: "2C",
+        title: "Employability, Entrepreneurship & Livelihoods",
+        summary: "Providing education and skill development programs aimed at enhancing employability and entrepreneurship.",
+        activities: [
+          "Employability Development",
+          "Entrepreneurship Programs",
+          "Livelihood Opportunities",
+          "Vocational Readiness",
+        ],
+        serviceHref: "/charity-services#education-skill-development",
+        image: REPRESENTATIVE_IMAGES.educationSkills,
+      },
+      {
+        code: "2D",
+        title: "Healthcare & Preventive Health Education",
+        summary: "Promoting healthcare, personal wellbeing, and preventive healthcare awareness across communities.",
+        activities: [
+          "Preventive Healthcare Awareness",
+          "Public Health Education",
+          "Wellbeing Literacy",
+        ],
+        serviceHref: "/charity-services#healthcare-public-wellbeing",
+        image: REPRESENTATIVE_IMAGES.healthcareWellbeing,
+      },
+    ],
+  },
+  {
+    clauseNumber: "03",
+    shortLabel: "Relief, Women EAP & Public Awareness",
+    title: "Social Welfare, Women Entrepreneurship & Health Campaigns",
+    subtitle: "Clause 3 — Humanitarian relief, Women Entrepreneurship Awareness Programs (EAP), and vital public awareness.",
+    modules: [
+      {
+        code: "3A",
+        title: "Social Welfare & Humanitarian Relief",
+        summary: "Undertaking community development and humanitarian relief during natural disasters and emergencies.",
+        activities: [
+          "Social Welfare Initiatives",
+          "Community Development",
+          "Natural Disaster Assistance",
+          "Emergency Relief Activities",
+        ],
+        serviceHref: "/charity-services#social-welfare-humanitarian",
+        image: REPRESENTATIVE_IMAGES.humanitarianSupport,
+      },
+      {
+        code: "3B",
+        title: "Women Welfare & Entrepreneurship Awareness (EAP)",
+        summary: "Organizing women welfare Entrepreneurship Awareness Programs (EAP) to encourage self-employment and innovation.",
+        activities: [
+          "Women Welfare Support",
+          "Entrepreneurship Awareness (EAP)",
+          "Self-Employment Encouragement",
+          "Practical Innovation",
+        ],
+        serviceHref: "/charity-services#women-welfare-entrepreneurship",
+        image: REPRESENTATIVE_IMAGES.womenWelfare,
+      },
+      {
+        code: "3C",
+        title: "Public Health & Social Awareness Campaigns",
+        summary: "Promoting responsible awareness programs for public health, safety, and social wellbeing.",
+        activities: [
+          "Sex Education Awareness",
+          "AIDS Awareness Programs",
+          "Alcohol De-addiction",
+          "Anti-Smoking & Anti-Drug Drives",
+        ],
+        serviceHref: "/charity-services#healthcare-public-wellbeing",
+        image: REPRESENTATIVE_IMAGES.healthcareWellbeing,
+      },
+    ],
+  },
+  {
+    clauseNumber: "04",
+    shortLabel: "Non-Profit Mandate & Cricket",
+    title: "Non-Profit Operations & Cricket Development at All Levels",
+    subtitle: "Clause 4 — Pure charitable application of income, cricket infrastructure, competitions, and body collaborations.",
+    modules: [
+      {
+        code: "4A",
+        title: "Non-Profit & Charitable Mandate",
+        summary: "Carrying out all activities in a non-profit and charitable manner without profit-earning motive.",
+        activities: [
+          "Zero Profit-Earning Motive",
+          "Income Applied Solely to Objects",
+          "Transparent Stewardship",
+        ],
+        serviceHref: "/policies#financial-transparency",
+        image: REPRESENTATIVE_IMAGES.aboutVision,
+      },
+      {
+        code: "4B",
+        title: "Cricket Coaching, Events & Infrastructure",
+        summary: "Promoting and nurturing cricket at all levels through structured training, events, scouting, and facilities.",
+        activities: [
+          "Coaching & Training Programs",
+          "Tournaments, Matches & Leagues",
+          "Talent Scouting & Skills",
+          "Facilities for Players, Coaches, Officials & Enthusiasts",
+        ],
+        serviceHref: "/charity-services#sports-yoga-cricket",
+        image: REPRESENTATIVE_IMAGES.cricketDevelopment,
+      },
+      {
+        code: "4C",
+        title: "Cricket Body Collaborations & Competitions",
+        summary: "Objective to affiliate, collaborate, and maintain formal relationships with recognised cricket bodies and conduct competition activities.",
+        activities: [
+          "TNCA Relationship Objective",
+          "BCCI Relationship Objective",
+          "ICC Relationship Objective",
+          "National/International Bodies & Competitions",
+        ],
+        legalNote: "Pursued strictly in accordance with applicable laws and necessary approvals; does not imply existing affiliation.",
+        serviceHref: "/charity-services#cricket-institutional-collaboration",
+        image: REPRESENTATIVE_IMAGES.cricketDevelopment,
+      },
+    ],
+  },
+];
 
 export const VOLUNTEER_PARTICIPATION_TYPES = [
   "Volunteer",

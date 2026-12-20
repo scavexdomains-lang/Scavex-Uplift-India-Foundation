@@ -24,15 +24,21 @@ export function Footer() {
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
           {/* Brand & Non-Profit Institutional Summary */}
-          <div className="lg:col-span-4 space-y-5">
+          <div className="lg:col-span-4 space-y-4">
             <Link href="/" className="inline-block rounded-lg">
               <BrandLogo variant="light" />
             </Link>
-            <p className="text-sm text-[#123C32] font-semibold leading-relaxed">
+            <p className="font-brand text-[10px] tracking-[0.14em] uppercase text-[#123C32]">
+              {SITE_META.name}
+            </p>
+            <p className="font-editorial italic text-lg text-[#087D58] font-semibold leading-snug">
               {SITE_META.tagline}
             </p>
             <p className="text-sm text-[#252B29]/80 leading-relaxed">
-              Scavex Uplift India Foundation is established with a non-profit and charitable
+              <span className="font-brand text-[0.84em] text-[#123C32]">
+                SCAVEX UPLIFT INDIA FOUNDATION
+              </span>{" "}
+              is established with a non-profit and charitable
               vision supporting education, community welfare, environmental sustainability,
               agriculture, healthcare awareness, cultural preservation, and sports development.
             </p>

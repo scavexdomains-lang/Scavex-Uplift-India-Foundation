@@ -198,8 +198,11 @@ export function Header() {
               })}
             </ul>
 
-            <div className="mt-6 p-4 rounded-xl bg-white border border-[#123C32]/10">
-              <p className="text-xs text-[#123C32]/80 font-medium leading-relaxed">
+            <div className="mt-6 p-4 rounded-xl bg-white border border-[#123C32]/10 space-y-1">
+              <p className="font-brand text-[9px] uppercase text-[#123C32]">
+                {SITE_META.name}
+              </p>
+              <p className="font-editorial italic text-sm text-[#087D58] font-semibold leading-relaxed">
                 {SITE_META.tagline}
               </p>
             </div>

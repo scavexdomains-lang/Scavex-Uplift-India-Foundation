@@ -80,6 +80,27 @@ interface SectionHeadingBoxProps {
   className?: string;
 }
 
+const BRAND_REGEX = /(Scavex Uplift India Foundation)/gi;
+
+function renderWithBrandFont(text: string, isHeading = false): React.ReactNode {
+  const parts = text.split(BRAND_REGEX);
+  if (parts.length === 1) return text;
+  return parts.map((part, idx) =>
+    part.toLowerCase() === "scavex uplift india foundation" ? (
+      <span
+        key={idx}
+        className={`font-brand uppercase ${
+          isHeading ? "text-[0.76em] tracking-[0.08em] text-[#087D58] inline-block" : "text-[0.85em] tracking-[0.08em] text-[#123C32]"
+        }`}
+      >
+        {part}
+      </span>
+    ) : (
+      <React.Fragment key={idx}>{part}</React.Fragment>
+    )
+  );
+}
+
 /**
  * Animated highlighted institutional heading box used across sections for clear visual hierarchy.
  */
@@ -132,7 +153,7 @@ export function SectionHeadingBox({
         </span>
 
         <HeadingTag className="font-display font-bold text-2xl sm:text-4xl lg:text-[42px] text-[#123C32] leading-[1.15]">
-          {title}
+          {renderWithBrandFont(title, true)}
         </HeadingTag>
 
         {!shouldReduceMotion ? (
@@ -156,7 +177,7 @@ export function SectionHeadingBox({
 
         {description && (
           <p className="text-sm sm:text-base text-[#252B29]/80 leading-relaxed pt-1">
-            {description}
+            {renderWithBrandFont(description, false)}
           </p>
         )}
       </div>

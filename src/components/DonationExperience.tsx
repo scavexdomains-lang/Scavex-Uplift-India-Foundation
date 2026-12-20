@@ -1194,7 +1194,11 @@ export function DonationExperience() {
 
                     <div className="p-4 rounded-xl bg-white border border-[#C6A052]/40 text-xs text-[#252B29]/80 leading-relaxed">
                       <strong>Important Disclosure:</strong> Voluntary contributions support the
-                      charitable objectives of Scavex Uplift India Foundation. After successful
+                      charitable objectives of{" "}
+                      <span className="font-brand text-[0.85em] text-[#123C32]">
+                        SCAVEX UPLIFT INDIA FOUNDATION
+                      </span>
+                      . After successful
                       server-side verification, an official <strong>Donation Receipt</strong> (not a
                       GST tax invoice) is issued. Tax exemptions (80G/12AB) and FCRA eligibility are
                       not claimed unless separately notified with verified statutory approval.

@@ -39,7 +39,7 @@ export default function CharityServicesPage() {
           <SectionHeadingBox
             eyebrow="Institutional Service Directory"
             title="Charity Services & Development Objectives"
-            description="Scavex Uplift India Foundation aims to promote social progress across ten structured charitable categories. Each area below reflects the organisation's stated objectives, which we seek to support through awareness, education, community participation, and lawful institutional collaboration."
+            description="Scavex Uplift India Foundation aims to promote social progress across eleven structured charitable categories—spanning education, civic empowerment, science awareness, environment, agriculture, women welfare, healthcare, humanitarian relief, cultural heritage, and cricket development."
             headingTag="h1"
             accent="emerald"
           />

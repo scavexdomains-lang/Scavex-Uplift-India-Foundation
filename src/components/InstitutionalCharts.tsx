@@ -117,7 +117,8 @@ export function CharterScopeChart() {
                   Charitable Mandate Scope ({totalSubcategories} Stated Focus Areas)
                 </h3>
                 <p className="text-xs text-[#252B29]/70">
-                  Factual distribution of initiatives defined across our 10 directory categories
+                  Factual distribution of initiatives defined across our {CHARITY_CATEGORIES.length}{" "}
+                  directory categories
                 </p>
               </div>
             </div>
@@ -221,7 +222,7 @@ export function CharterScopeChart() {
                   viewBox="0 0 240 240"
                   className="w-56 h-56"
                   role="img"
-                  aria-label="Ring chart showing share of stated initiatives across 10 charity categories"
+                  aria-label={`Ring chart showing share of stated initiatives across ${CHARITY_CATEGORIES.length} charity categories`}
                 >
                   <g transform="rotate(-90 120 120)">
                     {donutSegments.map((seg) => {

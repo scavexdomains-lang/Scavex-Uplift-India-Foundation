@@ -52,10 +52,10 @@ const PILLAR_VISUALS: Record<string, PillarVisualMeta> = {
   "02": {
     number: "02",
     image: REPRESENTATIVE_IMAGES.humanitarianSupport,
-    categoryIds: ["social-welfare-humanitarian"],
+    categoryIds: ["social-welfare-humanitarian", "civic-responsibility-political-awareness"],
     donationPurpose: "Social Welfare and Humanitarian Relief",
     serviceAnchor: "/charity-services#social-welfare-humanitarian",
-    themeLabel: "Welfare & Emergency Readiness",
+    themeLabel: "Welfare, Civic Empowerment & Relief",
     accentBg: "bg-[#EAF0E9]/70",
     accentBorder: "border-[#087D58]/25",
     icon: HeartHandshake,

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import {
   CHARITABLE_FOCUS_AREAS,
+  CHARITY_CATEGORIES,
   REPRESENTATIVE_IMAGES,
   SITE_META,
 } from "@/data/foundation";
@@ -32,6 +33,7 @@ import {
   NationalFrameworkDiagram,
   PillarSynergyDiagram,
 } from "@/components/InstitutionalCharts";
+import { CharterActivitiesMatrix } from "@/components/CharterActivitiesMatrix";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -72,7 +74,7 @@ export default function HomePage() {
                       />
                     </div>
                     <div className="space-y-1">
-                      <span className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#EAF0E9] border border-[#087D58]/20 text-[11px] font-bold uppercase tracking-[0.2em] text-[#087D58]">
+                      <span className="font-brand inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF0E9] border border-[#087D58]/20 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#087D58]">
                         SCAVEX UPLIFT INDIA FOUNDATION
                       </span>
                       <p className="font-editorial italic text-lg sm:text-xl text-[#123C32]">
@@ -118,7 +120,10 @@ export default function HomePage() {
               <HeroEntrance delay={0.16}>
                 <div className="space-y-3 text-base sm:text-[17px] text-[#252B29]/85 leading-relaxed">
                   <p>
-                    Scavex Uplift India Foundation is committed to advancing education, social
+                    <span className="font-brand text-[0.82em] text-[#123C32]">
+                      SCAVEX UPLIFT INDIA FOUNDATION
+                    </span>{" "}
+                    is committed to advancing education, social
                     welfare, environmental sustainability, community development, cultural
                     preservation and public awareness through charitable and development-oriented
                     initiatives.
@@ -156,7 +161,7 @@ export default function HomePage() {
                   {[
                     { title: "For Donors", sub: "Razorpay + PDF Receipt", href: "/funds-and-donations" },
                     { title: "For Volunteers", sub: "6 Participation Paths", href: "/join-with-us" },
-                    { title: "Service Charter", sub: "10 Categories • 79 Areas", href: "/charity-services" },
+                    { title: "Service Charter", sub: `${CHARITY_CATEGORIES.length} Categories • ${CHARITY_CATEGORIES.reduce((s, c) => s + c.subcategories.length, 0)} Areas`, href: "/charity-services" },
                   ].map((gw) => (
                     <Link
                       key={gw.title}
@@ -225,8 +230,13 @@ export default function HomePage() {
           <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               { value: "07", label: "Institutional Objective Pillars" },
-              { value: "10", label: "Charity Service Categories" },
-              { value: "79", label: "Stated Focus Initiatives" },
+              { value: String(CHARITY_CATEGORIES.length), label: "Charity Service Categories" },
+              {
+                value: String(
+                  CHARITY_CATEGORIES.reduce((sum, c) => sum + c.subcategories.length, 0)
+                ),
+                label: "Stated Focus Initiatives",
+              },
               { value: "100%", label: "Server-Verified Payment & PDF Receipts" },
             ].map((stat) => (
               <div
@@ -265,7 +275,10 @@ export default function HomePage() {
 
               <div className="space-y-4 text-[#252B29]/90 text-base sm:text-[17px] leading-relaxed">
                 <p>
-                  Scavex Uplift India Foundation is established with a broad vision of supporting
+                  <span className="font-brand text-[0.82em] text-[#123C32]">
+                    SCAVEX UPLIFT INDIA FOUNDATION
+                  </span>{" "}
+                  is established with a broad vision of supporting
                   social development and public welfare through education, awareness, community
                   participation, environmental sustainability and cultural preservation.
                 </p>
@@ -294,7 +307,7 @@ export default function HomePage() {
                   href="/charity-services"
                   className="inline-flex items-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-white border border-[#123C32]/20 text-[#123C32] font-semibold text-sm hover:bg-[#EAF0E9] transition-colors"
                 >
-                  <span>Search 79 Objectives</span>
+                  <span>Search {CHARITY_CATEGORIES.reduce((sum, c) => sum + c.subcategories.length, 0)} Objectives</span>
                 </Link>
               </div>
             </InstitutionalReveal>
@@ -348,10 +361,12 @@ export default function HomePage() {
           <SectionHeadingBox
             eyebrow="Our Charitable Focus & Mandate Data"
             title="Working Across Multiple Areas of Social Development"
-            description="Explore each development domain, review our non-numeric national framework, inspect our thematic gallery, and analyze the distribution of 79 charitable initiatives across 10 categories."
+            description="Explore each development domain, review our official four-clause charter activities, inspect our thematic gallery, and analyze the distribution of initiatives across all categories."
             align="center"
             accent="forest"
           />
+
+          <CharterActivitiesMatrix />
 
           <DevelopmentDomainExplorer />
 

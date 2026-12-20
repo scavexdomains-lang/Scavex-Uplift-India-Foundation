@@ -36,8 +36,8 @@ export function BrandLogo({
           }
         />
         {showSubline && (
-          <span className="mt-0.5 text-[9.5px] sm:text-[10px] font-bold tracking-[0.22em] uppercase text-[#123C32]/85">
-            Uplift India Foundation
+          <span className="font-brand mt-1 text-[8px] sm:text-[9px] tracking-[0.18em] uppercase text-[#123C32]">
+            UPLIFT INDIA FOUNDATION
           </span>
         )}
       </span>

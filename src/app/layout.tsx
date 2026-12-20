@@ -1,5 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Plus_Jakarta_Sans, Cormorant_Garamond, Inter } from "next/font/google";
+import {
+  Manrope,
+  Plus_Jakarta_Sans,
+  Cormorant_Garamond,
+  Inter,
+  Michroma,
+} from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -37,6 +43,13 @@ const inter = Inter({
   display: "swap",
 });
 
+const michroma = Michroma({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-michroma",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -63,7 +76,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${plusJakarta.variable} ${cormorant.variable} ${inter.variable}`}
+      className={`${manrope.variable} ${plusJakarta.variable} ${cormorant.variable} ${inter.variable} ${michroma.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-white text-[#252B29] antialiased selection:bg-[#123C32] selection:text-white">
         <a href="#main-content" className="skip-link visually-hidden">

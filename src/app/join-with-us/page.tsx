@@ -38,7 +38,11 @@ export default function JoinWithUsPage() {
           <HeroEntrance delay={0.14}>
             <div className="max-w-3xl space-y-4 text-base sm:text-lg text-[#252B29]/85 leading-relaxed">
               <p>
-                Participate in the vision of Scavex Uplift India Foundation and contribute towards
+                Participate in the vision of{" "}
+                <span className="font-brand text-[0.82em] text-[#123C32]">
+                  SCAVEX UPLIFT INDIA FOUNDATION
+                </span>{" "}
+                and contribute towards
                 education, environmental sustainability, community development, public awareness,
                 agriculture, cultural preservation and sports development.
               </p>

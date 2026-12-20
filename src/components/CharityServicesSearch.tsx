@@ -6,6 +6,7 @@ import { CHARITY_CATEGORIES } from "@/data/foundation";
 
 export function CharityServicesSearch() {
   const [query, setQuery] = useState("");
+  const totalInitiatives = CHARITY_CATEGORIES.reduce((s, c) => s + c.subcategories.length, 0);
 
   const matches = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -68,7 +69,7 @@ export function CharityServicesSearch() {
         <span className="text-xs font-semibold text-[#252B29]/70 shrink-0">
           {query.trim()
             ? `${matches.length} matching categor${matches.length === 1 ? "y" : "ies"}`
-            : "10 Categories • 79 Initiatives"}
+            : `${CHARITY_CATEGORIES.length} Categories • ${totalInitiatives} Initiatives`}
         </span>
       </form>
 

@@ -261,7 +261,11 @@ export function ContactForm() {
           className="mt-1 w-5 h-5 accent-[#087D58] shrink-0"
         />
         <label htmlFor="contact-privacy" className="text-sm text-[#252B29]/90 leading-relaxed cursor-pointer">
-          I consent to Scavex Uplift India Foundation processing this enquiry in accordance with the{" "}
+          I consent to{" "}
+          <span className="font-brand text-[0.82em] text-[#123C32]">
+            SCAVEX UPLIFT INDIA FOUNDATION
+          </span>{" "}
+          processing this enquiry in accordance with the{" "}
           <Link href="/policies#privacy-policy" className="underline font-semibold text-[#123C32]">
             Privacy Policy
           </Link>{" "}

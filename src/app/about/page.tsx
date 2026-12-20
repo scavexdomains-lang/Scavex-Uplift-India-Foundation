@@ -8,7 +8,9 @@ import {
 } from "@/components/MotionPrimitives";
 import { PillarSynergyDiagram } from "@/components/InstitutionalCharts";
 import { AboutPillarsShowcase } from "@/components/AboutPillarsShowcase";
+import { CharterActivitiesMatrix } from "@/components/CharterActivitiesMatrix";
 import { Breadcrumbs } from "@/components/NavigationChrome";
+import { SITE_META } from "@/data/foundation";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -41,10 +43,23 @@ export default function AboutPage() {
             accent="emerald"
           />
 
+          <div className="inline-flex flex-wrap items-center gap-3 px-4 py-2 rounded-xl bg-white border border-[#C6A052]/40 shadow-2xs">
+            <span className="font-brand text-[10px] sm:text-xs text-[#123C32]">
+              SCAVEX UPLIFT INDIA FOUNDATION
+            </span>
+            <span className="text-[#C6A052]" aria-hidden="true">•</span>
+            <span className="font-editorial italic text-base text-[#087D58]">
+              {SITE_META.tagline}
+            </span>
+          </div>
+
           <HeroEntrance delay={0.14}>
             <div className="max-w-4xl rounded-2xl bg-white/90 border border-[#123C32]/10 p-6 sm:p-8 shadow-sm space-y-4 text-base sm:text-lg text-[#252B29]/85 leading-relaxed">
               <p>
-                Scavex Uplift India Foundation is an organisation established with a broad
+                <span className="font-brand text-[0.82em] text-[#123C32]">
+                  SCAVEX UPLIFT INDIA FOUNDATION
+                </span>{" "}
+                is an organisation established with a broad
                 social-development vision encompassing education, public awareness, environmental
                 sustainability, agricultural advancement, cultural preservation, sports development
                 and community welfare.
@@ -123,6 +138,16 @@ export default function AboutPage() {
           </InstitutionalReveal>
 
           <AboutPillarsShowcase />
+
+          <div className="pt-4 space-y-6">
+            <SectionHeadingBox
+              eyebrow="Official Charter Objects"
+              title="Structured Activities Across Clauses 01–04"
+              description="Every authorised foundation activity presented in an interactive, structured format rather than paragraph blocks."
+              accent="forest"
+            />
+            <CharterActivitiesMatrix />
+          </div>
         </div>
       </section>
 
