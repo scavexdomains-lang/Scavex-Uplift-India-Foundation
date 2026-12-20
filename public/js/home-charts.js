@@ -444,7 +444,7 @@
         top.className = "font-display font-bold text-sm text-[#123C32]";
         top.textContent = m.number + ". " + m.title + " →";
         const sub = document.createElement("p");
-        sub.className = "text-xs text-[#252B29]/75 mt-1 truncate";
+        sub.className = "text-xs text-[#252B29]/75 mt-1 leading-relaxed";
         sub.textContent = m.subs.join(" • ");
         a.appendChild(top);
         a.appendChild(sub);

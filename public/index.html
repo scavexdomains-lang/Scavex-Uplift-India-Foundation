@@ -26,20 +26,21 @@
   <div id="scroll-progress" aria-hidden="true" style="transform:scaleX(0);transform-origin:0% 50%" class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-gradient-to-r from-[#087D58] via-[#C6A052] to-[#123C32] pointer-events-none"></div>
   <header id="site-header" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-[#123C32]/8">
     <div aria-hidden="true" class="h-[3px] w-full bg-gradient-to-r from-[#123C32] via-[#087D58] to-[#C6A052]"></div>
-    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="h-[72px] lg:h-[80px] flex items-center justify-between gap-4">
-        <a href="/" class="shrink-0 rounded-lg py-1" aria-label="Scavex Uplift India Foundation — Home">
+    <div class="max-w-[1380px] mx-auto px-3.5 sm:px-6 lg:px-8">
+      <div class="h-[68px] sm:h-[74px] lg:h-[80px] flex items-center justify-between gap-2 sm:gap-4">
+        <a href="/" class="shrink-0 rounded-lg py-1 min-w-0" aria-label="Scavex Uplift India Foundation — Home">
           <span class="inline-flex flex-col items-start">
-            <img src="/images/scavex-logo.webp" alt="Scavex Uplift India Foundation Logo" width="1560" height="463" class="h-7 sm:h-8 w-auto object-contain" />
-            <span class="font-brand mt-1 text-[8px] sm:text-[9px] tracking-[0.18em] uppercase text-[#123C32]">UPLIFT INDIA FOUNDATION</span>
+            <img src="/images/scavex-logo.webp" alt="Scavex Uplift India Foundation Logo" width="1560" height="463" class="h-6 sm:h-8 w-auto object-contain" />
+            <span class="font-brand mt-0.5 sm:mt-1 text-[7px] sm:text-[9px] tracking-[0.12em] sm:tracking-[0.18em] uppercase text-[#123C32]">UPLIFT INDIA FOUNDATION</span>
           </span>
         </a>
         <nav aria-label="Primary" class="hidden xl:flex items-center gap-1"><a href="/" aria-current="page" class="relative px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-all rounded-lg text-[#123C32] bg-[#EAF0E9] border border-[#087D58]/20 shadow-2xs">Home<span aria-hidden="true" class="absolute bottom-0.5 left-3.5 right-3.5 h-[2px] rounded-full bg-gradient-to-r from-[#087D58] to-[#C6A052]"></span></a><a href="/about"  class="relative px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-all rounded-lg text-[#252B29]/85 hover:text-[#123C32] hover:bg-[#F8F7F2]">About</a><a href="/charity-services"  class="relative px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-all rounded-lg text-[#252B29]/85 hover:text-[#123C32] hover:bg-[#F8F7F2]">Charity Services</a><a href="/funds-and-donations"  class="relative px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-all rounded-lg text-[#252B29]/85 hover:text-[#123C32] hover:bg-[#F8F7F2]">Funds and Donations</a><a href="/join-with-us"  class="relative px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-all rounded-lg text-[#252B29]/85 hover:text-[#123C32] hover:bg-[#F8F7F2]">Join With Us</a><a href="/gallery"  class="relative px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-all rounded-lg text-[#252B29]/85 hover:text-[#123C32] hover:bg-[#F8F7F2]">Gallery</a><a href="/contact-us"  class="relative px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-all rounded-lg text-[#252B29]/85 hover:text-[#123C32] hover:bg-[#F8F7F2]">Contact Us</a></nav>
-        <div class="flex items-center gap-3 shrink-0">
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <a href="/funds-and-donations" class="sm:hidden inline-flex items-center justify-center px-3 py-2 rounded-lg text-[11px] font-bold tracking-[0.06em] uppercase bg-gradient-to-r from-[#123C32] to-[#087D58] text-white shadow-sm border border-[#C6A052]/30">DONATE</a>
           <a href="/funds-and-donations" class="hidden sm:inline-flex items-center gap-2 px-4 lg:px-5 py-2.5 rounded-lg text-xs lg:text-[13px] font-bold tracking-[0.06em] uppercase transition-all whitespace-nowrap bg-gradient-to-r from-[#123C32] to-[#087D58] text-white hover:from-[#087D58] hover:to-[#123C32] shadow-sm border border-[#C6A052]/30">
             <span>SUPPORT OUR MISSION</span><span aria-hidden="true" class="text-[#E9D8AE]">&nearr;</span>
           </a>
-          <button type="button" id="drawer-open-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#123C32]/15 bg-[#F8F7F2] text-[#123C32] hover:bg-[#EAF0E9] transition-colors">
+          <button type="button" id="drawer-open-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="xl:hidden inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-lg border border-[#123C32]/15 bg-[#F8F7F2] text-[#123C32] hover:bg-[#EAF0E9] transition-colors">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
         </div>
@@ -223,8 +224,8 @@
   </div>
     <div class="grid lg:grid-cols-12 gap-8 items-start">
       <div class="lg:col-span-5 space-y-5">
-        <div class="hidden lg:flex flex-col items-center rounded-2xl bg-white/90 border border-[#123C32]/10 p-4">
-          <svg viewBox="0 0 380 380" class="w-full max-w-[260px] h-auto select-none" role="img" aria-label="Interactive diagram of Scavex Uplift India Foundation seven pillars">
+        <div class="flex flex-col items-center rounded-2xl bg-white/95 border border-[#123C32]/12 p-4 shadow-2xs">
+          <svg viewBox="0 0 380 380" class="w-full max-w-[230px] sm:max-w-[260px] h-auto select-none" role="img" aria-label="Interactive diagram of Scavex Uplift India Foundation seven pillars">
             <circle cx="190" cy="190" r="150" fill="none" stroke="#C6A052" stroke-opacity="0.3" stroke-dasharray="4 6" stroke-width="1.2"/>
             <circle cx="190" cy="190" r="128" fill="none" stroke="#087D58" stroke-opacity="0.24" stroke-width="1.5"/>
             <circle cx="190" cy="190" r="60" fill="#FFFFFF" stroke="#C6A052" stroke-width="2"/>
@@ -236,187 +237,187 @@
           </svg>
         </div>
 
-        <div class="space-y-2.5">
+        <div class="space-y-3.5 sm:space-y-3">
           
-            <div class="rounded-2xl overflow-hidden border border-[#123C32]/12 bg-white shadow-2xs">
-              <button type="button" data-pillar-pill="01" aria-expanded="true" class="w-full text-left px-4 py-3.5 flex items-center justify-between gap-3 transition-colors border-b border-transparent hover:bg-[#EAF0E9]/60">
-                <span class="flex items-center gap-3 min-w-0">
-                  <span class="w-8 h-8 rounded-lg bg-[#EAF0E9] text-[#087D58] font-mono text-xs font-bold inline-flex items-center justify-center shrink-0">01</span>
-                  <span class="font-display font-bold text-sm leading-snug truncate">Education and Knowledge Development</span>
+            <div class="rounded-2xl overflow-hidden border border-[#123C32]/14 bg-white shadow-2xs">
+              <button type="button" data-pillar-pill="01" aria-expanded="true" class="w-full text-left px-4 py-4 flex items-start justify-between gap-3 transition-colors hover:bg-[#EAF0E9]/60">
+                <span class="flex items-start gap-3 min-w-0 flex-1">
+                  <span class="w-8 h-8 rounded-lg bg-[#EAF0E9] text-[#087D58] font-mono text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">01</span>
+                  <span class="font-display font-bold text-sm sm:text-[15px] leading-snug break-words">Education and Knowledge Development</span>
                 </span>
-                <span class="flex items-center gap-2 shrink-0">
-                  <span data-pillar-active-badge class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FAF6EC] text-[#8B6821] border border-[#C6A052]/40">Viewing</span>
+                <span class="flex items-center gap-1.5 shrink-0 pt-0.5">
+                  <span data-pillar-active-badge class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FAF6EC] text-[#8B6821] border border-[#C6A052]/40">Viewing</span>
                   <span data-pillar-chevron class="text-xs font-bold" aria-hidden="true">&#9662;</span>
                 </span>
               </button>
-              <div data-pillar-inline="01"  class="lg:hidden p-4 sm:p-5 bg-[#F8F7F2] border-t border-[#123C32]/10 space-y-4">
+              <div data-pillar-inline="01"  class="lg:hidden p-4 sm:p-5 bg-[#F8F7F2] border-t border-[#123C32]/12 space-y-4">
                 <div class="relative h-44 rounded-xl overflow-hidden border border-[#123C32]/10">
                   <img src="/images/education-skills.webp" alt="Representative visual of youth participating in vocational skill development and academic learning" loading="lazy" class="w-full h-full object-cover" />
-                  <span class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-[#123C32]">Objective 01 of 07</span>
+                  <span class="absolute bottom-2.5 left-2.5 px-3 py-1 rounded-full bg-white/95 text-[11px] font-bold text-[#123C32]">Objective 01 of 07</span>
                 </div>
-                <p class="text-sm text-[#252B29]/85 leading-relaxed">Advancing academic education, vocational and skill development, language learning, cinema and media education, traditional herbal knowledge, employability, entrepreneurship, and livelihood opportunities.</p>
-                <ul class="space-y-1.5">
-                  <li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Promote formal and non-formal academic education and lifelong learning.</span></li><li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Facilitate skill development, vocational training, and employability workshops.</span></li><li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Encourage multilingual language learning and cinema and media education.</span></li><li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Foster entrepreneurship awareness and sustainable livelihood pathways.</span></li>
+                <p class="text-sm text-[#252B29]/90 leading-relaxed">Advancing academic education, vocational and skill development, language learning, cinema and media education, traditional herbal knowledge, employability, entrepreneurship, and livelihood opportunities.</p>
+                <ul class="space-y-2">
+                  <li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Promote formal and non-formal academic education and lifelong learning.</span></li><li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Facilitate skill development, vocational training, and employability workshops.</span></li><li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Encourage multilingual language learning and cinema and media education.</span></li><li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Foster entrepreneurship awareness and sustainable livelihood pathways.</span></li>
                 </ul>
-                <div class="flex flex-wrap gap-2.5 pt-1">
-                  <a href="/charity-services#education-skill-development" class="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg bg-[#123C32] text-white text-xs font-bold">Explore in Charity Services &rarr;</a>
-                  <a href="/funds-and-donations?purpose=Education%20and%20Skill%20Development#donation-form" class="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg bg-white border border-[#C6A052] text-[#123C32] text-xs font-bold">Support This Objective</a>
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                  <a href="/charity-services#education-skill-development" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#123C32] text-white text-xs font-bold text-center">Explore in Charity Services &rarr;</a>
+                  <a href="/funds-and-donations?purpose=Education%20and%20Skill%20Development#donation-form" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#C6A052] text-[#123C32] text-xs font-bold text-center">Support This Objective</a>
                 </div>
               </div>
             </div>
-            <div class="rounded-2xl overflow-hidden border border-[#123C32]/12 bg-white shadow-2xs">
-              <button type="button" data-pillar-pill="02" aria-expanded="false" class="w-full text-left px-4 py-3.5 flex items-center justify-between gap-3 transition-colors border-b border-transparent hover:bg-[#EAF0E9]/60">
-                <span class="flex items-center gap-3 min-w-0">
-                  <span class="w-8 h-8 rounded-lg bg-[#EAF0E9] text-[#087D58] font-mono text-xs font-bold inline-flex items-center justify-center shrink-0">02</span>
-                  <span class="font-display font-bold text-sm leading-snug truncate">Social Welfare, Civic Empowerment and Humanitarian Support</span>
+            <div class="rounded-2xl overflow-hidden border border-[#123C32]/14 bg-white shadow-2xs">
+              <button type="button" data-pillar-pill="02" aria-expanded="false" class="w-full text-left px-4 py-4 flex items-start justify-between gap-3 transition-colors hover:bg-[#EAF0E9]/60">
+                <span class="flex items-start gap-3 min-w-0 flex-1">
+                  <span class="w-8 h-8 rounded-lg bg-[#EAF0E9] text-[#087D58] font-mono text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">02</span>
+                  <span class="font-display font-bold text-sm sm:text-[15px] leading-snug break-words">Social Welfare, Civic Empowerment and Humanitarian Support</span>
                 </span>
-                <span class="flex items-center gap-2 shrink-0">
-                  <span data-pillar-active-badge class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FAF6EC] text-[#8B6821] border border-[#C6A052]/40">Inspect</span>
+                <span class="flex items-center gap-1.5 shrink-0 pt-0.5">
+                  <span data-pillar-active-badge class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FAF6EC] text-[#8B6821] border border-[#C6A052]/40">Inspect</span>
                   <span data-pillar-chevron class="text-xs font-bold" aria-hidden="true">&#9656;</span>
                 </span>
               </button>
-              <div data-pillar-inline="02" hidden class="lg:hidden p-4 sm:p-5 bg-[#F8F7F2] border-t border-[#123C32]/10 space-y-4">
+              <div data-pillar-inline="02" hidden class="lg:hidden p-4 sm:p-5 bg-[#F8F7F2] border-t border-[#123C32]/12 space-y-4">
                 <div class="relative h-44 rounded-xl overflow-hidden border border-[#123C32]/10">
                   <img src="/images/humanitarian-support.webp" alt="Representative visual of volunteers organizing essential community relief supplies" loading="lazy" class="w-full h-full object-cover" />
-                  <span class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-[#123C32]">Objective 02 of 07</span>
+                  <span class="absolute bottom-2.5 left-2.5 px-3 py-1 rounded-full bg-white/95 text-[11px] font-bold text-[#123C32]">Objective 02 of 07</span>
                 </div>
-                <p class="text-sm text-[#252B29]/85 leading-relaxed">Supporting community welfare, civic responsibility and political awareness under applicable laws, emergency preparedness, and humanitarian relief activities during natural disasters and crises.</p>
-                <ul class="space-y-1.5">
-                  <li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Promote political awareness, civic responsibility, and civic empowerment through education, workshops, campaigns, and awareness programs under applicable laws.</span></li><li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Promote community welfare and inclusive social support initiatives.</span></li><li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Prepare and coordinate humanitarian relief activities during emergencies and natural disasters.</span></li><li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Encourage active civic participation and shared community responsibility.</span></li>
+                <p class="text-sm text-[#252B29]/90 leading-relaxed">Supporting community welfare, civic responsibility and political awareness under applicable laws, emergency preparedness, and humanitarian relief activities during natural disasters and crises.</p>
+                <ul class="space-y-2">
+                  <li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Promote political awareness, civic responsibility, and civic empowerment through education, workshops, campaigns, and awareness programs under applicable laws.</span></li><li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Promote community welfare and inclusive social support initiatives.</span></li><li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Prepare and coordinate humanitarian relief activities during emergencies and natural disasters.</span></li><li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Encourage active civic participation and shared community responsibility.</span></li>
                 </ul>
-                <div class="flex flex-wrap gap-2.5 pt-1">
-                  <a href="/charity-services#social-welfare-humanitarian" class="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg bg-[#123C32] text-white text-xs font-bold">Explore in Charity Services &rarr;</a>
-                  <a href="/funds-and-donations?purpose=Social%20Welfare%20and%20Humanitarian%20Relief#donation-form" class="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg bg-white border border-[#C6A052] text-[#123C32] text-xs font-bold">Support This Objective</a>
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                  <a href="/charity-services#social-welfare-humanitarian" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#123C32] text-white text-xs font-bold text-center">Explore in Charity Services &rarr;</a>
+                  <a href="/funds-and-donations?purpose=Social%20Welfare%20and%20Humanitarian%20Relief#donation-form" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#C6A052] text-[#123C32] text-xs font-bold text-center">Support This Objective</a>
                 </div>
               </div>
             </div>
-            <div class="rounded-2xl overflow-hidden border border-[#123C32]/12 bg-white shadow-2xs">
-              <button type="button" data-pillar-pill="03" aria-expanded="false" class="w-full text-left px-4 py-3.5 flex items-center justify-between gap-3 transition-colors border-b border-transparent hover:bg-[#EAF0E9]/60">
-                <span class="flex items-center gap-3 min-w-0">
-                  <span class="w-8 h-8 rounded-lg bg-[#EAF0E9] text-[#087D58] font-mono text-xs font-bold inline-flex items-center justify-center shrink-0">03</span>
-                  <span class="font-display font-bold text-sm leading-snug truncate">Environment and Agricultural Sustainability</span>
+            <div class="rounded-2xl overflow-hidden border border-[#123C32]/14 bg-white shadow-2xs">
+              <button type="button" data-pillar-pill="03" aria-expanded="false" class="w-full text-left px-4 py-4 flex items-start justify-between gap-3 transition-colors hover:bg-[#EAF0E9]/60">
+                <span class="flex items-start gap-3 min-w-0 flex-1">
+                  <span class="w-8 h-8 rounded-lg bg-[#EAF0E9] text-[#087D58] font-mono text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">03</span>
+                  <span class="font-display font-bold text-sm sm:text-[15px] leading-snug break-words">Environment and Agricultural Sustainability</span>
                 </span>
-                <span class="flex items-center gap-2 shrink-0">
-                  <span data-pillar-active-badge class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FAF6EC] text-[#8B6821] border border-[#C6A052]/40">Inspect</span>
+                <span class="flex items-center gap-1.5 shrink-0 pt-0.5">
+                  <span data-pillar-active-badge class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FAF6EC] text-[#8B6821] border border-[#C6A052]/40">Inspect</span>
                   <span data-pillar-chevron class="text-xs font-bold" aria-hidden="true">&#9656;</span>
                 </span>
               </button>
-              <div data-pillar-inline="03" hidden class="lg:hidden p-4 sm:p-5 bg-[#F8F7F2] border-t border-[#123C32]/10 space-y-4">
+              <div data-pillar-inline="03" hidden class="lg:hidden p-4 sm:p-5 bg-[#F8F7F2] border-t border-[#123C32]/12 space-y-4">
                 <div class="relative h-44 rounded-xl overflow-hidden border border-[#123C32]/10">
                   <img src="/images/environment-agriculture.webp" alt="Representative visual of sustainable farmland, green crops, and natural water conservation" loading="lazy" class="w-full h-full object-cover" />
-                  <span class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-[#123C32]">Objective 03 of 07</span>
+                  <span class="absolute bottom-2.5 left-2.5 px-3 py-1 rounded-full bg-white/95 text-[11px] font-bold text-[#123C32]">Objective 03 of 07</span>
                 </div>
-                <p class="text-sm text-[#252B29]/85 leading-relaxed">Promoting environmental stewardship, conservation of natural resources, climate awareness, ecological balance, sustainable farming practices, rural advancement, and farmer awareness.</p>
-                <ul class="space-y-1.5">
-                  <li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Advance natural resource conservation, ecological balance, and climate awareness.</span></li><li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Promote sustainable farming methods and agricultural education.</span></li><li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Support rural development awareness and farmer-focused knowledge sharing.</span></li>
+                <p class="text-sm text-[#252B29]/90 leading-relaxed">Promoting environmental stewardship, conservation of natural resources, climate awareness, ecological balance, sustainable farming practices, rural advancement, and farmer awareness.</p>
+                <ul class="space-y-2">
+                  <li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Advance natural resource conservation, ecological balance, and climate awareness.</span></li><li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Promote sustainable farming methods and agricultural education.</span></li><li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Support rural development awareness and farmer-focused knowledge sharing.</span></li>
                 </ul>
-                <div class="flex flex-wrap gap-2.5 pt-1">
-                  <a href="/charity-services#environmental-sustainability" class="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg bg-[#123C32] text-white text-xs font-bold">Explore in Charity Services &rarr;</a>
-                  <a href="/funds-and-donations?purpose=Environmental%20Sustainability#donation-form" class="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg bg-white border border-[#C6A052] text-[#123C32] text-xs font-bold">Support This Objective</a>
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                  <a href="/charity-services#environmental-sustainability" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#123C32] text-white text-xs font-bold text-center">Explore in Charity Services &rarr;</a>
+                  <a href="/funds-and-donations?purpose=Environmental%20Sustainability#donation-form" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#C6A052] text-[#123C32] text-xs font-bold text-center">Support This Objective</a>
                 </div>
               </div>
             </div>
-            <div class="rounded-2xl overflow-hidden border border-[#123C32]/12 bg-white shadow-2xs">
-              <button type="button" data-pillar-pill="04" aria-expanded="false" class="w-full text-left px-4 py-3.5 flex items-center justify-between gap-3 transition-colors border-b border-transparent hover:bg-[#EAF0E9]/60">
-                <span class="flex items-center gap-3 min-w-0">
-                  <span class="w-8 h-8 rounded-lg bg-[#EAF0E9] text-[#087D58] font-mono text-xs font-bold inline-flex items-center justify-center shrink-0">04</span>
-                  <span class="font-display font-bold text-sm leading-snug truncate">Women's Welfare and Entrepreneurship Awareness</span>
+            <div class="rounded-2xl overflow-hidden border border-[#123C32]/14 bg-white shadow-2xs">
+              <button type="button" data-pillar-pill="04" aria-expanded="false" class="w-full text-left px-4 py-4 flex items-start justify-between gap-3 transition-colors hover:bg-[#EAF0E9]/60">
+                <span class="flex items-start gap-3 min-w-0 flex-1">
+                  <span class="w-8 h-8 rounded-lg bg-[#EAF0E9] text-[#087D58] font-mono text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">04</span>
+                  <span class="font-display font-bold text-sm sm:text-[15px] leading-snug break-words">Women's Welfare and Entrepreneurship Awareness</span>
                 </span>
-                <span class="flex items-center gap-2 shrink-0">
-                  <span data-pillar-active-badge class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FAF6EC] text-[#8B6821] border border-[#C6A052]/40">Inspect</span>
+                <span class="flex items-center gap-1.5 shrink-0 pt-0.5">
+                  <span data-pillar-active-badge class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FAF6EC] text-[#8B6821] border border-[#C6A052]/40">Inspect</span>
                   <span data-pillar-chevron class="text-xs font-bold" aria-hidden="true">&#9656;</span>
                 </span>
               </button>
-              <div data-pillar-inline="04" hidden class="lg:hidden p-4 sm:p-5 bg-[#F8F7F2] border-t border-[#123C32]/10 space-y-4">
+              <div data-pillar-inline="04" hidden class="lg:hidden p-4 sm:p-5 bg-[#F8F7F2] border-t border-[#123C32]/12 space-y-4">
                 <div class="relative h-44 rounded-xl overflow-hidden border border-[#123C32]/10">
                   <img src="/images/women-welfare.webp" alt="Representative visual of women collaborating in an entrepreneurship and community workshop" loading="lazy" class="w-full h-full object-cover" />
-                  <span class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-[#123C32]">Objective 04 of 07</span>
+                  <span class="absolute bottom-2.5 left-2.5 px-3 py-1 rounded-full bg-white/95 text-[11px] font-bold text-[#123C32]">Objective 04 of 07</span>
                 </div>
-                <p class="text-sm text-[#252B29]/85 leading-relaxed">Encouraging women's welfare, entrepreneurship awareness programmes, self-employment readiness, innovation, and stronger community participation.</p>
-                <ul class="space-y-1.5">
-                  <li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Support women's welfare and equitable community participation.</span></li><li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Promote self-employment awareness and women-led entrepreneurship initiatives.</span></li><li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Encourage practical innovation and livelihood resilience.</span></li>
+                <p class="text-sm text-[#252B29]/90 leading-relaxed">Encouraging women's welfare, entrepreneurship awareness programmes, self-employment readiness, innovation, and stronger community participation.</p>
+                <ul class="space-y-2">
+                  <li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Support women's welfare and equitable community participation.</span></li><li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Promote self-employment awareness and women-led entrepreneurship initiatives.</span></li><li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Encourage practical innovation and livelihood resilience.</span></li>
                 </ul>
-                <div class="flex flex-wrap gap-2.5 pt-1">
-                  <a href="/charity-services#women-welfare-entrepreneurship" class="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg bg-[#123C32] text-white text-xs font-bold">Explore in Charity Services &rarr;</a>
-                  <a href="/funds-and-donations?purpose=Women%20Welfare#donation-form" class="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg bg-white border border-[#C6A052] text-[#123C32] text-xs font-bold">Support This Objective</a>
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                  <a href="/charity-services#women-welfare-entrepreneurship" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#123C32] text-white text-xs font-bold text-center">Explore in Charity Services &rarr;</a>
+                  <a href="/funds-and-donations?purpose=Women%20Welfare#donation-form" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#C6A052] text-[#123C32] text-xs font-bold text-center">Support This Objective</a>
                 </div>
               </div>
             </div>
-            <div class="rounded-2xl overflow-hidden border border-[#123C32]/12 bg-white shadow-2xs">
-              <button type="button" data-pillar-pill="05" aria-expanded="false" class="w-full text-left px-4 py-3.5 flex items-center justify-between gap-3 transition-colors border-b border-transparent hover:bg-[#EAF0E9]/60">
-                <span class="flex items-center gap-3 min-w-0">
-                  <span class="w-8 h-8 rounded-lg bg-[#EAF0E9] text-[#087D58] font-mono text-xs font-bold inline-flex items-center justify-center shrink-0">05</span>
-                  <span class="font-display font-bold text-sm leading-snug truncate">Healthcare and Public Wellbeing</span>
+            <div class="rounded-2xl overflow-hidden border border-[#123C32]/14 bg-white shadow-2xs">
+              <button type="button" data-pillar-pill="05" aria-expanded="false" class="w-full text-left px-4 py-4 flex items-start justify-between gap-3 transition-colors hover:bg-[#EAF0E9]/60">
+                <span class="flex items-start gap-3 min-w-0 flex-1">
+                  <span class="w-8 h-8 rounded-lg bg-[#EAF0E9] text-[#087D58] font-mono text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">05</span>
+                  <span class="font-display font-bold text-sm sm:text-[15px] leading-snug break-words">Healthcare and Public Wellbeing</span>
                 </span>
-                <span class="flex items-center gap-2 shrink-0">
-                  <span data-pillar-active-badge class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FAF6EC] text-[#8B6821] border border-[#C6A052]/40">Inspect</span>
+                <span class="flex items-center gap-1.5 shrink-0 pt-0.5">
+                  <span data-pillar-active-badge class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FAF6EC] text-[#8B6821] border border-[#C6A052]/40">Inspect</span>
                   <span data-pillar-chevron class="text-xs font-bold" aria-hidden="true">&#9656;</span>
                 </span>
               </button>
-              <div data-pillar-inline="05" hidden class="lg:hidden p-4 sm:p-5 bg-[#F8F7F2] border-t border-[#123C32]/10 space-y-4">
+              <div data-pillar-inline="05" hidden class="lg:hidden p-4 sm:p-5 bg-[#F8F7F2] border-t border-[#123C32]/12 space-y-4">
                 <div class="relative h-44 rounded-xl overflow-hidden border border-[#123C32]/10">
                   <img src="/images/healthcare-wellbeing.webp" alt="Representative visual of a morning community yoga and preventive health awareness session" loading="lazy" class="w-full h-full object-cover" />
-                  <span class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-[#123C32]">Objective 05 of 07</span>
+                  <span class="absolute bottom-2.5 left-2.5 px-3 py-1 rounded-full bg-white/95 text-[11px] font-bold text-[#123C32]">Objective 05 of 07</span>
                 </div>
-                <p class="text-sm text-[#252B29]/85 leading-relaxed">Promoting preventive healthcare awareness, public health education, yoga, physical and mental wellbeing, and vital public awareness campaigns.</p>
-                <ul class="space-y-1.5">
-                  <li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Advance preventive healthcare and public health literacy.</span></li><li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Encourage yoga, physical fitness, and mental wellbeing.</span></li><li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Promote responsible awareness on sex education, AIDS awareness, alcohol de-addiction, anti-smoking, and anti-drug initiatives.</span></li>
+                <p class="text-sm text-[#252B29]/90 leading-relaxed">Promoting preventive healthcare awareness, public health education, yoga, physical and mental wellbeing, and vital public awareness campaigns.</p>
+                <ul class="space-y-2">
+                  <li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Advance preventive healthcare and public health literacy.</span></li><li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Encourage yoga, physical fitness, and mental wellbeing.</span></li><li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Promote responsible awareness on sex education, AIDS awareness, alcohol de-addiction, anti-smoking, and anti-drug initiatives.</span></li>
                 </ul>
-                <div class="flex flex-wrap gap-2.5 pt-1">
-                  <a href="/charity-services#healthcare-public-wellbeing" class="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg bg-[#123C32] text-white text-xs font-bold">Explore in Charity Services &rarr;</a>
-                  <a href="/funds-and-donations?purpose=Healthcare%20Awareness#donation-form" class="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg bg-white border border-[#C6A052] text-[#123C32] text-xs font-bold">Support This Objective</a>
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                  <a href="/charity-services#healthcare-public-wellbeing" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#123C32] text-white text-xs font-bold text-center">Explore in Charity Services &rarr;</a>
+                  <a href="/funds-and-donations?purpose=Healthcare%20Awareness#donation-form" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#C6A052] text-[#123C32] text-xs font-bold text-center">Support This Objective</a>
                 </div>
               </div>
             </div>
-            <div class="rounded-2xl overflow-hidden border border-[#123C32]/12 bg-white shadow-2xs">
-              <button type="button" data-pillar-pill="06" aria-expanded="false" class="w-full text-left px-4 py-3.5 flex items-center justify-between gap-3 transition-colors border-b border-transparent hover:bg-[#EAF0E9]/60">
-                <span class="flex items-center gap-3 min-w-0">
-                  <span class="w-8 h-8 rounded-lg bg-[#EAF0E9] text-[#087D58] font-mono text-xs font-bold inline-flex items-center justify-center shrink-0">06</span>
-                  <span class="font-display font-bold text-sm leading-snug truncate">Culture, Spirituality and Heritage</span>
+            <div class="rounded-2xl overflow-hidden border border-[#123C32]/14 bg-white shadow-2xs">
+              <button type="button" data-pillar-pill="06" aria-expanded="false" class="w-full text-left px-4 py-4 flex items-start justify-between gap-3 transition-colors hover:bg-[#EAF0E9]/60">
+                <span class="flex items-start gap-3 min-w-0 flex-1">
+                  <span class="w-8 h-8 rounded-lg bg-[#EAF0E9] text-[#087D58] font-mono text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">06</span>
+                  <span class="font-display font-bold text-sm sm:text-[15px] leading-snug break-words">Culture, Spirituality and Heritage</span>
                 </span>
-                <span class="flex items-center gap-2 shrink-0">
-                  <span data-pillar-active-badge class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FAF6EC] text-[#8B6821] border border-[#C6A052]/40">Inspect</span>
+                <span class="flex items-center gap-1.5 shrink-0 pt-0.5">
+                  <span data-pillar-active-badge class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FAF6EC] text-[#8B6821] border border-[#C6A052]/40">Inspect</span>
                   <span data-pillar-chevron class="text-xs font-bold" aria-hidden="true">&#9656;</span>
                 </span>
               </button>
-              <div data-pillar-inline="06" hidden class="lg:hidden p-4 sm:p-5 bg-[#F8F7F2] border-t border-[#123C32]/10 space-y-4">
+              <div data-pillar-inline="06" hidden class="lg:hidden p-4 sm:p-5 bg-[#F8F7F2] border-t border-[#123C32]/12 space-y-4">
                 <div class="relative h-44 rounded-xl overflow-hidden border border-[#123C32]/10">
                   <img src="/images/cultural-heritage.webp" alt="Representative visual of classical Indian stone temple architecture bathed in morning sunlight" loading="lazy" class="w-full h-full object-cover" />
-                  <span class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-[#123C32]">Objective 06 of 07</span>
+                  <span class="absolute bottom-2.5 left-2.5 px-3 py-1 rounded-full bg-white/95 text-[11px] font-bold text-[#123C32]">Objective 06 of 07</span>
                 </div>
-                <p class="text-sm text-[#252B29]/85 leading-relaxed">Supporting cultural preservation, traditional knowledge systems, astrology and cultural sciences awareness, spirituality, temple construction initiatives, and spiritual tourism subject to applicable laws.</p>
-                <ul class="space-y-1.5">
-                  <li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Encourage knowledge sharing around cultural sciences, astrology, spirituality, and traditional knowledge systems.</span></li><li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Support preservation of cultural and spiritual heritage and architectural traditions.</span></li><li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Facilitate lawful temple-related initiatives and spiritual tourism awareness.</span></li>
+                <p class="text-sm text-[#252B29]/90 leading-relaxed">Supporting cultural preservation, traditional knowledge systems, astrology and cultural sciences awareness, spirituality, temple construction initiatives, and spiritual tourism subject to applicable laws.</p>
+                <ul class="space-y-2">
+                  <li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Encourage knowledge sharing around cultural sciences, astrology, spirituality, and traditional knowledge systems.</span></li><li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Support preservation of cultural and spiritual heritage and architectural traditions.</span></li><li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Facilitate lawful temple-related initiatives and spiritual tourism awareness.</span></li>
                 </ul>
-                <div class="flex flex-wrap gap-2.5 pt-1">
-                  <a href="/charity-services#cultural-spiritual-heritage" class="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg bg-[#123C32] text-white text-xs font-bold">Explore in Charity Services &rarr;</a>
-                  <a href="/funds-and-donations?purpose=Cultural%20and%20Spiritual%20Heritage#donation-form" class="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg bg-white border border-[#C6A052] text-[#123C32] text-xs font-bold">Support This Objective</a>
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                  <a href="/charity-services#cultural-spiritual-heritage" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#123C32] text-white text-xs font-bold text-center">Explore in Charity Services &rarr;</a>
+                  <a href="/funds-and-donations?purpose=Cultural%20and%20Spiritual%20Heritage#donation-form" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#C6A052] text-[#123C32] text-xs font-bold text-center">Support This Objective</a>
                 </div>
               </div>
             </div>
-            <div class="rounded-2xl overflow-hidden border border-[#123C32]/12 bg-white shadow-2xs">
-              <button type="button" data-pillar-pill="07" aria-expanded="false" class="w-full text-left px-4 py-3.5 flex items-center justify-between gap-3 transition-colors border-b border-transparent hover:bg-[#EAF0E9]/60">
-                <span class="flex items-center gap-3 min-w-0">
-                  <span class="w-8 h-8 rounded-lg bg-[#EAF0E9] text-[#087D58] font-mono text-xs font-bold inline-flex items-center justify-center shrink-0">07</span>
-                  <span class="font-display font-bold text-sm leading-snug truncate">Sports, Cricket and Scientific Awareness</span>
+            <div class="rounded-2xl overflow-hidden border border-[#123C32]/14 bg-white shadow-2xs">
+              <button type="button" data-pillar-pill="07" aria-expanded="false" class="w-full text-left px-4 py-4 flex items-start justify-between gap-3 transition-colors hover:bg-[#EAF0E9]/60">
+                <span class="flex items-start gap-3 min-w-0 flex-1">
+                  <span class="w-8 h-8 rounded-lg bg-[#EAF0E9] text-[#087D58] font-mono text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">07</span>
+                  <span class="font-display font-bold text-sm sm:text-[15px] leading-snug break-words">Sports, Cricket and Scientific Awareness</span>
                 </span>
-                <span class="flex items-center gap-2 shrink-0">
-                  <span data-pillar-active-badge class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FAF6EC] text-[#8B6821] border border-[#C6A052]/40">Inspect</span>
+                <span class="flex items-center gap-1.5 shrink-0 pt-0.5">
+                  <span data-pillar-active-badge class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FAF6EC] text-[#8B6821] border border-[#C6A052]/40">Inspect</span>
                   <span data-pillar-chevron class="text-xs font-bold" aria-hidden="true">&#9656;</span>
                 </span>
               </button>
-              <div data-pillar-inline="07" hidden class="lg:hidden p-4 sm:p-5 bg-[#F8F7F2] border-t border-[#123C32]/10 space-y-4">
+              <div data-pillar-inline="07" hidden class="lg:hidden p-4 sm:p-5 bg-[#F8F7F2] border-t border-[#123C32]/12 space-y-4">
                 <div class="relative h-44 rounded-xl overflow-hidden border border-[#123C32]/10">
                   <img src="/images/cricket-development.webp" alt="Representative visual of young cricketers training with coaching guidance on a grass field" loading="lazy" class="w-full h-full object-cover" />
-                  <span class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-[#123C32]">Objective 07 of 07</span>
+                  <span class="absolute bottom-2.5 left-2.5 px-3 py-1 rounded-full bg-white/95 text-[11px] font-bold text-[#123C32]">Objective 07 of 07</span>
                 </div>
-                <p class="text-sm text-[#252B29]/85 leading-relaxed">Promoting sports education, cricket coaching, tournaments, talent identification, sporting infrastructure, lawful collaboration with recognised cricket bodies, alongside science, life sciences, and space research awareness.</p>
-                <ul class="space-y-1.5">
-                  <li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Develop cricket coaching, training programmes, matches, leagues, and supportive sports facilities for players, coaches, officials, and enthusiasts.</span></li><li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Pursue formal institutional relationships with recognised cricket organisations including TNCA, BCCI, ICC, and other national/international bodies subject to applicable laws and approvals.</span></li><li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Promote curiosity and seminars in science, innovation, life sciences, and space research awareness.</span></li>
+                <p class="text-sm text-[#252B29]/90 leading-relaxed">Promoting sports education, cricket coaching, tournaments, talent identification, sporting infrastructure, lawful collaboration with recognised cricket bodies, alongside science, life sciences, and space research awareness.</p>
+                <ul class="space-y-2">
+                  <li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Develop cricket coaching, training programmes, matches, leagues, and supportive sports facilities for players, coaches, officials, and enthusiasts.</span></li><li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Pursue formal institutional relationships with recognised cricket organisations including TNCA, BCCI, ICC, and other national/international bodies subject to applicable laws and approvals.</span></li><li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">Promote curiosity and seminars in science, innovation, life sciences, and space research awareness.</span></li>
                 </ul>
-                <div class="flex flex-wrap gap-2.5 pt-1">
-                  <a href="/charity-services#sports-yoga-cricket" class="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg bg-[#123C32] text-white text-xs font-bold">Explore in Charity Services &rarr;</a>
-                  <a href="/funds-and-donations?purpose=Sports%20and%20Cricket%20Development#donation-form" class="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg bg-white border border-[#C6A052] text-[#123C32] text-xs font-bold">Support This Objective</a>
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                  <a href="/charity-services#sports-yoga-cricket" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#123C32] text-white text-xs font-bold text-center">Explore in Charity Services &rarr;</a>
+                  <a href="/funds-and-donations?purpose=Sports%20and%20Cricket%20Development#donation-form" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#C6A052] text-[#123C32] text-xs font-bold text-center">Support This Objective</a>
                 </div>
               </div>
             </div>
@@ -1144,51 +1145,51 @@
             </div>
           </a>
       
-          <a href="/charity-services#environmental-sustainability" class="lg:col-span-4 sm:col-span-6 group rounded-2xl p-4 sm:p-5 bg-white border border-[#123C32]/14 border-l-4 border-l-[#087D58] shadow-2xs hover:border-[#C6A052] hover:shadow-md transition-all flex items-center gap-4">
-            <div class="w-20 h-20 rounded-xl overflow-hidden bg-[#EAF0E9] shrink-0"><img src="/images/environment-agriculture.webp" alt="Representative visual of sustainable farmland, green crops, and natural water conservation" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>
-            <div class="min-w-0 space-y-1.5">
-              <h3 class="font-display font-bold text-sm sm:text-base text-[#123C32] group-hover:text-[#087D58] truncate">Environmental Protection</h3>
-              <p class="text-xs text-[#252B29]/75 line-clamp-2 leading-relaxed">Natural resource conservation, climate awareness, and ecological balance initiatives.</p>
+          <a href="/charity-services#environmental-sustainability" class="lg:col-span-4 sm:col-span-6 group rounded-2xl p-4 sm:p-5 bg-white border border-[#123C32]/14 border-l-4 border-l-[#087D58] shadow-2xs hover:border-[#C6A052] hover:shadow-md transition-all flex items-start gap-4">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-[#EAF0E9] shrink-0"><img src="/images/environment-agriculture.webp" alt="Representative visual of sustainable farmland, green crops, and natural water conservation" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <h3 class="font-display font-bold text-sm sm:text-base text-[#123C32] group-hover:text-[#087D58] leading-snug">Environmental Protection</h3>
+              <p class="text-xs text-[#252B29]/75 leading-relaxed">Natural resource conservation, climate awareness, and ecological balance initiatives.</p>
               <span class="inline-block text-[11px] font-bold text-[#087D58]">View Area &rarr;</span>
             </div>
           </a>
-          <a href="/charity-services#agriculture-rural-development" class="lg:col-span-4 sm:col-span-6 group rounded-2xl p-4 sm:p-5 bg-white border border-[#123C32]/14 border-l-4 border-l-[#087D58] shadow-2xs hover:border-[#C6A052] hover:shadow-md transition-all flex items-center gap-4">
-            <div class="w-20 h-20 rounded-xl overflow-hidden bg-[#EAF0E9] shrink-0"><img src="/images/environment-agriculture.webp" alt="Representative visual of sustainable farmland, green crops, and natural water conservation" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>
-            <div class="min-w-0 space-y-1.5">
-              <h3 class="font-display font-bold text-sm sm:text-base text-[#123C32] group-hover:text-[#087D58] truncate">Agricultural Development</h3>
-              <p class="text-xs text-[#252B29]/75 line-clamp-2 leading-relaxed">Sustainable farming practices, rural advancement, and farmer awareness programmes.</p>
+          <a href="/charity-services#agriculture-rural-development" class="lg:col-span-4 sm:col-span-6 group rounded-2xl p-4 sm:p-5 bg-white border border-[#123C32]/14 border-l-4 border-l-[#087D58] shadow-2xs hover:border-[#C6A052] hover:shadow-md transition-all flex items-start gap-4">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-[#EAF0E9] shrink-0"><img src="/images/environment-agriculture.webp" alt="Representative visual of sustainable farmland, green crops, and natural water conservation" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <h3 class="font-display font-bold text-sm sm:text-base text-[#123C32] group-hover:text-[#087D58] leading-snug">Agricultural Development</h3>
+              <p class="text-xs text-[#252B29]/75 leading-relaxed">Sustainable farming practices, rural advancement, and farmer awareness programmes.</p>
               <span class="inline-block text-[11px] font-bold text-[#087D58]">View Area &rarr;</span>
             </div>
           </a>
-          <a href="/charity-services#healthcare-public-wellbeing" class="lg:col-span-4 sm:col-span-6 group rounded-2xl p-4 sm:p-5 bg-white border border-[#123C32]/14 border-l-4 border-l-[#087D58] shadow-2xs hover:border-[#C6A052] hover:shadow-md transition-all flex items-center gap-4">
-            <div class="w-20 h-20 rounded-xl overflow-hidden bg-[#EAF0E9] shrink-0"><img src="/images/healthcare-wellbeing.webp" alt="Representative visual of a morning community yoga and preventive health awareness session" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>
-            <div class="min-w-0 space-y-1.5">
-              <h3 class="font-display font-bold text-sm sm:text-base text-[#123C32] group-hover:text-[#087D58] truncate">Healthcare Awareness</h3>
-              <p class="text-xs text-[#252B29]/75 line-clamp-2 leading-relaxed">Preventive health education, yoga, mental wellbeing, and public health campaigns.</p>
+          <a href="/charity-services#healthcare-public-wellbeing" class="lg:col-span-4 sm:col-span-6 group rounded-2xl p-4 sm:p-5 bg-white border border-[#123C32]/14 border-l-4 border-l-[#087D58] shadow-2xs hover:border-[#C6A052] hover:shadow-md transition-all flex items-start gap-4">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-[#EAF0E9] shrink-0"><img src="/images/healthcare-wellbeing.webp" alt="Representative visual of a morning community yoga and preventive health awareness session" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <h3 class="font-display font-bold text-sm sm:text-base text-[#123C32] group-hover:text-[#087D58] leading-snug">Healthcare Awareness</h3>
+              <p class="text-xs text-[#252B29]/75 leading-relaxed">Preventive health education, yoga, mental wellbeing, and public health campaigns.</p>
               <span class="inline-block text-[11px] font-bold text-[#087D58]">View Area &rarr;</span>
             </div>
           </a>
-          <a href="/charity-services#social-welfare-humanitarian" class="lg:col-span-4 sm:col-span-6 group rounded-2xl p-4 sm:p-5 bg-white border border-[#123C32]/14 border-l-4 border-l-[#087D58] shadow-2xs hover:border-[#C6A052] hover:shadow-md transition-all flex items-center gap-4">
-            <div class="w-20 h-20 rounded-xl overflow-hidden bg-[#EAF0E9] shrink-0"><img src="/images/humanitarian-support.webp" alt="Representative visual of volunteers organizing essential community relief supplies" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>
-            <div class="min-w-0 space-y-1.5">
-              <h3 class="font-display font-bold text-sm sm:text-base text-[#123C32] group-hover:text-[#087D58] truncate">Community Welfare</h3>
-              <p class="text-xs text-[#252B29]/75 line-clamp-2 leading-relaxed">Humanitarian assistance, emergency relief preparedness, and social support initiatives.</p>
+          <a href="/charity-services#social-welfare-humanitarian" class="lg:col-span-4 sm:col-span-6 group rounded-2xl p-4 sm:p-5 bg-white border border-[#123C32]/14 border-l-4 border-l-[#087D58] shadow-2xs hover:border-[#C6A052] hover:shadow-md transition-all flex items-start gap-4">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-[#EAF0E9] shrink-0"><img src="/images/humanitarian-support.webp" alt="Representative visual of volunteers organizing essential community relief supplies" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <h3 class="font-display font-bold text-sm sm:text-base text-[#123C32] group-hover:text-[#087D58] leading-snug">Community Welfare</h3>
+              <p class="text-xs text-[#252B29]/75 leading-relaxed">Humanitarian assistance, emergency relief preparedness, and social support initiatives.</p>
               <span class="inline-block text-[11px] font-bold text-[#087D58]">View Area &rarr;</span>
             </div>
           </a>
-          <a href="/charity-services#sports-yoga-cricket" class="lg:col-span-4 sm:col-span-6 group rounded-2xl p-4 sm:p-5 bg-white border border-[#123C32]/14 border-l-4 border-l-[#087D58] shadow-2xs hover:border-[#C6A052] hover:shadow-md transition-all flex items-center gap-4">
-            <div class="w-20 h-20 rounded-xl overflow-hidden bg-[#EAF0E9] shrink-0"><img src="/images/cricket-development.webp" alt="Representative visual of young cricketers training with coaching guidance on a grass field" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>
-            <div class="min-w-0 space-y-1.5">
-              <h3 class="font-display font-bold text-sm sm:text-base text-[#123C32] group-hover:text-[#087D58] truncate">Sports and Cricket</h3>
-              <p class="text-xs text-[#252B29]/75 line-clamp-2 leading-relaxed">Cricket coaching, tournaments, talent identification, and sports infrastructure objectives.</p>
+          <a href="/charity-services#sports-yoga-cricket" class="lg:col-span-4 sm:col-span-6 group rounded-2xl p-4 sm:p-5 bg-white border border-[#123C32]/14 border-l-4 border-l-[#087D58] shadow-2xs hover:border-[#C6A052] hover:shadow-md transition-all flex items-start gap-4">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-[#EAF0E9] shrink-0"><img src="/images/cricket-development.webp" alt="Representative visual of young cricketers training with coaching guidance on a grass field" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <h3 class="font-display font-bold text-sm sm:text-base text-[#123C32] group-hover:text-[#087D58] leading-snug">Sports and Cricket</h3>
+              <p class="text-xs text-[#252B29]/75 leading-relaxed">Cricket coaching, tournaments, talent identification, and sports infrastructure objectives.</p>
               <span class="inline-block text-[11px] font-bold text-[#087D58]">View Area &rarr;</span>
             </div>
           </a>
-          <a href="/charity-services#cultural-spiritual-heritage" class="lg:col-span-4 sm:col-span-6 group rounded-2xl p-4 sm:p-5 bg-white border border-[#123C32]/14 border-l-4 border-l-[#087D58] shadow-2xs hover:border-[#C6A052] hover:shadow-md transition-all flex items-center gap-4">
-            <div class="w-20 h-20 rounded-xl overflow-hidden bg-[#EAF0E9] shrink-0"><img src="/images/cultural-heritage.webp" alt="Representative visual of classical Indian stone temple architecture bathed in morning sunlight" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>
-            <div class="min-w-0 space-y-1.5">
-              <h3 class="font-display font-bold text-sm sm:text-base text-[#123C32] group-hover:text-[#087D58] truncate">Cultural Heritage</h3>
-              <p class="text-xs text-[#252B29]/75 line-clamp-2 leading-relaxed">Traditional knowledge systems, spiritual awareness, temple support, and heritage preservation.</p>
+          <a href="/charity-services#cultural-spiritual-heritage" class="lg:col-span-4 sm:col-span-6 group rounded-2xl p-4 sm:p-5 bg-white border border-[#123C32]/14 border-l-4 border-l-[#087D58] shadow-2xs hover:border-[#C6A052] hover:shadow-md transition-all flex items-start gap-4">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-[#EAF0E9] shrink-0"><img src="/images/cultural-heritage.webp" alt="Representative visual of classical Indian stone temple architecture bathed in morning sunlight" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <h3 class="font-display font-bold text-sm sm:text-base text-[#123C32] group-hover:text-[#087D58] leading-snug">Cultural Heritage</h3>
+              <p class="text-xs text-[#252B29]/75 leading-relaxed">Traditional knowledge systems, spiritual awareness, temple support, and heritage preservation.</p>
               <span class="inline-block text-[11px] font-bold text-[#087D58]">View Area &rarr;</span>
             </div>
           </a>
@@ -2710,8 +2711,8 @@
         <figure data-chart-view="bar" class="space-y-2.5">
           
             <button type="button" data-cat-select="education-skill-development" class="w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F2] transition-colors">
-              <div class="flex items-center justify-between text-xs font-semibold mb-1.5 gap-2">
-                <span class="text-[#123C32] truncate"><span class="font-mono text-[#087D58] mr-1.5">01.</span>Education and Skill Development</span>
+              <div class="flex flex-wrap items-baseline justify-between text-xs font-semibold mb-1.5 gap-x-2 gap-y-0.5">
+                <span class="text-[#123C32] leading-snug"><span class="font-mono text-[#087D58] mr-1.5">01.</span>Education and Skill Development</span>
                 <span class="font-mono font-bold text-[#087D58] shrink-0">10 initiatives</span>
               </div>
               <div class="h-2.5 w-full rounded-full bg-[#EAF0E9] overflow-hidden">
@@ -2719,8 +2720,8 @@
               </div>
             </button>
             <button type="button" data-cat-select="science-innovation-research" class="w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F2] transition-colors">
-              <div class="flex items-center justify-between text-xs font-semibold mb-1.5 gap-2">
-                <span class="text-[#123C32] truncate"><span class="font-mono text-[#087D58] mr-1.5">02.</span>Science, Innovation and Research Awareness</span>
+              <div class="flex flex-wrap items-baseline justify-between text-xs font-semibold mb-1.5 gap-x-2 gap-y-0.5">
+                <span class="text-[#123C32] leading-snug"><span class="font-mono text-[#087D58] mr-1.5">02.</span>Science, Innovation and Research Awareness</span>
                 <span class="font-mono font-bold text-[#087D58] shrink-0">7 initiatives</span>
               </div>
               <div class="h-2.5 w-full rounded-full bg-[#EAF0E9] overflow-hidden">
@@ -2728,8 +2729,8 @@
               </div>
             </button>
             <button type="button" data-cat-select="environmental-sustainability" class="w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F2] transition-colors">
-              <div class="flex items-center justify-between text-xs font-semibold mb-1.5 gap-2">
-                <span class="text-[#123C32] truncate"><span class="font-mono text-[#087D58] mr-1.5">03.</span>Environmental Sustainability</span>
+              <div class="flex flex-wrap items-baseline justify-between text-xs font-semibold mb-1.5 gap-x-2 gap-y-0.5">
+                <span class="text-[#123C32] leading-snug"><span class="font-mono text-[#087D58] mr-1.5">03.</span>Environmental Sustainability</span>
                 <span class="font-mono font-bold text-[#087D58] shrink-0">6 initiatives</span>
               </div>
               <div class="h-2.5 w-full rounded-full bg-[#EAF0E9] overflow-hidden">
@@ -2737,8 +2738,8 @@
               </div>
             </button>
             <button type="button" data-cat-select="agriculture-rural-development" class="w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F2] transition-colors">
-              <div class="flex items-center justify-between text-xs font-semibold mb-1.5 gap-2">
-                <span class="text-[#123C32] truncate"><span class="font-mono text-[#087D58] mr-1.5">04.</span>Agriculture and Rural Development</span>
+              <div class="flex flex-wrap items-baseline justify-between text-xs font-semibold mb-1.5 gap-x-2 gap-y-0.5">
+                <span class="text-[#123C32] leading-snug"><span class="font-mono text-[#087D58] mr-1.5">04.</span>Agriculture and Rural Development</span>
                 <span class="font-mono font-bold text-[#087D58] shrink-0">6 initiatives</span>
               </div>
               <div class="h-2.5 w-full rounded-full bg-[#EAF0E9] overflow-hidden">
@@ -2746,8 +2747,8 @@
               </div>
             </button>
             <button type="button" data-cat-select="women-welfare-entrepreneurship" class="w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F2] transition-colors">
-              <div class="flex items-center justify-between text-xs font-semibold mb-1.5 gap-2">
-                <span class="text-[#123C32] truncate"><span class="font-mono text-[#087D58] mr-1.5">05.</span>Women Welfare and Entrepreneurship</span>
+              <div class="flex flex-wrap items-baseline justify-between text-xs font-semibold mb-1.5 gap-x-2 gap-y-0.5">
+                <span class="text-[#123C32] leading-snug"><span class="font-mono text-[#087D58] mr-1.5">05.</span>Women Welfare and Entrepreneurship</span>
                 <span class="font-mono font-bold text-[#087D58] shrink-0">6 initiatives</span>
               </div>
               <div class="h-2.5 w-full rounded-full bg-[#EAF0E9] overflow-hidden">
@@ -2755,8 +2756,8 @@
               </div>
             </button>
             <button type="button" data-cat-select="healthcare-public-wellbeing" class="w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F2] transition-colors">
-              <div class="flex items-center justify-between text-xs font-semibold mb-1.5 gap-2">
-                <span class="text-[#123C32] truncate"><span class="font-mono text-[#087D58] mr-1.5">06.</span>Healthcare and Public Wellbeing</span>
+              <div class="flex flex-wrap items-baseline justify-between text-xs font-semibold mb-1.5 gap-x-2 gap-y-0.5">
+                <span class="text-[#123C32] leading-snug"><span class="font-mono text-[#087D58] mr-1.5">06.</span>Healthcare and Public Wellbeing</span>
                 <span class="font-mono font-bold text-[#087D58] shrink-0">11 initiatives</span>
               </div>
               <div class="h-2.5 w-full rounded-full bg-[#EAF0E9] overflow-hidden">
@@ -2764,8 +2765,8 @@
               </div>
             </button>
             <button type="button" data-cat-select="social-welfare-humanitarian" class="w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F2] transition-colors">
-              <div class="flex items-center justify-between text-xs font-semibold mb-1.5 gap-2">
-                <span class="text-[#123C32] truncate"><span class="font-mono text-[#087D58] mr-1.5">07.</span>Social Welfare and Humanitarian Relief</span>
+              <div class="flex flex-wrap items-baseline justify-between text-xs font-semibold mb-1.5 gap-x-2 gap-y-0.5">
+                <span class="text-[#123C32] leading-snug"><span class="font-mono text-[#087D58] mr-1.5">07.</span>Social Welfare and Humanitarian Relief</span>
                 <span class="font-mono font-bold text-[#087D58] shrink-0">6 initiatives</span>
               </div>
               <div class="h-2.5 w-full rounded-full bg-[#EAF0E9] overflow-hidden">
@@ -2773,8 +2774,8 @@
               </div>
             </button>
             <button type="button" data-cat-select="cultural-spiritual-heritage" class="w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F2] transition-colors">
-              <div class="flex items-center justify-between text-xs font-semibold mb-1.5 gap-2">
-                <span class="text-[#123C32] truncate"><span class="font-mono text-[#087D58] mr-1.5">08.</span>Cultural and Spiritual Heritage</span>
+              <div class="flex flex-wrap items-baseline justify-between text-xs font-semibold mb-1.5 gap-x-2 gap-y-0.5">
+                <span class="text-[#123C32] leading-snug"><span class="font-mono text-[#087D58] mr-1.5">08.</span>Cultural and Spiritual Heritage</span>
                 <span class="font-mono font-bold text-[#087D58] shrink-0">8 initiatives</span>
               </div>
               <div class="h-2.5 w-full rounded-full bg-[#EAF0E9] overflow-hidden">
@@ -2782,8 +2783,8 @@
               </div>
             </button>
             <button type="button" data-cat-select="sports-yoga-cricket" class="w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F2] transition-colors">
-              <div class="flex items-center justify-between text-xs font-semibold mb-1.5 gap-2">
-                <span class="text-[#123C32] truncate"><span class="font-mono text-[#087D58] mr-1.5">09.</span>Sports, Yoga and Cricket Development</span>
+              <div class="flex flex-wrap items-baseline justify-between text-xs font-semibold mb-1.5 gap-x-2 gap-y-0.5">
+                <span class="text-[#123C32] leading-snug"><span class="font-mono text-[#087D58] mr-1.5">09.</span>Sports, Yoga and Cricket Development</span>
                 <span class="font-mono font-bold text-[#087D58] shrink-0">15 initiatives</span>
               </div>
               <div class="h-2.5 w-full rounded-full bg-[#EAF0E9] overflow-hidden">
@@ -2791,8 +2792,8 @@
               </div>
             </button>
             <button type="button" data-cat-select="cricket-institutional-collaboration" class="w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F2] transition-colors">
-              <div class="flex items-center justify-between text-xs font-semibold mb-1.5 gap-2">
-                <span class="text-[#123C32] truncate"><span class="font-mono text-[#087D58] mr-1.5">10.</span>Cricket Institutional Collaboration</span>
+              <div class="flex flex-wrap items-baseline justify-between text-xs font-semibold mb-1.5 gap-x-2 gap-y-0.5">
+                <span class="text-[#123C32] leading-snug"><span class="font-mono text-[#087D58] mr-1.5">10.</span>Cricket Institutional Collaboration</span>
                 <span class="font-mono font-bold text-[#087D58] shrink-0">6 initiatives</span>
               </div>
               <div class="h-2.5 w-full rounded-full bg-[#EAF0E9] overflow-hidden">
@@ -2800,8 +2801,8 @@
               </div>
             </button>
             <button type="button" data-cat-select="civic-responsibility-political-awareness" class="w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F2] transition-colors">
-              <div class="flex items-center justify-between text-xs font-semibold mb-1.5 gap-2">
-                <span class="text-[#123C32] truncate"><span class="font-mono text-[#087D58] mr-1.5">11.</span>Civic Responsibility and Political Awareness</span>
+              <div class="flex flex-wrap items-baseline justify-between text-xs font-semibold mb-1.5 gap-x-2 gap-y-0.5">
+                <span class="text-[#123C32] leading-snug"><span class="font-mono text-[#087D58] mr-1.5">11.</span>Civic Responsibility and Political Awareness</span>
                 <span class="font-mono font-bold text-[#087D58] shrink-0">6 initiatives</span>
               </div>
               <div class="h-2.5 w-full rounded-full bg-[#EAF0E9] overflow-hidden">
@@ -2820,7 +2821,7 @@
             </svg>
           </div>
           <div class="sm:col-span-6 space-y-1.5">
-            <button type="button" data-cat-select="education-skill-development" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#123C32"></span><span class="truncate">Education and Skill Development</span></span><span class="font-mono shrink-0">11.5%</span></button><button type="button" data-cat-select="science-innovation-research" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#087D58"></span><span class="truncate">Science, Innovation and Research Awareness</span></span><span class="font-mono shrink-0">8.0%</span></button><button type="button" data-cat-select="environmental-sustainability" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#C6A052"></span><span class="truncate">Environmental Sustainability</span></span><span class="font-mono shrink-0">6.9%</span></button><button type="button" data-cat-select="agriculture-rural-development" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#1E5B4C"></span><span class="truncate">Agriculture and Rural Development</span></span><span class="font-mono shrink-0">6.9%</span></button><button type="button" data-cat-select="women-welfare-entrepreneurship" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#2F9E77"></span><span class="truncate">Women Welfare and Entrepreneurship</span></span><span class="font-mono shrink-0">6.9%</span></button><button type="button" data-cat-select="healthcare-public-wellbeing" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#A98234"></span><span class="truncate">Healthcare and Public Wellbeing</span></span><span class="font-mono shrink-0">12.6%</span></button><button type="button" data-cat-select="social-welfare-humanitarian" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#0F4D3F"></span><span class="truncate">Social Welfare and Humanitarian Relief</span></span><span class="font-mono shrink-0">6.9%</span></button><button type="button" data-cat-select="cultural-spiritual-heritage" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#47B089"></span><span class="truncate">Cultural and Spiritual Heritage</span></span><span class="font-mono shrink-0">9.2%</span></button><button type="button" data-cat-select="sports-yoga-cricket" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#8B6821"></span><span class="truncate">Sports, Yoga and Cricket Development</span></span><span class="font-mono shrink-0">17.2%</span></button><button type="button" data-cat-select="cricket-institutional-collaboration" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#252B29"></span><span class="truncate">Cricket Institutional Collaboration</span></span><span class="font-mono shrink-0">6.9%</span></button><button type="button" data-cat-select="civic-responsibility-political-awareness" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#087D58"></span><span class="truncate">Civic Responsibility and Political Awareness</span></span><span class="font-mono shrink-0">6.9%</span></button>
+            <button type="button" data-cat-select="education-skill-development" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#123C32"></span><span class="leading-snug">Education and Skill Development</span></span><span class="font-mono shrink-0">11.5%</span></button><button type="button" data-cat-select="science-innovation-research" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#087D58"></span><span class="leading-snug">Science, Innovation and Research Awareness</span></span><span class="font-mono shrink-0">8.0%</span></button><button type="button" data-cat-select="environmental-sustainability" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#C6A052"></span><span class="leading-snug">Environmental Sustainability</span></span><span class="font-mono shrink-0">6.9%</span></button><button type="button" data-cat-select="agriculture-rural-development" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#1E5B4C"></span><span class="leading-snug">Agriculture and Rural Development</span></span><span class="font-mono shrink-0">6.9%</span></button><button type="button" data-cat-select="women-welfare-entrepreneurship" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#2F9E77"></span><span class="leading-snug">Women Welfare and Entrepreneurship</span></span><span class="font-mono shrink-0">6.9%</span></button><button type="button" data-cat-select="healthcare-public-wellbeing" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#A98234"></span><span class="leading-snug">Healthcare and Public Wellbeing</span></span><span class="font-mono shrink-0">12.6%</span></button><button type="button" data-cat-select="social-welfare-humanitarian" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#0F4D3F"></span><span class="leading-snug">Social Welfare and Humanitarian Relief</span></span><span class="font-mono shrink-0">6.9%</span></button><button type="button" data-cat-select="cultural-spiritual-heritage" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#47B089"></span><span class="leading-snug">Cultural and Spiritual Heritage</span></span><span class="font-mono shrink-0">9.2%</span></button><button type="button" data-cat-select="sports-yoga-cricket" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#8B6821"></span><span class="leading-snug">Sports, Yoga and Cricket Development</span></span><span class="font-mono shrink-0">17.2%</span></button><button type="button" data-cat-select="cricket-institutional-collaboration" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#252B29"></span><span class="leading-snug">Cricket Institutional Collaboration</span></span><span class="font-mono shrink-0">6.9%</span></button><button type="button" data-cat-select="civic-responsibility-political-awareness" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#087D58"></span><span class="leading-snug">Civic Responsibility and Political Awareness</span></span><span class="font-mono shrink-0">6.9%</span></button>
           </div>
         </div>
 
@@ -3150,7 +3151,7 @@
           <div class="p-4 space-y-3 text-xs">
             <div class="flex justify-between pb-2 border-b border-[#123C32]/10"><span class="text-[#252B29]/65">Specimen Reference</span><span class="font-mono font-bold text-[#123C32]">SUIF-RCT-VERIFIED</span></div>
             <div class="p-3 rounded-lg bg-[#EAF0E9]/70 flex items-center justify-between"><span class="font-semibold text-[#123C32]">Amount Acknowledged</span><span data-specimen-amt class="font-display font-bold text-base text-[#087D58]">&#8377;2,500</span></div>
-            <div class="flex justify-between text-[11px]"><span>Purpose:</span><span data-specimen-purpose class="font-semibold text-[#123C32] truncate max-w-[180px]">Education and Skill Development</span></div>
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1 text-[11px]"><span>Purpose:</span><span data-specimen-purpose class="font-semibold text-[#123C32] leading-snug">Education and Skill Development</span></div>
           </div>
         </div>
         <ol class="grid grid-cols-2 gap-2.5 text-xs">

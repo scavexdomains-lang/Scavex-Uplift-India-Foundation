@@ -131,20 +131,21 @@ function headerHtml(activePath) {
   <div id="scroll-progress" aria-hidden="true" style="transform:scaleX(0);transform-origin:0% 50%" class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-gradient-to-r from-[#087D58] via-[#C6A052] to-[#123C32] pointer-events-none"></div>
   <header id="site-header" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-[#123C32]/8">
     <div aria-hidden="true" class="h-[3px] w-full bg-gradient-to-r from-[#123C32] via-[#087D58] to-[#C6A052]"></div>
-    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="h-[72px] lg:h-[80px] flex items-center justify-between gap-4">
-        <a href="/" class="shrink-0 rounded-lg py-1" aria-label="Scavex Uplift India Foundation — Home">
+    <div class="max-w-[1380px] mx-auto px-3.5 sm:px-6 lg:px-8">
+      <div class="h-[68px] sm:h-[74px] lg:h-[80px] flex items-center justify-between gap-2 sm:gap-4">
+        <a href="/" class="shrink-0 rounded-lg py-1 min-w-0" aria-label="Scavex Uplift India Foundation — Home">
           <span class="inline-flex flex-col items-start">
-            <img src="/images/scavex-logo.webp" alt="Scavex Uplift India Foundation Logo" width="1560" height="463" class="h-7 sm:h-8 w-auto object-contain" />
-            <span class="font-brand mt-1 text-[8px] sm:text-[9px] tracking-[0.18em] uppercase text-[#123C32]">UPLIFT INDIA FOUNDATION</span>
+            <img src="/images/scavex-logo.webp" alt="Scavex Uplift India Foundation Logo" width="1560" height="463" class="h-6 sm:h-8 w-auto object-contain" />
+            <span class="font-brand mt-0.5 sm:mt-1 text-[7px] sm:text-[9px] tracking-[0.12em] sm:tracking-[0.18em] uppercase text-[#123C32]">UPLIFT INDIA FOUNDATION</span>
           </span>
         </a>
         <nav aria-label="Primary" class="hidden xl:flex items-center gap-1">${desktopLinks}</nav>
-        <div class="flex items-center gap-3 shrink-0">
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <a href="/funds-and-donations" class="sm:hidden inline-flex items-center justify-center px-3 py-2 rounded-lg text-[11px] font-bold tracking-[0.06em] uppercase bg-gradient-to-r from-[#123C32] to-[#087D58] text-white shadow-sm border border-[#C6A052]/30">DONATE</a>
           <a href="/funds-and-donations" class="hidden sm:inline-flex items-center gap-2 px-4 lg:px-5 py-2.5 rounded-lg text-xs lg:text-[13px] font-bold tracking-[0.06em] uppercase transition-all whitespace-nowrap bg-gradient-to-r from-[#123C32] to-[#087D58] text-white hover:from-[#087D58] hover:to-[#123C32] shadow-sm border border-[#C6A052]/30">
             <span>SUPPORT OUR MISSION</span><span aria-hidden="true" class="text-[#E9D8AE]">&nearr;</span>
           </a>
-          <button type="button" id="drawer-open-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#123C32]/15 bg-[#F8F7F2] text-[#123C32] hover:bg-[#EAF0E9] transition-colors">
+          <button type="button" id="drawer-open-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="xl:hidden inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-lg border border-[#123C32]/15 bg-[#F8F7F2] text-[#123C32] hover:bg-[#EAF0E9] transition-colors">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
         </div>
@@ -415,8 +416,8 @@ function synergyWheelHtml() {
     ])}
     <div class="grid lg:grid-cols-12 gap-8 items-start">
       <div class="lg:col-span-5 space-y-5">
-        <div class="hidden lg:flex flex-col items-center rounded-2xl bg-white/90 border border-[#123C32]/10 p-4">
-          <svg viewBox="0 0 380 380" class="w-full max-w-[260px] h-auto select-none" role="img" aria-label="Interactive diagram of Scavex Uplift India Foundation seven pillars">
+        <div class="flex flex-col items-center rounded-2xl bg-white/95 border border-[#123C32]/12 p-4 shadow-2xs">
+          <svg viewBox="0 0 380 380" class="w-full max-w-[230px] sm:max-w-[260px] h-auto select-none" role="img" aria-label="Interactive diagram of Scavex Uplift India Foundation seven pillars">
             <circle cx="${cx}" cy="${cy}" r="${r + 22}" fill="none" stroke="#C6A052" stroke-opacity="0.3" stroke-dasharray="4 6" stroke-width="1.2"/>
             <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#087D58" stroke-opacity="0.24" stroke-width="1.5"/>
             <circle cx="${cx}" cy="${cy}" r="60" fill="#FFFFFF" stroke="#C6A052" stroke-width="2"/>
@@ -438,38 +439,38 @@ function synergyWheelHtml() {
           </svg>
         </div>
 
-        <div class="space-y-2.5">
+        <div class="space-y-3.5 sm:space-y-3">
           ${ABOUT_PILLARS.map((p, idx) => {
             const vm = PILLAR_VISUAL_MAP[p.number];
             return `
-            <div class="rounded-2xl overflow-hidden border border-[#123C32]/12 bg-white shadow-2xs">
-              <button type="button" data-pillar-pill="${p.number}" aria-expanded="${idx === 0 ? "true" : "false"}" class="w-full text-left px-4 py-3.5 flex items-center justify-between gap-3 transition-colors border-b border-transparent hover:bg-[#EAF0E9]/60">
-                <span class="flex items-center gap-3 min-w-0">
-                  <span class="w-8 h-8 rounded-lg bg-[#EAF0E9] text-[#087D58] font-mono text-xs font-bold inline-flex items-center justify-center shrink-0">${p.number}</span>
-                  <span class="font-display font-bold text-sm leading-snug truncate">${esc(p.title)}</span>
+            <div class="rounded-2xl overflow-hidden border border-[#123C32]/14 bg-white shadow-2xs">
+              <button type="button" data-pillar-pill="${p.number}" aria-expanded="${idx === 0 ? "true" : "false"}" class="w-full text-left px-4 py-4 flex items-start justify-between gap-3 transition-colors hover:bg-[#EAF0E9]/60">
+                <span class="flex items-start gap-3 min-w-0 flex-1">
+                  <span class="w-8 h-8 rounded-lg bg-[#EAF0E9] text-[#087D58] font-mono text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">${p.number}</span>
+                  <span class="font-display font-bold text-sm sm:text-[15px] leading-snug break-words">${esc(p.title)}</span>
                 </span>
-                <span class="flex items-center gap-2 shrink-0">
-                  <span data-pillar-active-badge class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FAF6EC] text-[#8B6821] border border-[#C6A052]/40">${idx === 0 ? "Viewing" : "Inspect"}</span>
+                <span class="flex items-center gap-1.5 shrink-0 pt-0.5">
+                  <span data-pillar-active-badge class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FAF6EC] text-[#8B6821] border border-[#C6A052]/40">${idx === 0 ? "Viewing" : "Inspect"}</span>
                   <span data-pillar-chevron class="text-xs font-bold" aria-hidden="true">${idx === 0 ? "&#9662;" : "&#9656;"}</span>
                 </span>
               </button>
-              <div data-pillar-inline="${p.number}" ${idx !== 0 ? "hidden" : ""} class="lg:hidden p-4 sm:p-5 bg-[#F8F7F2] border-t border-[#123C32]/10 space-y-4">
+              <div data-pillar-inline="${p.number}" ${idx !== 0 ? "hidden" : ""} class="lg:hidden p-4 sm:p-5 bg-[#F8F7F2] border-t border-[#123C32]/12 space-y-4">
                 <div class="relative h-44 rounded-xl overflow-hidden border border-[#123C32]/10">
                   <img src="${vm.img.src}" alt="${esc(vm.img.alt)}" loading="lazy" class="w-full h-full object-cover" />
-                  <span class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-[#123C32]">Objective ${p.number} of 07</span>
+                  <span class="absolute bottom-2.5 left-2.5 px-3 py-1 rounded-full bg-white/95 text-[11px] font-bold text-[#123C32]">Objective ${p.number} of 07</span>
                 </div>
-                <p class="text-sm text-[#252B29]/85 leading-relaxed">${esc(p.summary)}</p>
-                <ul class="space-y-1.5">
+                <p class="text-sm text-[#252B29]/90 leading-relaxed">${esc(p.summary)}</p>
+                <ul class="space-y-2">
                   ${p.objectives
                     .map(
                       (o) =>
-                        `<li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>${esc(o)}</span></li>`
+                        `<li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85 p-2.5 rounded-xl bg-white border border-[#123C32]/8"><span class="text-[#087D58] font-bold shrink-0" aria-hidden="true">&#10003;</span><span class="leading-relaxed">${esc(o)}</span></li>`
                     )
                     .join("")}
                 </ul>
-                <div class="flex flex-wrap gap-2.5 pt-1">
-                  <a href="${vm.anchor}" class="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg bg-[#123C32] text-white text-xs font-bold">Explore in Charity Services &rarr;</a>
-                  <a href="/funds-and-donations?purpose=${encodeURIComponent(vm.purpose)}#donation-form" class="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg bg-white border border-[#C6A052] text-[#123C32] text-xs font-bold">Support This Objective</a>
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                  <a href="${vm.anchor}" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#123C32] text-white text-xs font-bold text-center">Explore in Charity Services &rarr;</a>
+                  <a href="/funds-and-donations?purpose=${encodeURIComponent(vm.purpose)}#donation-form" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#C6A052] text-[#123C32] text-xs font-bold text-center">Support This Objective</a>
                 </div>
               </div>
             </div>`;
@@ -565,8 +566,8 @@ function mandateScopeChartHtml() {
             const pct = Math.round((cat.subcategories.length / maxCount) * 100);
             return `
             <button type="button" data-cat-select="${cat.id}" class="w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F2] transition-colors">
-              <div class="flex items-center justify-between text-xs font-semibold mb-1.5 gap-2">
-                <span class="text-[#123C32] truncate"><span class="font-mono text-[#087D58] mr-1.5">${cat.number}.</span>${esc(cat.title)}</span>
+              <div class="flex flex-wrap items-baseline justify-between text-xs font-semibold mb-1.5 gap-x-2 gap-y-0.5">
+                <span class="text-[#123C32] leading-snug"><span class="font-mono text-[#087D58] mr-1.5">${cat.number}.</span>${esc(cat.title)}</span>
                 <span class="font-mono font-bold text-[#087D58] shrink-0">${cat.subcategories.length} initiatives</span>
               </div>
               <div class="h-2.5 w-full rounded-full bg-[#EAF0E9] overflow-hidden">
@@ -588,7 +589,7 @@ function mandateScopeChartHtml() {
           <div class="sm:col-span-6 space-y-1.5">
             ${CHARITY_CATEGORIES.map((cat, idx) => {
               const pct = ((cat.subcategories.length / totalSubs) * 100).toFixed(1);
-              return `<button type="button" data-cat-select="${cat.id}" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${palette[idx % palette.length]}"></span><span class="truncate">${esc(cat.title)}</span></span><span class="font-mono shrink-0">${pct}%</span></button>`;
+              return `<button type="button" data-cat-select="${cat.id}" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${palette[idx % palette.length]}"></span><span class="leading-snug">${esc(cat.title)}</span></span><span class="font-mono shrink-0">${pct}%</span></button>`;
             }).join("")}
           </div>
         </div>
@@ -904,11 +905,11 @@ const homeBody = `
       ${CHARITABLE_FOCUS_AREAS.slice(2)
         .map(
           (area) => `
-          <a href="${area.href}" class="lg:col-span-4 sm:col-span-6 group rounded-2xl p-4 sm:p-5 bg-white border border-[#123C32]/14 border-l-4 border-l-[#087D58] shadow-2xs hover:border-[#C6A052] hover:shadow-md transition-all flex items-center gap-4">
-            <div class="w-20 h-20 rounded-xl overflow-hidden bg-[#EAF0E9] shrink-0"><img src="${area.image.src}" alt="${esc(area.image.alt)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>
-            <div class="min-w-0 space-y-1.5">
-              <h3 class="font-display font-bold text-sm sm:text-base text-[#123C32] group-hover:text-[#087D58] truncate">${esc(area.title)}</h3>
-              <p class="text-xs text-[#252B29]/75 line-clamp-2 leading-relaxed">${esc(area.note)}</p>
+          <a href="${area.href}" class="lg:col-span-4 sm:col-span-6 group rounded-2xl p-4 sm:p-5 bg-white border border-[#123C32]/14 border-l-4 border-l-[#087D58] shadow-2xs hover:border-[#C6A052] hover:shadow-md transition-all flex items-start gap-4">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-[#EAF0E9] shrink-0"><img src="${area.image.src}" alt="${esc(area.image.alt)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <h3 class="font-display font-bold text-sm sm:text-base text-[#123C32] group-hover:text-[#087D58] leading-snug">${esc(area.title)}</h3>
+              <p class="text-xs text-[#252B29]/75 leading-relaxed">${esc(area.note)}</p>
               <span class="inline-block text-[11px] font-bold text-[#087D58]">View Area &rarr;</span>
             </div>
           </a>`
@@ -973,7 +974,7 @@ const homeBody = `
           <div class="p-4 space-y-3 text-xs">
             <div class="flex justify-between pb-2 border-b border-[#123C32]/10"><span class="text-[#252B29]/65">Specimen Reference</span><span class="font-mono font-bold text-[#123C32]">SUIF-RCT-VERIFIED</span></div>
             <div class="p-3 rounded-lg bg-[#EAF0E9]/70 flex items-center justify-between"><span class="font-semibold text-[#123C32]">Amount Acknowledged</span><span data-specimen-amt class="font-display font-bold text-base text-[#087D58]">&#8377;2,500</span></div>
-            <div class="flex justify-between text-[11px]"><span>Purpose:</span><span data-specimen-purpose class="font-semibold text-[#123C32] truncate max-w-[180px]">${esc(DONATION_CATEGORIES[0].title)}</span></div>
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1 text-[11px]"><span>Purpose:</span><span data-specimen-purpose class="font-semibold text-[#123C32] leading-snug">${esc(DONATION_CATEGORIES[0].title)}</span></div>
           </div>
         </div>
         <ol class="grid grid-cols-2 gap-2.5 text-xs">

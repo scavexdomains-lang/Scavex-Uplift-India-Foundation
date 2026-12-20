@@ -119,7 +119,7 @@
     });
   }
 
-  // 4. Subtle Scroll Reveal Animations via IntersectionObserver
+  // 4. Subtle Scroll Reveal Animations via IntersectionObserver (with mobile visibility guarantee)
   const revealEls = document.querySelectorAll("[data-reveal]");
   if (revealEls.length > 0) {
     if (reducedMotion || !("IntersectionObserver" in window)) {
@@ -127,6 +127,16 @@
         el.classList.add("is-revealed");
       });
     } else {
+      function revealInView() {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        revealEls.forEach(function (el) {
+          if (el.classList.contains("is-revealed")) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= vh + 140) {
+            el.classList.add("is-revealed");
+          }
+        });
+      }
       const obs = new IntersectionObserver(
         function (entries) {
           entries.forEach(function (entry) {
@@ -136,11 +146,18 @@
             }
           });
         },
-        { threshold: 0.1 }
+        { threshold: 0.01, rootMargin: "140px 0px 140px 0px" }
       );
       revealEls.forEach(function (el) {
         obs.observe(el);
       });
+      revealInView();
+      window.addEventListener("scroll", revealInView, { passive: true });
+      setTimeout(function () {
+        revealEls.forEach(function (el) {
+          el.classList.add("is-revealed");
+        });
+      }, 900);
     }
   }
 })();
