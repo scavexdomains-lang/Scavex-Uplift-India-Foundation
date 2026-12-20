@@ -32,15 +32,23 @@
     });
   });
 
-  // 2. 4-Clause Charter Activities Matrix (Clause Tabs + View All Clauses)
+  // 2. 4-Clause Charter Activities Matrix (Clause Tabs + Step Prev/Next + View All Clauses)
   document.querySelectorAll("[data-charter-matrix]").forEach(function (matrix) {
     const clauseBtns = Array.from(matrix.querySelectorAll("[data-clause-btn]"));
     const clausePanels = Array.from(matrix.querySelectorAll("[data-clause-panel]"));
     const viewAllBtn = matrix.querySelector("[data-clause-all]");
+    const statusReadout = matrix.querySelector("[data-clause-status]");
+    const clauseOrder = ["01", "02", "03", "04"];
     let showAll = false;
     let activeClause = "01";
 
-    function render() {
+    function flashEl(el) {
+      el.classList.remove("is-flash-highlight");
+      void el.offsetWidth;
+      el.classList.add("is-flash-highlight");
+    }
+
+    function render(userTriggered) {
       clauseBtns.forEach(function (btn) {
         const id = btn.getAttribute("data-clause-btn");
         const active = !showAll && id === activeClause;
@@ -49,13 +57,28 @@
       });
       clausePanels.forEach(function (panel) {
         const id = panel.getAttribute("data-clause-panel");
-        panel.hidden = !(showAll || id === activeClause);
+        const visible = showAll || id === activeClause;
+        panel.hidden = !visible;
+        if (visible && userTriggered && !showAll && id === activeClause) {
+          flashEl(panel);
+          if (window.innerWidth < 1024) {
+            const rect = panel.getBoundingClientRect();
+            if (rect.top > window.innerHeight * 0.7 || rect.top < 75) {
+              panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+          }
+        }
       });
+      if (statusReadout) {
+        statusReadout.textContent = showAll
+          ? "Showing All 4 Charter Clauses"
+          : "Active: Charter Clause " + activeClause + " of 04";
+      }
       if (viewAllBtn) {
         viewAllBtn.setAttribute("aria-pressed", showAll ? "true" : "false");
         viewAllBtn.classList.toggle("is-view-all", showAll);
         const span = viewAllBtn.querySelector("[data-all-label]");
-        if (span) span.textContent = showAll ? "Showing All 4 Clauses" : "View All Clauses";
+        if (span) span.textContent = showAll ? "Show Single Clause View" : "View All 4 Clauses";
       }
     }
 
@@ -63,27 +86,48 @@
       btn.addEventListener("click", function () {
         showAll = false;
         activeClause = btn.getAttribute("data-clause-btn") || "01";
-        render();
+        render(true);
+      });
+    });
+
+    matrix.querySelectorAll("[data-clause-step]").forEach(function (stepBtn) {
+      stepBtn.addEventListener("click", function () {
+        const dir = stepBtn.getAttribute("data-clause-step");
+        const idx = clauseOrder.indexOf(activeClause);
+        const nextIdx = dir === "prev" ? (idx + 3) % 4 : (idx + 1) % 4;
+        showAll = false;
+        activeClause = clauseOrder[nextIdx];
+        render(true);
+        const topPanel = clausePanels.find(function (p) {
+          return p.getAttribute("data-clause-panel") === activeClause;
+        });
+        if (topPanel) {
+          topPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       });
     });
 
     if (viewAllBtn) {
       viewAllBtn.addEventListener("click", function () {
         showAll = !showAll;
-        render();
+        render(true);
       });
     }
-    render();
+    render(false);
   });
 
-  // 3. Interactive SVG 7-Pillar Synergy Wheel
+  // 3. Interactive 7-Pillar Synergy Wheel + Sticky Desktop Showcase + Inline Mobile Accordion
   document.querySelectorAll("[data-synergy-wheel]").forEach(function (wheel) {
     const nodes = Array.from(wheel.querySelectorAll("[data-pillar-node]"));
     const pills = Array.from(wheel.querySelectorAll("[data-pillar-pill]"));
+    const inlines = Array.from(wheel.querySelectorAll("[data-pillar-inline]"));
     const lines = Array.from(wheel.querySelectorAll("[data-pillar-line]"));
     const panels = Array.from(wheel.querySelectorAll("[data-pillar-panel]"));
+    const pillarOrder = ["01", "02", "03", "04", "05", "06", "07"];
+    let currentPillar = "01";
 
-    function selectPillar(num) {
+    function selectPillar(num, userTriggered) {
+      currentPillar = num;
       nodes.forEach(function (n) {
         const active = n.getAttribute("data-pillar-node") === num;
         const circle = n.querySelector("circle");
@@ -106,25 +150,57 @@
       });
       pills.forEach(function (p) {
         const active = p.getAttribute("data-pillar-pill") === num;
+        p.setAttribute("aria-expanded", active ? "true" : "false");
         p.classList.toggle("bg-[#123C32]", active);
-        p.classList.toggle("text-[#E9D8AE]", active);
+        p.classList.toggle("text-white", active);
+        p.classList.toggle("border-[#C6A052]", active);
+        p.classList.toggle("shadow-sm", active);
         p.classList.toggle("bg-white", !active);
         p.classList.toggle("text-[#123C32]", !active);
+        const badge = p.querySelector("[data-pillar-active-badge]");
+        if (badge) badge.textContent = active ? "Viewing" : "Inspect";
+        const arrow = p.querySelector("[data-pillar-chevron]");
+        if (arrow) arrow.textContent = active ? "▾" : "▸";
       });
+      // Mobile inline accordion drawers: expand right inside clicked heading
+      inlines.forEach(function (box) {
+        const active = box.getAttribute("data-pillar-inline") === num;
+        box.hidden = !active;
+        if (active && userTriggered) {
+          box.classList.remove("is-flash-highlight");
+          void box.offsetWidth;
+          box.classList.add("is-flash-highlight");
+        }
+      });
+      // Desktop sticky preview panel: updates right at eye level
       panels.forEach(function (panel) {
-        panel.hidden = panel.getAttribute("data-pillar-panel") !== num;
+        const active = panel.getAttribute("data-pillar-panel") === num;
+        panel.hidden = !active;
+        if (active && userTriggered) {
+          panel.classList.remove("is-flash-highlight");
+          void panel.offsetWidth;
+          panel.classList.add("is-flash-highlight");
+        }
       });
     }
 
     nodes.forEach(function (n) {
       const num = n.getAttribute("data-pillar-node");
       n.addEventListener("click", function () {
-        if (num) selectPillar(num);
+        if (num) {
+          selectPillar(num, true);
+          if (window.innerWidth < 1024) {
+            const targetPill = pills.find(function (p) {
+              return p.getAttribute("data-pillar-pill") === num;
+            });
+            if (targetPill) targetPill.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
       });
       n.addEventListener("keydown", function (e) {
         if ((e.key === "Enter" || e.key === " ") && num) {
           e.preventDefault();
-          selectPillar(num);
+          selectPillar(num, true);
         }
       });
     });
@@ -132,21 +208,35 @@
     pills.forEach(function (p) {
       const num = p.getAttribute("data-pillar-pill");
       p.addEventListener("click", function () {
-        if (num) selectPillar(num);
+        if (num) selectPillar(num, true);
       });
     });
 
-    selectPillar("01");
+    wheel.querySelectorAll("[data-pillar-step]").forEach(function (stepBtn) {
+      stepBtn.addEventListener("click", function () {
+        const dir = stepBtn.getAttribute("data-pillar-step");
+        const idx = pillarOrder.indexOf(currentPillar);
+        const nextIdx = dir === "prev" ? (idx + 6) % 7 : (idx + 1) % 7;
+        selectPillar(pillarOrder[nextIdx], true);
+      });
+    });
+
+    selectPillar("01", false);
   });
 
-  // 4. Switchable Mandate Scope Chart (Bars / Ring / Table + Detail Inspector)
+  // 4. Switchable Mandate Scope Chart (Bars / Ring / Table + Sticky/Responsive Inspector)
   document.querySelectorAll("[data-mandate-chart]").forEach(function (chart) {
     const modeBtns = Array.from(chart.querySelectorAll("[data-chart-mode]"));
     const modeViews = Array.from(chart.querySelectorAll("[data-chart-view]"));
     const selectors = Array.from(chart.querySelectorAll("[data-cat-select]"));
     const details = Array.from(chart.querySelectorAll("[data-cat-detail]"));
+    const inspectorWrap = chart.querySelector("[data-cat-inspector-wrap]");
     const ringCountEl = chart.querySelector("[data-ring-count]");
     const ringCatEl = chart.querySelector("[data-ring-cat]");
+    const catIds = details.map(function (d) {
+      return d.getAttribute("data-cat-detail");
+    });
+    let currentCat = catIds[0] || "education-skill-development";
 
     function setMode(mode) {
       modeBtns.forEach(function (b) {
@@ -160,7 +250,8 @@
       });
     }
 
-    function selectCategory(catId) {
+    function selectCategory(catId, fromClick) {
+      currentCat = catId;
       selectors.forEach(function (s) {
         const active = s.getAttribute("data-cat-select") === catId;
         s.classList.toggle("is-selected-cat", active);
@@ -171,8 +262,16 @@
         if (show) {
           if (ringCountEl) ringCountEl.textContent = d.getAttribute("data-count") || "";
           if (ringCatEl) ringCatEl.textContent = "CATEGORY " + (d.getAttribute("data-number") || "");
+          if (fromClick) {
+            d.classList.remove("is-flash-highlight");
+            void d.offsetWidth;
+            d.classList.add("is-flash-highlight");
+          }
         }
       });
+      if (fromClick && inspectorWrap && window.innerWidth < 1024) {
+        inspectorWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     }
 
     modeBtns.forEach(function (b) {
@@ -184,16 +283,47 @@
     selectors.forEach(function (s) {
       const catId = s.getAttribute("data-cat-select");
       s.addEventListener("click", function () {
-        if (catId) selectCategory(catId);
+        if (catId) selectCategory(catId, true);
       });
       s.addEventListener("mouseenter", function () {
-        if (catId) selectCategory(catId);
+        if (catId) selectCategory(catId, false);
+      });
+    });
+
+    chart.querySelectorAll("[data-cat-step]").forEach(function (stepBtn) {
+      stepBtn.addEventListener("click", function () {
+        const dir = stepBtn.getAttribute("data-cat-step");
+        const idx = catIds.indexOf(currentCat);
+        const len = catIds.length || 1;
+        const nextIdx = dir === "prev" ? (idx - 1 + len) % len : (idx + 1) % len;
+        selectCategory(catIds[nextIdx], true);
       });
     });
 
     setMode("bar");
-    selectCategory("education-skill-development");
+    selectCategory(currentCat, false);
   });
+
+  // 4b. About Page Expand / Collapse All Pillar Dossiers
+  const pillarAccordionRoot = document.getElementById("pillars-accordion-list");
+  if (pillarAccordionRoot) {
+    const expandAll = document.getElementById("pillars-expand-all");
+    const collapseAll = document.getElementById("pillars-collapse-all");
+    if (expandAll) {
+      expandAll.addEventListener("click", function () {
+        pillarAccordionRoot.querySelectorAll("details").forEach(function (d) {
+          d.open = true;
+        });
+      });
+    }
+    if (collapseAll) {
+      collapseAll.addEventListener("click", function () {
+        pillarAccordionRoot.querySelectorAll("details").forEach(function (d, i) {
+          d.open = i === 0;
+        });
+      });
+    }
+  }
 
   // 5. Home Donor Funding Accelerator Widget
   const donorBox = document.getElementById("home-donor-showcase");

@@ -100,7 +100,7 @@
     });
   }
 
-  function setStep(stepNum) {
+  function setStep(stepNum, skipFocus) {
     currentStep = stepNum;
     [1, 2, 3].forEach(function (n) {
       if (stepEls[n]) stepEls[n].hidden = n !== stepNum;
@@ -154,7 +154,7 @@
     }
 
     const activeHeading = stepEls[stepNum] && stepEls[stepNum].querySelector("h2");
-    if (activeHeading) activeHeading.focus({ preventScroll: false });
+    if (activeHeading && !skipFocus) activeHeading.focus({ preventScroll: false });
   }
 
   function validateStep1() {
@@ -270,8 +270,12 @@
         selectedPurpose = title;
         if (purposeSelect) purposeSelect.value = title;
         syncSummary();
-        setStep(1);
-        document.getElementById("donation-form").scrollIntoView({ behavior: "smooth" });
+        setStep(1, true);
+        showAlert("info", "Donation purpose set to \"" + title + "\". Choose your amount below and continue to Step 2.");
+        const formWrap = document.getElementById("donation-form");
+        if (formWrap) {
+          formWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       }
     });
   });

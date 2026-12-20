@@ -283,6 +283,34 @@ function wrapPage({ title, description, pathUrl, activeNav, bodyHtml, scripts = 
 // SHARED VISUAL COMPONENTS RENDERED TO CLEAN HTML
 // =============================================================================
 
+const PILLAR_VISUAL_MAP = {
+  "01": { img: REPRESENTATIVE_IMAGES.educationSkills, ids: ["education-skill-development"], purpose: "Education and Skill Development", anchor: "/charity-services#education-skill-development" },
+  "02": { img: REPRESENTATIVE_IMAGES.humanitarianSupport, ids: ["social-welfare-humanitarian", "civic-responsibility-political-awareness"], purpose: "Social Welfare and Humanitarian Relief", anchor: "/charity-services#social-welfare-humanitarian" },
+  "03": { img: REPRESENTATIVE_IMAGES.environmentAgriculture, ids: ["environmental-sustainability", "agriculture-rural-development"], purpose: "Environmental Sustainability", anchor: "/charity-services#environmental-sustainability" },
+  "04": { img: REPRESENTATIVE_IMAGES.womenWelfare, ids: ["women-welfare-entrepreneurship"], purpose: "Women Welfare", anchor: "/charity-services#women-welfare-entrepreneurship" },
+  "05": { img: REPRESENTATIVE_IMAGES.healthcareWellbeing, ids: ["healthcare-public-wellbeing"], purpose: "Healthcare Awareness", anchor: "/charity-services#healthcare-public-wellbeing" },
+  "06": { img: REPRESENTATIVE_IMAGES.culturalHeritage, ids: ["cultural-spiritual-heritage"], purpose: "Cultural and Spiritual Heritage", anchor: "/charity-services#cultural-spiritual-heritage" },
+  "07": { img: REPRESENTATIVE_IMAGES.cricketDevelopment, img2: REPRESENTATIVE_IMAGES.scienceInnovation, ids: ["sports-yoga-cricket", "cricket-institutional-collaboration", "science-innovation-research"], purpose: "Sports and Cricket Development", anchor: "/charity-services#sports-yoga-cricket" },
+};
+
+function guideBannerHtml(badge, steps) {
+  return `
+  <div class="rounded-2xl bg-[#EAF0E9]/85 border border-[#087D58]/20 px-4 py-3.5 sm:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
+    <span class="inline-flex items-center gap-2 font-bold uppercase tracking-[0.14em] text-[#087D58] shrink-0">
+      <span class="w-2 h-2 rounded-full bg-[#C6A052]" aria-hidden="true"></span>
+      <span>${esc(badge)}</span>
+    </span>
+    <ol class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[#123C32]">
+      ${steps
+        .map(
+          (st, idx) =>
+            `<li class="inline-flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-white border border-[#087D58]/30 font-mono text-[10px] font-bold text-[#087D58] inline-flex items-center justify-center shrink-0">${idx + 1}</span><span>${esc(st)}</span></li>`
+        )
+        .join("")}
+    </ol>
+  </div>`;
+}
+
 function charterMatrixHtml() {
   const clauseTabs = CHARTER_CLAUSES.map(
     (c, idx) => `
@@ -296,35 +324,35 @@ function charterMatrixHtml() {
     (clause, idx) => `
     <div data-clause-panel="${clause.clauseNumber}" ${idx !== 0 ? "hidden" : ""} class="rounded-3xl bg-white border border-[#123C32]/12 shadow-[0_16px_44px_rgba(18,60,50,0.06)] overflow-hidden">
       <div aria-hidden="true" class="h-1 w-full bg-gradient-to-r from-[#087D58] via-[#C6A052] to-[#123C32]"></div>
-      <div class="px-6 py-6 sm:px-9 bg-[#F8F7F2] border-b border-[#123C32]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="px-6 py-5 sm:px-9 bg-[#F8F7F2] border-b border-[#123C32]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="space-y-1">
-          <span class="inline-block font-mono text-xs font-bold uppercase tracking-widest text-[#087D58]">Charter Object Clause ${clause.clauseNumber}</span>
+          <span class="inline-block font-mono text-xs font-bold uppercase tracking-widest text-[#087D58]">Charter Object Clause ${clause.clauseNumber} of 04</span>
           <h3 class="font-display font-bold text-2xl text-[#123C32]">${esc(clause.title)}</h3>
           <p class="text-xs sm:text-sm text-[#252B29]/75">${esc(clause.subtitle)}</p>
         </div>
         <span class="px-3.5 py-1.5 rounded-full bg-white border border-[#C6A052]/40 text-xs font-bold text-[#8B6821] shrink-0 self-start sm:self-center">${clause.modules.length} Activity Domains</span>
       </div>
-      <div class="p-6 sm:p-9 grid md:grid-cols-2 gap-6">
+      <div class="p-6 sm:p-8 grid md:grid-cols-2 gap-5">
         ${clause.modules
           .map(
             (mod) => `
-          <article class="rounded-2xl bg-[#F8F7F2]/80 border border-[#123C32]/10 p-5 sm:p-6 flex flex-col justify-between gap-5 hover:bg-white hover:border-[#087D58]/30 hover:shadow-md transition-all">
-            <div class="space-y-4">
+          <article class="rounded-2xl bg-[#F8F7F2]/80 border border-[#123C32]/10 p-5 flex flex-col justify-between gap-4 hover:bg-white hover:border-[#087D58]/30 hover:shadow-md transition-all">
+            <div class="space-y-3.5">
               <div class="flex items-start gap-4">
-                <div class="relative w-20 h-20 rounded-xl overflow-hidden border border-[#123C32]/10 shrink-0 bg-[#EAF0E9]">
+                <div class="relative w-18 h-18 rounded-xl overflow-hidden border border-[#123C32]/10 shrink-0 bg-[#EAF0E9]">
                   <img src="${mod.image.src}" alt="${esc(mod.image.alt)}" loading="lazy" class="w-full h-full object-cover" />
                 </div>
                 <div class="space-y-1">
                   <span class="inline-block font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-[#EAF0E9] text-[#087D58]">OBJECT ${mod.code}</span>
-                  <h4 class="font-display font-bold text-lg text-[#123C32] leading-snug">${esc(mod.title)}</h4>
-                  <p class="text-xs sm:text-sm text-[#252B29]/80 leading-relaxed">${esc(mod.summary)}</p>
+                  <h4 class="font-display font-bold text-base sm:text-lg text-[#123C32] leading-snug">${esc(mod.title)}</h4>
+                  <p class="text-xs text-[#252B29]/80 leading-relaxed">${esc(mod.summary)}</p>
                 </div>
               </div>
               <ul class="grid sm:grid-cols-2 gap-2">
                 ${mod.activities
                   .map(
                     (a) =>
-                      `<li class="flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-[#123C32]/10 text-xs font-semibold text-[#123C32]"><span class="text-[#087D58]" aria-hidden="true">&#10003;</span><span>${esc(a)}</span></li>`
+                      `<li class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-[#123C32]/10 text-xs font-semibold text-[#123C32]"><span class="text-[#087D58]" aria-hidden="true">&#10003;</span><span>${esc(a)}</span></li>`
                   )
                   .join("")}
               </ul>
@@ -335,84 +363,161 @@ function charterMatrixHtml() {
               }
             </div>
             <div class="pt-3 border-t border-[#123C32]/10 flex items-center justify-between">
-              <a href="${mod.serviceHref}" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#087D58] hover:text-[#123C32]">View Full Details &rarr;</a>
-              <a href="/join-with-us" class="text-[11px] font-semibold text-[#252B29]/70 hover:text-[#123C32] underline">Participate</a>
+              <a href="${mod.serviceHref}" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#087D58] hover:text-[#123C32]">Explore Service Category &rarr;</a>
+              <a href="/join-with-us" class="text-[11px] font-semibold text-[#252B29]/70 hover:text-[#123C32] underline">Volunteer</a>
             </div>
           </article>`
           )
           .join("")}
       </div>
+      <div class="px-6 py-4 sm:px-9 bg-[#F8F7F2]/75 border-t border-[#123C32]/10 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" data-clause-step="prev" class="min-h-[40px] px-4 py-1.5 rounded-lg bg-white border border-[#123C32]/15 text-xs font-bold text-[#123C32] hover:bg-[#EAF0E9]">&larr; Previous Clause</button>
+        <span class="text-xs font-semibold text-[#252B29]/70">Clause ${clause.clauseNumber} of 04</span>
+        <button type="button" data-clause-step="next" class="min-h-[40px] px-4 py-1.5 rounded-lg bg-[#123C32] text-white text-xs font-bold hover:bg-[#087D58]">Next Clause &rarr;</button>
+      </div>
     </div>`
   ).join("");
 
   return `
-  <div data-charter-matrix class="space-y-8">
+  <div data-charter-matrix class="space-y-6">
+    ${guideBannerHtml("How to Inspect Charter Objects", [
+      "Choose Clause 01–04 below (or click View All 4 Clauses)",
+      "Review the activity domains shown directly inside the card",
+      "Use Next / Previous Clause at the bottom to step sequentially",
+    ])}
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div role="tablist" aria-label="Official Foundation Charter Clauses" class="flex flex-wrap gap-2.5">${clauseTabs}</div>
-      <button type="button" data-clause-all aria-pressed="false" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border bg-white text-[#123C32] border-[#123C32]/20 hover:bg-[#F8F7F2] self-start lg:self-auto">
-        <span data-all-label>View All Clauses</span>
-      </button>
+      <div class="flex flex-wrap items-center gap-3">
+        <span data-clause-status class="text-xs font-bold text-[#087D58] px-3 py-1.5 rounded-lg bg-[#EAF0E9]">Active: Charter Clause 01 of 04</span>
+        <button type="button" data-clause-all aria-pressed="false" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border bg-white text-[#123C32] border-[#123C32]/20 hover:bg-[#F8F7F2]">
+          <span data-all-label>View All 4 Clauses</span>
+        </button>
+      </div>
     </div>
-    <div class="space-y-10">${clausePanels}</div>
+    <div class="space-y-8">${clausePanels}</div>
   </div>`;
 }
 
 function synergyWheelHtml() {
-  const cx = 210, cy = 210, r = 142;
+  const cx = 190, cy = 190, r = 128;
   const nodes = ABOUT_PILLARS.map((pillar, idx) => {
     const angle = (idx * 2 * Math.PI) / ABOUT_PILLARS.length - Math.PI / 2;
     return { ...pillar, x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
   });
 
   return `
-  <div data-synergy-wheel class="rounded-3xl bg-gradient-to-br from-white via-[#F8F7F2] to-[#EAF0E9]/70 border border-[#123C32]/12 p-6 sm:p-10 shadow-sm">
-    <div class="grid lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-6 flex flex-col items-center">
-        <svg viewBox="0 0 420 420" class="w-full max-w-[380px] h-auto select-none" role="img" aria-label="Interactive diagram of Scavex Uplift India Foundation seven pillars">
-          <circle cx="${cx}" cy="${cy}" r="${r + 24}" fill="none" stroke="#C6A052" stroke-opacity="0.3" stroke-dasharray="4 6" stroke-width="1.2"/>
-          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#087D58" stroke-opacity="0.24" stroke-width="1.5"/>
-          <circle cx="${cx}" cy="${cy}" r="68" fill="#FFFFFF" stroke="#C6A052" stroke-width="2"/>
-          ${nodes
-            .map(
-              (n) =>
-                `<line data-pillar-line="${n.number}" x1="${cx}" y1="${cy}" x2="${n.x.toFixed(1)}" y2="${n.y.toFixed(1)}" stroke="#123C32" stroke-opacity="0.16" stroke-width="1.2"/>`
-            )
-            .join("")}
-          <text x="${cx}" y="${cy - 8}" text-anchor="middle" fill="#123C32" font-size="13" font-weight="800" letter-spacing="1.5">SCAVEX</text>
-          <text x="${cx}" y="${cy + 9}" text-anchor="middle" fill="#087D58" font-size="9.5" font-weight="700" letter-spacing="1.2">7 PILLARS</text>
-          <text x="${cx}" y="${cy + 24}" text-anchor="middle" fill="#8B6821" font-size="8.5" font-weight="600">SOCIAL IMPACT</text>
-          ${nodes
-            .map(
-              (n) =>
-                `<g data-pillar-node="${n.number}" tabindex="0" role="button" aria-label="Select Pillar ${n.number}: ${esc(n.title)}" class="cursor-pointer outline-none"><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="23" fill="#FFFFFF" stroke="#087D58" stroke-width="1.6"/><text x="${n.x.toFixed(1)}" y="${(n.y + 4).toFixed(1)}" text-anchor="middle" fill="#123C32" font-size="12" font-weight="800" font-family="monospace">${n.number}</text></g>`
-            )
-            .join("")}
-        </svg>
-        <p class="text-xs text-[#252B29]/65 text-center mt-2">Select any numbered pillar node (01–07) to inspect its institutional mandate.</p>
-      </div>
-      <div class="lg:col-span-6 space-y-5">
-        <div class="flex flex-wrap gap-1.5">
-          ${ABOUT_PILLARS.map(
-            (p) =>
-              `<button type="button" data-pillar-pill="${p.number}" class="px-3 py-1.5 rounded-full text-xs font-bold border border-[#123C32]/15 bg-white text-[#123C32] hover:bg-[#EAF0E9]">${p.number}</button>`
-          ).join("")}
+  <div data-synergy-wheel class="rounded-3xl bg-gradient-to-br from-white via-[#F8F7F2] to-[#EAF0E9]/70 border border-[#123C32]/12 p-5 sm:p-8 lg:p-10 shadow-sm space-y-6">
+    ${guideBannerHtml("How to Explore Core Objectives", [
+      "Click any objective row or wheel node (01–07)",
+      "Desktop updates the sticky panel right beside your view; mobile expands directly below the item you tapped",
+      "Use Explore Services or Support Objective to take action",
+    ])}
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-5 space-y-5">
+        <div class="hidden lg:flex flex-col items-center rounded-2xl bg-white/90 border border-[#123C32]/10 p-4">
+          <svg viewBox="0 0 380 380" class="w-full max-w-[260px] h-auto select-none" role="img" aria-label="Interactive diagram of Scavex Uplift India Foundation seven pillars">
+            <circle cx="${cx}" cy="${cy}" r="${r + 22}" fill="none" stroke="#C6A052" stroke-opacity="0.3" stroke-dasharray="4 6" stroke-width="1.2"/>
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#087D58" stroke-opacity="0.24" stroke-width="1.5"/>
+            <circle cx="${cx}" cy="${cy}" r="60" fill="#FFFFFF" stroke="#C6A052" stroke-width="2"/>
+            ${nodes
+              .map(
+                (n) =>
+                  `<line data-pillar-line="${n.number}" x1="${cx}" y1="${cy}" x2="${n.x.toFixed(1)}" y2="${n.y.toFixed(1)}" stroke="#123C32" stroke-opacity="0.16" stroke-width="1.2"/>`
+              )
+              .join("")}
+            <text x="${cx}" y="${cy - 7}" text-anchor="middle" fill="#123C32" font-size="12" font-weight="800" letter-spacing="1.4">SCAVEX</text>
+            <text x="${cx}" y="${cy + 9}" text-anchor="middle" fill="#087D58" font-size="9" font-weight="700" letter-spacing="1.1">7 PILLARS</text>
+            <text x="${cx}" y="${cy + 22}" text-anchor="middle" fill="#8B6821" font-size="8" font-weight="600">SELECT NODE</text>
+            ${nodes
+              .map(
+                (n) =>
+                  `<g data-pillar-node="${n.number}" tabindex="0" role="button" aria-label="Select Objective ${n.number}: ${esc(n.title)}" class="cursor-pointer outline-none"><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="23" fill="#FFFFFF" stroke="#087D58" stroke-width="1.6"/><text x="${n.x.toFixed(1)}" y="${(n.y + 4).toFixed(1)}" text-anchor="middle" fill="#123C32" font-size="11.5" font-weight="800" font-family="monospace">${n.number}</text></g>`
+              )
+              .join("")}
+          </svg>
         </div>
-        ${ABOUT_PILLARS.map(
-          (p, idx) => `
-          <div data-pillar-panel="${p.number}" ${idx !== 0 ? "hidden" : ""} class="rounded-2xl bg-white border border-[#123C32]/12 p-6 sm:p-8 shadow-sm space-y-4">
-            <span class="inline-block px-3 py-1 rounded-full bg-[#EAF0E9] text-[#087D58] text-xs font-bold uppercase tracking-wider">Pillar ${p.number} of 07</span>
-            <h3 class="font-display font-bold text-2xl text-[#123C32]">${esc(p.title)}</h3>
-            <p class="text-sm sm:text-base text-[#252B29]/85 leading-relaxed">${esc(p.summary)}</p>
-            <ul class="space-y-2 pt-1">
-              ${p.objectives
-                .map(
-                  (o) =>
-                    `<li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>${esc(o)}</span></li>`
-                )
-                .join("")}
-            </ul>
-          </div>`
-        ).join("")}
+
+        <div class="space-y-2.5">
+          ${ABOUT_PILLARS.map((p, idx) => {
+            const vm = PILLAR_VISUAL_MAP[p.number];
+            return `
+            <div class="rounded-2xl overflow-hidden border border-[#123C32]/12 bg-white shadow-2xs">
+              <button type="button" data-pillar-pill="${p.number}" aria-expanded="${idx === 0 ? "true" : "false"}" class="w-full text-left px-4 py-3.5 flex items-center justify-between gap-3 transition-colors border-b border-transparent hover:bg-[#EAF0E9]/60">
+                <span class="flex items-center gap-3 min-w-0">
+                  <span class="w-8 h-8 rounded-lg bg-[#EAF0E9] text-[#087D58] font-mono text-xs font-bold inline-flex items-center justify-center shrink-0">${p.number}</span>
+                  <span class="font-display font-bold text-sm leading-snug truncate">${esc(p.title)}</span>
+                </span>
+                <span class="flex items-center gap-2 shrink-0">
+                  <span data-pillar-active-badge class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FAF6EC] text-[#8B6821] border border-[#C6A052]/40">${idx === 0 ? "Viewing" : "Inspect"}</span>
+                  <span data-pillar-chevron class="text-xs font-bold" aria-hidden="true">${idx === 0 ? "&#9662;" : "&#9656;"}</span>
+                </span>
+              </button>
+              <div data-pillar-inline="${p.number}" ${idx !== 0 ? "hidden" : ""} class="lg:hidden p-4 sm:p-5 bg-[#F8F7F2] border-t border-[#123C32]/10 space-y-4">
+                <div class="relative h-44 rounded-xl overflow-hidden border border-[#123C32]/10">
+                  <img src="${vm.img.src}" alt="${esc(vm.img.alt)}" loading="lazy" class="w-full h-full object-cover" />
+                  <span class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-[#123C32]">Objective ${p.number} of 07</span>
+                </div>
+                <p class="text-sm text-[#252B29]/85 leading-relaxed">${esc(p.summary)}</p>
+                <ul class="space-y-1.5">
+                  ${p.objectives
+                    .map(
+                      (o) =>
+                        `<li class="flex items-start gap-2 text-xs text-[#252B29]/85"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>${esc(o)}</span></li>`
+                    )
+                    .join("")}
+                </ul>
+                <div class="flex flex-wrap gap-2.5 pt-1">
+                  <a href="${vm.anchor}" class="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg bg-[#123C32] text-white text-xs font-bold">Explore in Charity Services &rarr;</a>
+                  <a href="/funds-and-donations?purpose=${encodeURIComponent(vm.purpose)}#donation-form" class="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg bg-white border border-[#C6A052] text-[#123C32] text-xs font-bold">Support This Objective</a>
+                </div>
+              </div>
+            </div>`;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="hidden lg:block lg:col-span-7 lg:sticky lg:top-28">
+        ${ABOUT_PILLARS.map((p, idx) => {
+          const vm = PILLAR_VISUAL_MAP[p.number];
+          return `
+          <div data-pillar-panel="${p.number}" ${idx !== 0 ? "hidden" : ""} class="rounded-3xl bg-white border border-[#123C32]/15 shadow-[0_18px_46px_rgba(18,60,50,0.08)] overflow-hidden">
+            <div aria-hidden="true" class="h-1.5 w-full bg-gradient-to-r from-[#087D58] via-[#C6A052] to-[#123C32]"></div>
+            <div class="relative h-60 overflow-hidden bg-[#EAF0E9]">
+              <img src="${vm.img.src}" alt="${esc(vm.img.alt)}" loading="lazy" class="w-full h-full object-cover" />
+              <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-[#123C32]/75 via-[#123C32]/20 to-transparent"></div>
+              <div class="absolute bottom-4 left-6 right-6 flex items-end justify-between gap-4">
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full bg-white/95 text-[#087D58] text-xs font-bold uppercase tracking-wider mb-1.5">Objective ${p.number} of 07</span>
+                  <h3 class="font-display font-bold text-2xl text-white leading-tight">${esc(p.title)}</h3>
+                </div>
+              </div>
+            </div>
+            <div class="p-7 space-y-5">
+              <p class="font-editorial italic text-xl text-[#123C32] border-l-2 border-[#C6A052] pl-4 leading-snug">${esc(p.summary)}</p>
+              <div class="space-y-2.5">
+                <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#087D58]">Stated Institutional Objectives</p>
+                <ul class="space-y-2">
+                  ${p.objectives
+                    .map(
+                      (o) =>
+                        `<li class="flex items-start gap-2.5 text-sm text-[#252B29]/90 p-2.5 rounded-xl bg-[#F8F7F2] border border-[#123C32]/8"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>${esc(o)}</span></li>`
+                    )
+                    .join("")}
+                </ul>
+              </div>
+              <div class="pt-3 border-t border-[#123C32]/10 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-2.5">
+                  <a href="${vm.anchor}" class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2 rounded-xl bg-[#123C32] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#087D58]">Explore in Charity Services &rarr;</a>
+                  <a href="/funds-and-donations?purpose=${encodeURIComponent(vm.purpose)}#donation-form" class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2 rounded-xl bg-white border border-[#C6A052] text-[#123C32] text-xs font-bold uppercase tracking-wider hover:bg-[#FAF6EC]">Support Objective</a>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-pillar-step="prev" aria-label="Previous Objective" class="min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F8F7F2] border border-[#123C32]/15 text-xs font-bold text-[#123C32] hover:bg-[#EAF0E9]">&larr; Prev</button>
+                  <button type="button" data-pillar-step="next" aria-label="Next Objective" class="min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F8F7F2] border border-[#123C32]/15 text-xs font-bold text-[#123C32] hover:bg-[#EAF0E9]">Next &rarr;</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+        }).join("")}
       </div>
     </div>
   </div>`;
@@ -434,7 +539,12 @@ function mandateScopeChartHtml() {
   }).join("");
 
   return `
-  <div data-mandate-chart class="rounded-3xl bg-white border border-[#123C32]/12 shadow-[0_18px_50px_rgba(18,60,50,0.06)] p-6 sm:p-10">
+  <div data-mandate-chart class="rounded-3xl bg-white border border-[#123C32]/12 shadow-[0_18px_50px_rgba(18,60,50,0.06)] p-6 sm:p-10 space-y-6">
+    ${guideBannerHtml("Interactive Chart Guide", [
+      "Switch between Bars, Ring, or Table views",
+      "Click or hover any category on the left to load its preview card right beside it",
+      "On mobile, tapping a row opens the preview card directly below",
+    ])}
     <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
       <div class="lg:col-span-7 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#123C32]/10">
@@ -453,7 +563,7 @@ function mandateScopeChartHtml() {
           ${CHARITY_CATEGORIES.map((cat) => {
             const pct = Math.round((cat.subcategories.length / maxCount) * 100);
             return `
-            <button type="button" data-cat-select="${cat.id}" class="w-full text-left p-2.5 rounded-xl hover:bg-[#F8F7F2] transition-colors">
+            <button type="button" data-cat-select="${cat.id}" class="w-full text-left p-2.5 rounded-xl border border-transparent hover:bg-[#F8F7F2] transition-colors">
               <div class="flex items-center justify-between text-xs font-semibold mb-1.5 gap-2">
                 <span class="text-[#123C32] truncate"><span class="font-mono text-[#087D58] mr-1.5">${cat.number}.</span>${esc(cat.title)}</span>
                 <span class="font-mono font-bold text-[#087D58] shrink-0">${cat.subcategories.length} initiatives</span>
@@ -477,7 +587,7 @@ function mandateScopeChartHtml() {
           <div class="sm:col-span-6 space-y-1.5">
             ${CHARITY_CATEGORIES.map((cat, idx) => {
               const pct = ((cat.subcategories.length / totalSubs) * 100).toFixed(1);
-              return `<button type="button" data-cat-select="${cat.id}" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${palette[idx % palette.length]}"></span><span class="truncate">${esc(cat.title)}</span></span><span class="font-mono shrink-0">${pct}%</span></button>`;
+              return `<button type="button" data-cat-select="${cat.id}" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-transparent text-xs text-left hover:bg-[#F8F7F2]"><span class="flex items-center gap-2 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${palette[idx % palette.length]}"></span><span class="truncate">${esc(cat.title)}</span></span><span class="font-mono shrink-0">${pct}%</span></button>`;
             }).join("")}
           </div>
         </div>
@@ -495,21 +605,27 @@ function mandateScopeChartHtml() {
         </div>
       </div>
 
-      <div class="lg:col-span-5">
+      <div data-cat-inspector-wrap class="lg:col-span-5 lg:sticky lg:top-28">
         ${CHARITY_CATEGORIES.map(
           (cat, idx) => `
-          <div data-cat-detail="${cat.id}" data-count="${cat.subcategories.length}" data-number="${cat.number}" ${idx !== 0 ? "hidden" : ""} class="rounded-2xl bg-[#F8F7F2] border border-[#C6A052]/40 overflow-hidden">
+          <div data-cat-detail="${cat.id}" data-count="${cat.subcategories.length}" data-number="${cat.number}" ${idx !== 0 ? "hidden" : ""} class="rounded-2xl bg-[#F8F7F2] border border-[#C6A052]/40 overflow-hidden shadow-sm">
             <div class="relative h-48">
               <img src="${cat.image.src}" alt="${esc(cat.image.alt)}" loading="lazy" class="w-full h-full object-cover" />
               <span class="absolute bottom-3 left-4 px-3 py-1 rounded-full bg-white/95 text-[11px] font-bold text-[#123C32]">Category ${cat.number} • ${cat.subcategories.length} Subcategories</span>
             </div>
             <div class="p-6 space-y-4">
-              <h4 class="font-display font-bold text-xl text-[#123C32]">${esc(cat.title)}</h4>
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-display font-bold text-xl text-[#123C32]">${esc(cat.title)}</h4>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" data-cat-step="prev" aria-label="Previous Category" class="w-8 h-8 rounded-lg bg-white border border-[#123C32]/15 text-xs font-bold text-[#123C32] hover:bg-[#EAF0E9]">&larr;</button>
+                  <button type="button" data-cat-step="next" aria-label="Next Category" class="w-8 h-8 rounded-lg bg-white border border-[#123C32]/15 text-xs font-bold text-[#123C32] hover:bg-[#EAF0E9]">&rarr;</button>
+                </div>
+              </div>
               <p class="text-sm text-[#252B29]/85 leading-relaxed">${esc(cat.description)}</p>
               <div class="flex flex-wrap gap-1.5">
                 ${cat.subcategories.slice(0, 6).map((s) => `<span class="px-2.5 py-1 rounded-md bg-white border border-[#123C32]/10 text-[11px] font-medium text-[#123C32]">${esc(s)}</span>`).join("")}
               </div>
-              <div class="pt-2 flex flex-wrap gap-4">
+              <div class="pt-2 flex flex-wrap gap-4 border-t border-[#123C32]/10">
                 <a href="/charity-services#${cat.id}" class="text-xs font-bold uppercase tracking-wider text-[#087D58] hover:text-[#123C32]">Explore Category &rarr;</a>
                 <a href="/funds-and-donations?purpose=${encodeURIComponent(cat.donationCategory)}" class="text-xs font-bold uppercase tracking-wider text-[#8B6821] hover:text-[#123C32]">Fund This Area &rarr;</a>
               </div>
@@ -593,6 +709,20 @@ const homeBody = `
       <div class="rounded-2xl bg-white/90 border border-[#123C32]/10 px-5 py-4 shadow-2xs flex items-center gap-4"><span class="font-display font-extrabold text-2xl sm:text-3xl text-[#087D58]">${totalSubs}</span><span class="text-xs sm:text-sm font-semibold text-[#123C32]">Stated Focus Initiatives</span></div>
       <div class="rounded-2xl bg-white/90 border border-[#123C32]/10 px-5 py-4 shadow-2xs flex items-center gap-4"><span class="font-display font-extrabold text-2xl sm:text-3xl text-[#087D58]">100%</span><span class="text-xs sm:text-sm font-semibold text-[#123C32]">Server-Verified Payment &amp; PDF Receipts</span></div>
     </div>
+
+    <div class="mt-8 rounded-2xl bg-white/95 border border-[#C6A052]/40 p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-0.5">
+          <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#087D58]">Quick Visitor Guide</span>
+          <h2 class="font-display font-bold text-base sm:text-lg text-[#123C32]">How to Navigate &amp; Engage With the Foundation</h2>
+        </div>
+        <ol class="grid sm:grid-cols-3 gap-3 flex-1 max-w-3xl text-xs">
+          <li><a href="#core-objectives" class="flex items-start gap-2.5 p-3 rounded-xl bg-[#F8F7F2] hover:bg-[#EAF0E9] border border-[#123C32]/10 transition-colors"><span class="w-6 h-6 rounded-full bg-[#123C32] text-[#E9D8AE] font-mono font-bold flex items-center justify-center shrink-0">1</span><span><strong class="block text-[#123C32]">Explore 7 Pillars</strong><span class="text-[#252B29]/75">See what we work for below</span></span></a></li>
+          <li><a href="/charity-services" class="flex items-start gap-2.5 p-3 rounded-xl bg-[#F8F7F2] hover:bg-[#EAF0E9] border border-[#123C32]/10 transition-colors"><span class="w-6 h-6 rounded-full bg-[#123C32] text-[#E9D8AE] font-mono font-bold flex items-center justify-center shrink-0">2</span><span><strong class="block text-[#123C32]">Browse ${totalCats} Categories</strong><span class="text-[#252B29]/75">Search all ${totalSubs} initiatives</span></span></a></li>
+          <li><a href="/funds-and-donations" class="flex items-start gap-2.5 p-3 rounded-xl bg-[#F8F7F2] hover:bg-[#EAF0E9] border border-[#123C32]/10 transition-colors"><span class="w-6 h-6 rounded-full bg-[#087D58] text-white font-mono font-bold flex items-center justify-center shrink-0">3</span><span><strong class="block text-[#123C32]">Donate or Volunteer</strong><span class="text-[#252B29]/75">3 steps + official PDF receipt</span></span></a></li>
+        </ol>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -621,32 +751,67 @@ const homeBody = `
   </div>
 </section>
 
-<section class="py-16 sm:py-24 bg-white light-institutional-grid">
-  <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-    ${headingBox({ eyebrow: "Our Core Objectives", title: "A Broad Vision for a Better Society", description: "Inspect our seven institutional objective pillars through our architectural radial synergy wheel.", accent: "gold" })}
+<section id="core-objectives" class="py-16 sm:py-24 bg-white light-institutional-grid scroll-mt-24">
+  <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    ${headingBox({ eyebrow: "Our Core Objectives", title: "A Broad Vision for a Better Society", description: "Inspect each of our seven institutional objective pillars interactively alongside real visual context and direct action paths.", accent: "gold" })}
     ${synergyWheelHtml()}
   </div>
 </section>
 
-<section class="py-16 sm:py-24 light-sage-wash border-y border-[#123C32]/10">
-  <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-    ${headingBox({ eyebrow: "Official Charter Objects & Activities", title: "Working Across Multiple Areas of Social Development", description: "Explore all four foundation charter clauses structured into scannable graphical modules, inspect our thematic visual overview, and analyze initiative distribution.", align: "center", accent: "forest" })}
+<section class="py-16 sm:py-24 bg-[#F8F7F2] border-y border-[#123C32]/10">
+  <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    ${headingBox({ eyebrow: "Official Charter Objects & Activities", title: "Structured Activities Across Clauses 01–04", description: "All four official foundation charter clauses arranged into scannable modules with step-by-step navigation.", align: "center", accent: "forest" })}
     ${charterMatrixHtml()}
-    <div class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div><h3 class="font-display font-bold text-2xl text-[#123C32]">Thematic Visual Overview</h3><p class="text-xs sm:text-sm text-[#252B29]/75">Representative documentary imagery across social development themes.</p></div>
-        <a href="/gallery" class="text-xs font-bold uppercase tracking-wider text-[#087D58] hover:text-[#123C32]">Open Full Masonry Gallery &nearr;</a>
+  </div>
+</section>
+
+<section class="py-16 sm:py-24 bg-white border-b border-[#123C32]/10">
+  <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#087D58]">Thematic Visual Highlights</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#123C32] mt-1">Working Across Multiple Areas of Social Development</h2>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        ${CHARITABLE_FOCUS_AREAS.map(
-          (area) => `
-          <a href="${area.href}" class="group block rounded-2xl overflow-hidden bg-white border border-[#123C32]/12 shadow-sm hover:shadow-lg transition-all h-full">
-            <div class="relative h-44 overflow-hidden bg-[#EAF0E9]"><img src="${area.image.src}" alt="${esc(area.image.alt)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>
-            <div class="p-4 space-y-1.5"><h4 class="font-display font-bold text-base text-[#123C32] group-hover:text-[#087D58]">${esc(area.title)}</h4><p class="text-xs text-[#252B29]/75 leading-relaxed line-clamp-2">${esc(area.note)}</p></div>
-          </a>`
-        ).join("")}
-      </div>
+      <a href="/gallery" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-[#F8F7F2] border border-[#123C32]/15 text-xs font-bold uppercase tracking-wider text-[#123C32] hover:bg-[#EAF0E9] shrink-0">Open Masonry Gallery &nearr;</a>
     </div>
+
+    <div class="grid lg:grid-cols-12 gap-5">
+      ${CHARITABLE_FOCUS_AREAS.slice(0, 2)
+        .map(
+          (area) => `
+          <a href="${area.href}" class="lg:col-span-6 group rounded-3xl overflow-hidden bg-[#F8F7F2] border border-[#123C32]/12 shadow-sm hover:shadow-lg transition-all grid sm:grid-cols-12">
+            <div class="sm:col-span-5 relative min-h-[190px] overflow-hidden bg-[#EAF0E9]"><img src="${area.image.src}" alt="${esc(area.image.alt)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>
+            <div class="sm:col-span-7 p-6 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#EAF0E9] text-[#087D58] text-[10px] font-bold uppercase tracking-wider">Featured Theme</span>
+                <h3 class="font-display font-bold text-xl text-[#123C32] group-hover:text-[#087D58]">${esc(area.title)}</h3>
+                <p class="text-xs sm:text-sm text-[#252B29]/80 leading-relaxed">${esc(area.note)}</p>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#087D58]">Explore Initiatives &rarr;</span>
+            </div>
+          </a>`
+        )
+        .join("")}
+      ${CHARITABLE_FOCUS_AREAS.slice(2)
+        .map(
+          (area) => `
+          <a href="${area.href}" class="lg:col-span-4 sm:col-span-6 group rounded-2xl p-4 bg-white border border-[#123C32]/12 shadow-2xs hover:border-[#087D58]/40 hover:shadow-md transition-all flex items-center gap-4">
+            <div class="w-20 h-20 rounded-xl overflow-hidden bg-[#EAF0E9] shrink-0"><img src="${area.image.src}" alt="${esc(area.image.alt)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>
+            <div class="min-w-0 space-y-1">
+              <h3 class="font-display font-bold text-sm sm:text-base text-[#123C32] group-hover:text-[#087D58] truncate">${esc(area.title)}</h3>
+              <p class="text-xs text-[#252B29]/75 line-clamp-2 leading-relaxed">${esc(area.note)}</p>
+              <span class="inline-block text-[11px] font-bold text-[#087D58]">View Area &rarr;</span>
+            </div>
+          </a>`
+        )
+        .join("")}
+    </div>
+  </div>
+</section>
+
+<section class="py-16 sm:py-24 light-sage-wash border-b border-[#123C32]/10">
+  <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    ${headingBox({ eyebrow: "Data & Scope Visualization", title: "Directory Scope Across 11 Service Categories", description: "Compare how our stated focus initiatives distribute across categories using Bar, Ring, or Table views.", accent: "emerald" })}
     ${mandateScopeChartHtml()}
   </div>
 </section>
@@ -741,83 +906,57 @@ fs.writeFileSync(
 );
 
 // 2. ABOUT (public/about.html)
-const pillarVisualMap = {
-  "01": { img: REPRESENTATIVE_IMAGES.educationSkills, ids: ["education-skill-development"], purpose: "Education and Skill Development", anchor: "/charity-services#education-skill-development" },
-  "02": { img: REPRESENTATIVE_IMAGES.humanitarianSupport, ids: ["social-welfare-humanitarian", "civic-responsibility-political-awareness"], purpose: "Social Welfare and Humanitarian Relief", anchor: "/charity-services#social-welfare-humanitarian" },
-  "03": { img: REPRESENTATIVE_IMAGES.environmentAgriculture, ids: ["environmental-sustainability", "agriculture-rural-development"], purpose: "Environmental Sustainability", anchor: "/charity-services#environmental-sustainability" },
-  "04": { img: REPRESENTATIVE_IMAGES.womenWelfare, ids: ["women-welfare-entrepreneurship"], purpose: "Women Welfare", anchor: "/charity-services#women-welfare-entrepreneurship" },
-  "05": { img: REPRESENTATIVE_IMAGES.healthcareWellbeing, ids: ["healthcare-public-wellbeing"], purpose: "Healthcare Awareness", anchor: "/charity-services#healthcare-public-wellbeing" },
-  "06": { img: REPRESENTATIVE_IMAGES.culturalHeritage, ids: ["cultural-spiritual-heritage"], purpose: "Cultural and Spiritual Heritage", anchor: "/charity-services#cultural-spiritual-heritage" },
-  "07": { img: REPRESENTATIVE_IMAGES.cricketDevelopment, img2: REPRESENTATIVE_IMAGES.scienceInnovation, ids: ["sports-yoga-cricket", "cricket-institutional-collaboration", "science-innovation-research"], purpose: "Sports and Cricket Development", anchor: "/charity-services#sports-yoga-cricket" },
-};
-
-const pillarCardsHtml = ABOUT_PILLARS.map((pillar, idx) => {
-  const vm = pillarVisualMap[pillar.number];
+const pillarAccordionsHtml = ABOUT_PILLARS.map((pillar, idx) => {
+  const vm = PILLAR_VISUAL_MAP[pillar.number];
   const initiatives = CHARITY_CATEGORIES.filter((c) => vm.ids.includes(c.id)).flatMap((c) => c.subcategories);
   const pct = Math.round((initiatives.length / totalSubs) * 100);
-  const ringR = 28, ringC = 2 * Math.PI * ringR, dash = (pct / 100) * ringC;
-  const rev = idx % 2 === 1;
 
   return `
-  <article id="pillar-${pillar.number}" class="rounded-3xl bg-white border border-[#123C32]/15 shadow-[0_16px_48px_rgba(18,60,50,0.06)] overflow-hidden scroll-mt-28">
-    <div aria-hidden="true" class="h-1.5 w-full bg-gradient-to-r from-[#123C32] via-[#087D58] to-[#C6A052]"></div>
-    <div class="px-6 py-6 sm:px-10 bg-[#F8F7F2] border-b border-[#123C32]/10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-      <div class="space-y-1">
-        <span class="font-mono text-xs font-bold px-3 py-0.5 rounded-full bg-[#123C32] text-[#E9D8AE]">PILLAR ${pillar.number}</span>
-        <h3 class="font-display font-bold text-2xl sm:text-3xl text-[#123C32] pt-1">${esc(pillar.title)}</h3>
-      </div>
-      <div class="flex items-center gap-4 bg-white rounded-2xl px-4 py-2.5 border border-[#123C32]/12 shadow-2xs self-start lg:self-auto">
-        <svg viewBox="0 0 72 72" class="w-14 h-14 shrink-0" role="img" aria-label="Pillar ${pillar.number} represents ${pct}% of stated focus initiatives">
-          <circle cx="36" cy="36" r="${ringR}" fill="none" stroke="#EAF0E9" stroke-width="6"/>
-          <circle cx="36" cy="36" r="${ringR}" fill="none" stroke="#087D58" stroke-width="6" stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${ringC.toFixed(1)}" transform="rotate(-90 36 36)"/>
-          <text x="36" y="40" text-anchor="middle" fill="#123C32" font-size="13" font-weight="800">${pct}%</text>
-        </svg>
-        <div class="text-xs"><p class="font-bold text-[#123C32]">${initiatives.length} Focus Initiatives</p><p class="text-[#252B29]/70">${pillar.objectives.length} Core Objectives</p></div>
-      </div>
-    </div>
-    <div class="p-6 sm:p-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-      <div class="lg:col-span-5 space-y-5 ${rev ? "lg:order-2" : ""}">
-        <figure class="rounded-2xl overflow-hidden bg-[#F8F7F2] p-2 border border-[#123C32]/12 shadow-sm">
-          <div class="relative h-64 sm:h-72 rounded-xl overflow-hidden"><img src="${vm.img.src}" alt="${esc(vm.img.alt)}" loading="lazy" class="w-full h-full object-cover" /></div>
+  <details id="pillar-${pillar.number}" ${idx === 0 ? "open" : ""} class="group rounded-3xl bg-white border border-[#123C32]/15 shadow-sm open:shadow-[0_16px_48px_rgba(18,60,50,0.06)] overflow-hidden scroll-mt-28">
+    <summary class="list-none cursor-pointer px-6 py-5 sm:px-8 bg-[#F8F7F2] hover:bg-[#EAF0E9]/65 border-b border-[#123C32]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors">
+      <span class="flex items-center gap-4 min-w-0">
+        <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#123C32] text-[#E9D8AE] shrink-0">PILLAR ${pillar.number}</span>
+        <span class="font-display font-bold text-lg sm:text-2xl text-[#123C32]">${esc(pillar.title)}</span>
+      </span>
+      <span class="flex items-center gap-3 shrink-0 self-start sm:self-center">
+        <span class="px-3 py-1 rounded-full bg-white border border-[#123C32]/12 text-xs font-semibold text-[#087D58]">${initiatives.length} Focus Areas • ${pct}%</span>
+        <span class="px-3 py-1 rounded-lg bg-white border border-[#C6A052]/40 text-[11px] font-bold uppercase tracking-wider text-[#8B6821]">Details &#9662;</span>
+      </span>
+    </summary>
+    <div class="p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-start bg-white">
+      <div class="lg:col-span-4 space-y-4">
+        <figure class="rounded-2xl overflow-hidden bg-[#F8F7F2] p-2 border border-[#123C32]/12">
+          <div class="relative h-52 rounded-xl overflow-hidden"><img src="${vm.img.src}" alt="${esc(vm.img.alt)}" loading="lazy" class="w-full h-full object-cover" /></div>
           <figcaption class="px-2 pt-2 text-[11px] text-[#252B29]/70">${esc(vm.img.caption)}</figcaption>
         </figure>
-        ${
-          vm.img2
-            ? `<figure class="rounded-2xl overflow-hidden bg-[#F8F7F2] p-2 border border-[#123C32]/12 shadow-sm"><div class="relative h-44 rounded-xl overflow-hidden"><img src="${vm.img2.src}" alt="${esc(vm.img2.alt)}" loading="lazy" class="w-full h-full object-cover" /></div><figcaption class="px-2 pt-2 text-[11px] text-[#252B29]/70">${esc(vm.img2.caption)}</figcaption></figure>`
-            : ""
-        }
-        <div class="rounded-2xl bg-[#F8F7F2] border border-[#123C32]/10 p-4 space-y-2">
-          <div class="flex justify-between text-xs font-bold text-[#123C32]"><span>Charter Scope Coverage</span><span class="font-mono text-[#087D58]">${initiatives.length} / ${totalSubs} Areas</span></div>
-          <div class="h-2.5 w-full rounded-full bg-white border border-[#123C32]/10 overflow-hidden"><div style="width:${Math.max(pct, 8)}%" class="h-full rounded-full bg-gradient-to-r from-[#123C32] via-[#087D58] to-[#C6A052]"></div></div>
+        <div class="rounded-xl bg-[#F8F7F2] border border-[#123C32]/10 p-4 space-y-2">
+          <div class="flex justify-between text-xs font-bold text-[#123C32]"><span>Charter Scope Share</span><span class="font-mono text-[#087D58]">${initiatives.length} / ${totalSubs}</span></div>
+          <div class="h-2 w-full rounded-full bg-white border border-[#123C32]/10 overflow-hidden"><div style="width:${Math.max(pct, 8)}%" class="h-full rounded-full bg-gradient-to-r from-[#123C32] via-[#087D58] to-[#C6A052]"></div></div>
         </div>
       </div>
-      <div class="lg:col-span-7 space-y-6 ${rev ? "lg:order-1" : ""}">
-        <p class="font-editorial italic text-xl sm:text-2xl text-[#123C32] border-l-2 border-[#C6A052] pl-4 leading-snug">${esc(pillar.summary)}</p>
-        <div class="space-y-3">
-          <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-[#087D58]">Stated Objectives</h4>
+      <div class="lg:col-span-8 space-y-5">
+        <p class="font-editorial italic text-xl text-[#123C32] border-l-2 border-[#C6A052] pl-4 leading-snug">${esc(pillar.summary)}</p>
+        <div class="grid sm:grid-cols-2 gap-3">
           ${pillar.objectives
             .map(
               (o, oIdx) =>
-                `<div class="p-4 rounded-2xl bg-[#F8F7F2] border border-[#123C32]/10 flex items-start gap-4"><span class="w-8 h-8 rounded-lg bg-white border border-[#C6A052]/50 font-mono text-xs font-bold text-[#123C32] flex items-center justify-center shrink-0">0${oIdx + 1}</span><p class="text-sm sm:text-base text-[#252B29]/90 leading-relaxed pt-0.5">${esc(o)}</p></div>`
+                `<div class="p-3.5 rounded-xl bg-[#F8F7F2] border border-[#123C32]/10 flex items-start gap-3"><span class="w-7 h-7 rounded-lg bg-white border border-[#C6A052]/50 font-mono text-xs font-bold text-[#123C32] flex items-center justify-center shrink-0">0${oIdx + 1}</span><p class="text-xs sm:text-sm text-[#252B29]/90 leading-relaxed">${esc(o)}</p></div>`
             )
             .join("")}
         </div>
-        <div class="space-y-2.5 pt-2 border-t border-[#123C32]/10">
-          <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-[#8B6821]">Mapped Charity Service Focus Areas (${initiatives.length})</h4>
-          <div class="flex flex-wrap gap-2">${initiatives.map((i) => `<span class="px-3 py-1.5 rounded-lg bg-white border border-[#123C32]/12 text-xs font-medium text-[#123C32]">${esc(i)}</span>`).join("")}</div>
-        </div>
+        <div class="flex flex-wrap gap-1.5">${initiatives.map((i) => `<span class="px-2.5 py-1 rounded-md bg-[#EAF0E9]/70 border border-[#087D58]/20 text-[11px] font-medium text-[#123C32]">${esc(i)}</span>`).join("")}</div>
         ${
           pillar.number === "07"
-            ? `<div class="p-4 rounded-xl bg-[#FAF6EC] border border-[#C6A052]/50 text-xs text-[#252B29]/85 leading-relaxed"><strong>Institutional Compliance Note:</strong> References to TNCA, BCCI, and ICC reflect stated institutional objectives for future lawful collaboration, subject to applicable laws and formal approvals, and do not imply existing affiliation or endorsement.</div>`
+            ? `<div class="p-3.5 rounded-xl bg-[#FAF6EC] border border-[#C6A052]/50 text-xs text-[#252B29]/85"><strong>Institutional Compliance Note:</strong> References to TNCA, BCCI, and ICC reflect stated objectives for future lawful collaboration, subject to applicable laws and formal approvals, without implying existing affiliation.</div>`
             : ""
         }
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a href="/funds-and-donations?purpose=${encodeURIComponent(vm.purpose)}#donation-form" class="inline-flex items-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white text-xs font-bold uppercase tracking-wider shadow-sm">Support Pillar ${pillar.number}</a>
-          <a href="${vm.anchor}" class="inline-flex items-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-white border border-[#123C32]/20 text-[#123C32] text-xs font-bold uppercase tracking-wider hover:bg-[#EAF0E9]">Explore Services &rarr;</a>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="/funds-and-donations?purpose=${encodeURIComponent(vm.purpose)}#donation-form" class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white text-xs font-bold uppercase tracking-wider">Support Pillar ${pillar.number}</a>
+          <a href="${vm.anchor}" class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2 rounded-xl bg-white border border-[#123C32]/20 text-[#123C32] text-xs font-bold uppercase tracking-wider hover:bg-[#EAF0E9]">Explore Services &rarr;</a>
         </div>
       </div>
     </div>
-  </article>`;
+  </details>`;
 }).join("");
 
 const aboutBody = `
@@ -857,12 +996,41 @@ const aboutBody = `
 
 <section class="py-16 sm:py-24 bg-white light-institutional-grid">
   <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-    ${headingBox({ eyebrow: "Seven Institutional Pillars", title: "Our Organisational Objectives", description: "Explore the foundation's comprehensive charitable mandate through our interactive synergy wheel and detailed visual pillar profiles.", accent: "gold" })}
+    ${headingBox({ eyebrow: "Seven Institutional Pillars", title: "Our Organisational Objectives", description: "Compare our seven pillars interactively in the explorer below, or expand any detailed pillar dossier underneath.", accent: "gold" })}
     ${synergyWheelHtml()}
-    <div class="space-y-10">${pillarCardsHtml}</div>
-    <div class="pt-4 space-y-6">
-      ${headingBox({ eyebrow: "Official Charter Objects", title: "Structured Activities Across Clauses 01–04", description: "Every authorised foundation activity presented in an interactive, structured format.", accent: "forest" })}
-      ${charterMatrixHtml()}
+
+    <div class="space-y-6 pt-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="font-display font-bold text-2xl text-[#123C32]">Complete Pillar Dossiers (Click Any Pillar Header to Expand)</h3>
+          <p class="text-xs sm:text-sm text-[#252B29]/75">Each dossier lists stated objectives, charter share, and mapped Charity Service categories.</p>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" id="pillars-expand-all" class="min-h-[40px] px-4 py-1.5 rounded-lg bg-[#123C32] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#087D58]">Expand All 7 Pillars</button>
+          <button type="button" id="pillars-collapse-all" class="min-h-[40px] px-4 py-1.5 rounded-lg bg-[#F8F7F2] border border-[#123C32]/15 text-[#123C32] text-xs font-bold uppercase tracking-wider hover:bg-[#EAF0E9]">Collapse Others</button>
+        </div>
+      </div>
+      <div id="pillars-accordion-list" class="space-y-4">${pillarAccordionsHtml}</div>
+    </div>
+
+    <div class="rounded-3xl bg-[#F8F7F2] border border-[#123C32]/12 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#087D58]">Official Charter Structure</span>
+          <h3 class="font-display font-bold text-2xl text-[#123C32] mt-1">Four Core Governing Object Clauses</h3>
+        </div>
+        <a href="/#core-objectives" class="text-xs font-bold uppercase tracking-wider text-[#087D58] hover:text-[#123C32]">Inspect Interactive Clauses on Home &rarr;</a>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        ${CHARTER_CLAUSES.map(
+          (c) => `
+          <div class="p-5 rounded-2xl bg-white border border-[#123C32]/10 space-y-2">
+            <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-[#EAF0E9] text-[#087D58]">CLAUSE ${c.clauseNumber}</span>
+            <h4 class="font-display font-bold text-base text-[#123C32]">${esc(c.shortLabel)}</h4>
+            <p class="text-xs text-[#252B29]/75 leading-relaxed">${esc(c.subtitle)}</p>
+          </div>`
+        ).join("")}
+      </div>
     </div>
   </div>
 </section>
@@ -913,7 +1081,10 @@ const catSections = CHARITY_CATEGORIES.map((cat, idx) => {
       <div class="lg:col-span-7 space-y-5 ${idx % 2 === 1 ? "lg:order-1" : ""}">
         <div class="rounded-2xl bg-white border border-[#123C32]/12 p-6 shadow-2xs relative overflow-hidden">
           <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#087D58] to-[#C6A052]"></div>
-          <span class="inline-block text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[#EAF0E9] text-[#087D58] mb-2">CATEGORY ${cat.number}</span>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="inline-block text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[#EAF0E9] text-[#087D58]">CATEGORY ${cat.number}</span>
+            <a href="#directory-top" class="text-[11px] font-bold uppercase tracking-wider text-[#087D58] hover:text-[#123C32]">&uarr; All Categories</a>
+          </div>
           <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#123C32]">${esc(cat.title)}</h2>
         </div>
         <p class="text-base sm:text-lg text-[#252B29]/90 leading-relaxed">${esc(cat.description)}</p>
@@ -933,11 +1104,16 @@ const catSections = CHARITY_CATEGORIES.map((cat, idx) => {
 const searchMetaJson = esc(JSON.stringify(CHARITY_CATEGORIES.map((c) => ({ id: c.id, number: c.number, title: c.title, description: c.description, subcategories: c.subcategories }))));
 
 const servicesBody = `
-<section class="relative pt-32 pb-16 lg:pt-40 lg:pb-20 light-mesh-hero border-b border-[#123C32]/10 overflow-hidden">
+<section id="directory-top" class="relative pt-32 pb-16 lg:pt-40 lg:pb-20 light-mesh-hero border-b border-[#123C32]/10 overflow-hidden scroll-mt-24">
   <div aria-hidden="true" class="absolute inset-0 light-institutional-grid opacity-70 pointer-events-none"></div>
   <div class="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
     ${breadcrumbsHtml([{ label: "Home", href: "/" }, { label: "Charity Services", href: "/charity-services" }])}
     ${headingBox({ eyebrow: "Institutional Service Directory", title: "Charity Services & Development Objectives", description: `Scavex Uplift India Foundation aims to promote social progress across ${totalCats} structured charitable categories and ${totalSubs} focus areas.`, tag: "h1", accent: "emerald" })}
+    ${guideBannerHtml("How to Browse This Directory", [
+      "Search by keyword or click any category tag below to jump directly to its section",
+      "Explore category counts visually using the Scope Chart",
+      "Click Support This Objective or Join With Us inside any category",
+    ])}
     <search class="rounded-2xl bg-white border border-[#123C32]/15 p-5 sm:p-6 shadow-sm space-y-4 block">
       <form onsubmit="return false" class="flex flex-col sm:flex-row sm:items-center gap-3">
         <div class="relative flex-1">
@@ -989,10 +1165,14 @@ const donationsBody = `
   <div class="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
     ${breadcrumbsHtml([{ label: "Home", href: "/" }, { label: "Funds and Donations", href: "/funds-and-donations" }])}
     ${headingBox({ eyebrow: "Funds & Voluntary Contributions", title: "Your Contribution Can Support Meaningful Change", tag: "h1", accent: "gold" })}
-    <div class="max-w-3xl space-y-4 text-base sm:text-lg text-[#252B29]/85 leading-relaxed">
+    <div class="max-w-4xl space-y-5 text-base sm:text-lg text-[#252B29]/85 leading-relaxed">
       <p>Support the charitable objectives of <span class="font-brand text-[0.82em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span> through voluntary contributions.</p>
       <p>Your contribution supports education, environmental sustainability, agricultural development, women's welfare, public health awareness, community development, cultural preservation and sports development.</p>
-      <div class="pt-2"><a href="#donation-form" class="inline-flex items-center gap-2.5 min-h-[50px] px-7 py-3 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md">MAKE A CONTRIBUTION &darr;</a></div>
+      ${guideBannerHtml("Simple 3-Step Donation Process", [
+        "Step 1: Choose contribution amount & purpose right below (or pick a focus area card further down)",
+        "Step 2: Enter donor particulars & consent",
+        "Step 3: Review summary, complete Razorpay payment & download your official PDF receipt",
+      ])}
     </div>
   </div>
 </section>
@@ -1024,29 +1204,7 @@ const donationsBody = `
     </div>
   </section>
 
-  <section id="donation-categories-section" class="py-16 sm:py-20 bg-[#F8F7F2] border-b border-[#123C32]/10">
-    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mb-10">
-        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#087D58]">Explore Focus Areas</span>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#123C32] mt-2">Areas of Charitable Support</h2>
-        <p class="text-sm sm:text-base text-[#252B29]/80 mt-3 leading-relaxed">Choose an objective area below to populate your donation purpose. Unless a separate restricted-fund arrangement is formally executed, voluntary contributions support the foundation's wider charitable mission in accordance with applicable laws.</p>
-      </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        ${DONATION_CATEGORIES.map(
-          (cat) => `
-          <article data-cat-card="${esc(cat.title)}" class="rounded-2xl overflow-hidden bg-white border border-[#123C32]/12 shadow-sm flex flex-col justify-between transition-all">
-            <div>
-              <div class="relative h-44 bg-[#EAF0E9]"><img src="${cat.image.src}" alt="${esc(cat.image.alt)}" loading="lazy" class="w-full h-full object-cover" /><span data-cat-selected-badge hidden class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#087D58] text-white text-[11px] font-bold uppercase tracking-wider shadow">Selected</span></div>
-              <div class="p-6 space-y-2"><h3 class="font-display font-bold text-lg text-[#123C32]">${esc(cat.title)}</h3><p class="text-sm text-[#252B29]/80 leading-relaxed">${esc(cat.description)}</p></div>
-            </div>
-            <div class="px-6 pb-6"><button type="button" data-cat-btn class="w-full min-h-[46px] px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#EAF0E9] text-[#123C32]">Select Donation</button></div>
-          </article>`
-        ).join("")}
-      </div>
-    </div>
-  </section>
-
-  <section id="donation-form" class="py-16 sm:py-24 bg-white scroll-mt-24">
+  <section id="donation-form" class="py-14 sm:py-20 bg-white border-b border-[#123C32]/10 scroll-mt-24">
     <div class="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8">
       <nav aria-label="Donation progress" class="mb-10">
         <ol class="grid grid-cols-3 gap-2 sm:gap-4 max-w-3xl mx-auto">
@@ -1071,6 +1229,7 @@ const donationsBody = `
               <li>&#10003; Instant PDF Donation Receipt upon verified payment.</li>
               <li>&#10003; Supports UPI, Cards, NetBanking &amp; approved wallets.</li>
             </ul>
+            <a href="#donation-categories-section" class="inline-block text-xs font-bold text-[#087D58] hover:text-[#123C32] underline">Not sure which purpose to pick? Compare all 9 focus areas &darr;</a>
           </div>
         </div>
 
@@ -1098,7 +1257,7 @@ const donationsBody = `
                   ${DONATION_CATEGORIES.map((c) => `<option value="${esc(c.title)}" ${c.title === "General Foundation Support" ? "selected" : ""}>${esc(c.title)}</option>`).join("")}
                 </select>
               </div>
-              <div><button type="button" id="don-to-step-2" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[52px] px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md">Continue to Donor Particulars &rarr;</button></div>
+              <div><button type="button" id="don-to-step-2" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[52px] px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md">Continue to Step 2: Donor Particulars &rarr;</button></div>
             </div>
 
             <div id="don-step-2" hidden class="space-y-6">
@@ -1152,6 +1311,28 @@ const donationsBody = `
       </div>
     </div>
   </section>
+
+  <section id="donation-categories-section" class="py-16 sm:py-20 bg-[#F8F7F2] border-b border-[#123C32]/10 scroll-mt-24">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#087D58]">Compare Charitable Purposes</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#123C32] mt-2">Areas of Charitable Support</h2>
+        <p class="text-sm sm:text-base text-[#252B29]/80 mt-3 leading-relaxed">Click any category card below to automatically assign it to Step 1 of the donation form above. Unless a separate restricted-fund arrangement is formally executed, voluntary contributions support the foundation's wider charitable mission.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        ${DONATION_CATEGORIES.map(
+          (cat) => `
+          <article data-cat-card="${esc(cat.title)}" class="rounded-2xl overflow-hidden bg-white border border-[#123C32]/12 shadow-sm flex flex-col justify-between transition-all">
+            <div>
+              <div class="relative h-40 bg-[#EAF0E9]"><img src="${cat.image.src}" alt="${esc(cat.image.alt)}" loading="lazy" class="w-full h-full object-cover" /><span data-cat-selected-badge hidden class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#087D58] text-white text-[11px] font-bold uppercase tracking-wider shadow">Selected</span></div>
+              <div class="p-6 space-y-2"><h3 class="font-display font-bold text-lg text-[#123C32]">${esc(cat.title)}</h3><p class="text-sm text-[#252B29]/80 leading-relaxed">${esc(cat.description)}</p></div>
+            </div>
+            <div class="px-6 pb-6"><button type="button" data-cat-btn class="w-full min-h-[46px] px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#EAF0E9] text-[#123C32]">Select &amp; Use in Form &uarr;</button></div>
+          </article>`
+        ).join("")}
+      </div>
+    </div>
+  </section>
 </div>
 
 <section class="py-16 sm:py-20 bg-white border-t border-[#123C32]/10">
@@ -1184,9 +1365,14 @@ const joinBody = `
   <div class="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
     ${breadcrumbsHtml([{ label: "Home", href: "/" }, { label: "Join With Us", href: "/join-with-us" }])}
     ${headingBox({ eyebrow: "Participation & Volunteering", title: "Be Part of Something Meaningful", tag: "h1", accent: "emerald" })}
-    <div class="max-w-3xl space-y-4 text-base sm:text-lg text-[#252B29]/85 leading-relaxed">
+    <div class="max-w-4xl space-y-5 text-base sm:text-lg text-[#252B29]/85 leading-relaxed">
       <p>Participate in the vision of <span class="font-brand text-[0.82em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span> and contribute towards education, civic awareness, environmental sustainability, community development, agriculture, cultural preservation and sports development.</p>
-      <div class="pt-2"><a href="#volunteer-form" class="inline-flex items-center gap-2.5 min-h-[50px] px-7 py-3 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md">BECOME A VOLUNTEER &darr;</a></div>
+      ${guideBannerHtml("How to Apply in 3 Steps", [
+        "Pick one of the six pathways below to pre-select your role",
+        "Complete your profile, area of interest, and availability in the form",
+        "Submit to receive a unique application reference number for review",
+      ])}
+      <div class="pt-1"><a href="#volunteer-form" class="inline-flex items-center gap-2.5 min-h-[50px] px-7 py-3 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md">BECOME A VOLUNTEER &darr;</a></div>
     </div>
   </div>
 </section>
@@ -1264,6 +1450,11 @@ const galleryBody = `
   <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
     ${breadcrumbsHtml([{ label: "Home", href: "/" }, { label: "Gallery", href: "/gallery" }])}
     ${headingBox({ eyebrow: "Visual Archive & Focus Areas", title: "Foundation Gallery", description: "Explore our thematic visual directory across ten development areas. Authentic foundation photographs and videos are published here as initiatives are conducted and documented.", tag: "h1", accent: "emerald" })}
+    ${guideBannerHtml("How to Explore Gallery", [
+      "Filter visuals by clicking any of the 10 development categories below",
+      "Tap any photograph to open the full-screen lightbox viewer",
+      "Use Left / Right arrows or Escape to browse cleanly",
+    ])}
   </div>
 </section>
 <section class="py-12 sm:py-16">
@@ -1323,6 +1514,11 @@ const contactBody = `
   <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
     ${breadcrumbsHtml([{ label: "Home", href: "/" }, { label: "Contact Us", href: "/contact-us" }])}
     ${headingBox({ eyebrow: "Contact & Enquiries", title: "Connect With Scavex Uplift India Foundation", description: "For enquiries relating to the foundation's charitable objectives, participation opportunities, donations, volunteering and institutional collaboration, use the contact form to reach the organisation.", tag: "h1", accent: "emerald" })}
+    ${guideBannerHtml("How Enquiries Work", [
+      "Select the appropriate Enquiry Category (General, Donation, Volunteer, Institutional, etc.)",
+      "Provide your contact details, subject, and message",
+      "Submit to generate a unique reference number recorded for review",
+    ])}
   </div>
 </section>
 
