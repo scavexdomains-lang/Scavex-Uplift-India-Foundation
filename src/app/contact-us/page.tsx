@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Building2, HeartHandshake, Mail, MessageSquareText, Users } from "lucide-react";
 import { SITE_META } from "@/data/foundation";
 import { ContactForm } from "@/components/ContactForm";
+import { SectionHeadingBox } from "@/components/MotionPrimitives";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -14,28 +15,22 @@ export const metadata = buildPageMetadata({
 
 export default function ContactUsPage() {
   return (
-    <div className="bg-white text-[#252B29] pt-28 sm:pt-36">
-      {/* Section 01 — Contact Introduction */}
-      <section className="pb-12 sm:pb-16">
+    <div className="bg-white text-[#252B29]">
+      {/* Section 01 — Light Contact Introduction */}
+      <section className="pt-32 pb-12 sm:pt-36 sm:pb-16 light-mesh-hero border-b border-[#123C32]/10">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-4">
-            <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#087D58]">
-              Contact &amp; Enquiries
-            </span>
-            <h1 className="font-display font-bold text-3xl sm:text-5xl text-[#123C32] leading-tight">
-              Connect With Scavex Uplift India Foundation
-            </h1>
-            <p className="text-base sm:text-lg text-[#252B29]/85 leading-relaxed">
-              For enquiries relating to the foundation&apos;s charitable objectives, participation
-              opportunities, donations, volunteering and institutional collaboration, use the
-              contact form to reach the organisation.
-            </p>
-          </div>
+          <SectionHeadingBox
+            eyebrow="Contact & Enquiries"
+            title="Connect With Scavex Uplift India Foundation"
+            description="For enquiries relating to the foundation's charitable objectives, participation opportunities, donations, volunteering and institutional collaboration, use the contact form to reach the organisation."
+            headingTag="h1"
+            accent="emerald"
+          />
         </div>
       </section>
 
       {/* Section 02 & 03 — Contact Form + Institutional Enquiries */}
-      <section className="pb-20">
+      <section className="py-12 sm:py-16">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div className="lg:col-span-7">
@@ -43,12 +38,12 @@ export default function ContactUsPage() {
             </div>
 
             <div className="lg:col-span-5 space-y-6">
-              <div className="rounded-2xl bg-[#123C32] text-white p-7 sm:p-8 space-y-6">
+              <div className="rounded-2xl bg-gradient-to-br from-white via-[#F8F7F2] to-[#EAF0E9]/80 border border-[#C6A052]/40 p-7 sm:p-8 space-y-6 shadow-sm">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#C6A052]">
+                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#087D58]">
                     Institutional Enquiries
                   </span>
-                  <h2 className="font-display font-bold text-2xl text-white mt-1">
+                  <h2 className="font-display font-bold text-2xl text-[#123C32] mt-1">
                     Dedicated Communication Desks
                   </h2>
                 </div>
@@ -79,12 +74,12 @@ export default function ContactUsPage() {
                     const Icon = desk.icon;
                     return (
                       <li key={desk.title} className="flex items-start gap-3.5">
-                        <div className="w-9 h-9 rounded-lg bg-white/10 text-[#C6A052] flex items-center justify-center shrink-0 mt-0.5">
+                        <div className="w-9 h-9 rounded-lg bg-white border border-[#087D58]/20 text-[#087D58] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                           <Icon className="w-4 h-4" aria-hidden="true" />
                         </div>
                         <div>
-                          <h3 className="font-bold text-white">{desk.title}</h3>
-                          <p className="text-xs text-white/75 mt-0.5 leading-relaxed">
+                          <h3 className="font-bold text-[#123C32]">{desk.title}</h3>
+                          <p className="text-xs text-[#252B29]/75 mt-0.5 leading-relaxed">
                             {desk.desc}
                           </p>
                         </div>
@@ -93,9 +88,11 @@ export default function ContactUsPage() {
                   })}
                 </ul>
 
-                {(SITE_META.verifiedEmail || SITE_META.verifiedPhone || SITE_META.verifiedAddress) && (
-                  <div className="pt-5 border-t border-white/15 space-y-2 text-xs text-[#E9D8AE]">
-                    <p className="font-bold uppercase tracking-wider text-white">
+                {(SITE_META.verifiedEmail ||
+                  SITE_META.verifiedPhone ||
+                  SITE_META.verifiedAddress) && (
+                  <div className="pt-5 border-t border-[#123C32]/10 space-y-2 text-xs text-[#123C32]">
+                    <p className="font-bold uppercase tracking-wider text-[#087D58]">
                       Verified Organisational Details
                     </p>
                     {SITE_META.verifiedEmail && (
@@ -130,25 +127,27 @@ export default function ContactUsPage() {
         </div>
       </section>
 
-      {/* Section 04 — Contact CTA */}
-      <section className="py-16 bg-[#123C32] text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-5">
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-white">
-            Let&apos;s Work Together Towards a Better Tomorrow.
-          </h2>
-          <div className="flex flex-col sm:flex-row justify-center gap-4 pt-2">
-            <Link
-              href="/funds-and-donations"
-              className="inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-md bg-[#C6A052] text-[#123C32] font-bold text-xs uppercase tracking-wider hover:bg-[#E9D8AE] transition-colors"
-            >
-              Support Our Mission
-            </Link>
-            <Link
-              href="/join-with-us"
-              className="inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-md border border-white/30 text-white font-bold text-xs uppercase tracking-wider hover:bg-white/10 transition-colors"
-            >
-              Join With Us
-            </Link>
+      {/* Section 04 — Luminous Contact CTA */}
+      <section className="py-16 bg-[#F8F7F2] border-t border-[#123C32]/10">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <div className="rounded-3xl bg-white border border-[#C6A052]/40 p-8 sm:p-12 text-center space-y-5 shadow-md">
+            <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#123C32]">
+              Let&apos;s Work Together Towards a Better Tomorrow.
+            </h2>
+            <div className="flex flex-col sm:flex-row justify-center gap-4 pt-2">
+              <Link
+                href="/funds-and-donations"
+                className="inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs uppercase tracking-wider hover:opacity-95 transition-opacity shadow-sm"
+              >
+                Support Our Mission
+              </Link>
+              <Link
+                href="/join-with-us"
+                className="inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-xl bg-white border-2 border-[#123C32]/20 text-[#123C32] font-bold text-xs uppercase tracking-wider hover:bg-[#EAF0E9] transition-colors"
+              >
+                Join With Us
+              </Link>
+            </div>
           </div>
         </div>
       </section>

@@ -57,7 +57,6 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-serif);
 }
 
-/* Visually hidden utility (accessible to screen readers, revealed on focus for skip links) */
 .visually-hidden {
   position: absolute;
   clip-path: inset(50%);
@@ -88,13 +87,11 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 }
 
-/* High-contrast focus ring across all interactive elements */
 :focus-visible {
   outline: 2.5px solid #C6A052;
   outline-offset: 2px;
 }
 
-/* Native <dialog> scroll containment per modern web guidance */
 dialog:modal {
   overscroll-behavior: contain;
 }
@@ -104,7 +101,6 @@ dialog::backdrop {
   overscroll-behavior: contain;
 }
 
-/* Bespoke mobile navigation drawer (<dialog> top-layer) */
 .mobile-drawer {
   inset: 0;
   width: 100dvw;
@@ -119,8 +115,8 @@ dialog::backdrop {
 }
 
 .mobile-drawer::backdrop {
-  background: rgba(12, 42, 35, 0.62);
-  backdrop-filter: blur(4px);
+  background: rgba(18, 60, 50, 0.35);
+  backdrop-filter: blur(6px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -132,7 +128,7 @@ dialog::backdrop {
 @keyframes drawer-slide-in {
   from {
     transform: translateX(100%);
-    opacity: 0.6;
+    opacity: 0.7;
   }
   to {
     transform: translateX(0);
@@ -140,12 +136,11 @@ dialog::backdrop {
   }
 }
 
-/* Accessible form controls: minimum 48px touch targets & >= 16px font size to avoid iOS zoom */
 .field-control {
   font: inherit;
   font-size: max(1rem, 1em);
   min-height: 48px;
-  border-radius: 0.5rem;
+  border-radius: 0.625rem;
   border: 1px solid #cbd3cf;
   background-color: #ffffff;
   color: #252b29;
@@ -155,7 +150,7 @@ dialog::backdrop {
 }
 
 .field-control:focus {
-  border-color: #123C32;
+  border-color: #087D58;
   box-shadow: 0 0 0 3px rgba(8, 125, 88, 0.14);
   outline: none;
 }
@@ -169,17 +164,36 @@ textarea.field-control {
   resize: vertical;
 }
 
-/* Subtle institutional grid background texture */
-.institutional-grid-bg {
+.light-mesh-hero {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(8, 125, 88, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 88% 15%, rgba(198, 160, 82, 0.14) 0%, transparent 38%),
+    radial-gradient(circle at 75% 85%, rgba(234, 240, 233, 0.95) 0%, transparent 48%),
+    linear-gradient(180deg, #FFFFFF 0%, #F8F7F2 62%, #FFFFFF 100%);
+}
+
+.light-institutional-grid {
   background-image:
-    linear-gradient(to right, rgba(18, 60, 50, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(18, 60, 50, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(18, 60, 50, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 60, 50, 0.038) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
-.dark-institutional-grid {
-  background-image:
-    linear-gradient(to right, rgba(233, 216, 174, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(233, 216, 174, 0.06) 1px, transparent 1px);
-  background-size: 56px 56px;
+.light-sage-wash {
+  background: linear-gradient(180deg, #F8F7F2 0%, #EAF0E9 50%, #F8F7F2 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo-halo-pulse {
+    animation: halo-breathe 5s ease-in-out infinite;
+  }
+}
+
+@keyframes halo-breathe {
+  0%, 100% {
+    box-shadow: 0 14px 44px rgba(8, 125, 88, 0.10), 0 0 0 1px rgba(198, 160, 82, 0.35);
+  }
+  50% {
+    box-shadow: 0 18px 54px rgba(198, 160, 82, 0.22), 0 0 0 2px rgba(8, 125, 88, 0.28);
+  }
 }

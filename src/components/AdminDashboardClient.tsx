@@ -353,8 +353,8 @@ export function AdminDashboardClient() {
 
   if (!authenticated) {
     return (
-      <div className="min-h-screen bg-[#123C32] flex flex-col justify-center items-center px-4 py-12">
-        <div className="w-full max-w-md rounded-2xl bg-white p-8 sm:p-10 shadow-2xl border border-[#C6A052]/40 space-y-6">
+      <div className="min-h-screen light-mesh-hero flex flex-col justify-center items-center px-4 py-12">
+        <div className="w-full max-w-md rounded-3xl bg-white p-8 sm:p-10 shadow-xl border border-[#C6A052]/40 space-y-6">
           <div className="flex flex-col items-center text-center space-y-3">
             <BrandLogo variant="dark" />
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAF0E9] text-[#087D58] text-xs font-bold uppercase tracking-wider">
@@ -429,23 +429,23 @@ export function AdminDashboardClient() {
   return (
     <div className="min-h-screen bg-[#F8F7F2] text-[#252B29]">
       {/* Top Admin Bar */}
-      <header className="bg-[#123C32] text-white border-b border-[#C6A052]/30">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <header className="bg-white text-[#123C32] border-b border-[#123C32]/12 shadow-2xs">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <BrandLogo variant="light" compact />
-            <span className="hidden sm:inline-block px-2.5 py-0.5 rounded bg-white/10 text-[11px] font-bold uppercase tracking-wider text-[#E9D8AE]">
+            <BrandLogo variant="dark" compact />
+            <span className="hidden sm:inline-block px-2.5 py-1 rounded-full bg-[#EAF0E9] text-[11px] font-bold uppercase tracking-wider text-[#087D58]">
               Admin Portal
             </span>
           </div>
           <div className="flex items-center gap-4 text-xs">
-            <span className="hidden md:inline text-white/75">{adminEmail}</span>
-            <Link href="/" className="text-[#E9D8AE] hover:underline">
+            <span className="hidden md:inline text-[#252B29]/75">{adminEmail}</span>
+            <Link href="/" className="text-[#087D58] font-semibold hover:underline">
               Public Site
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white/10 hover:bg-white/20 text-white font-semibold"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F8F7F2] border border-[#123C32]/15 hover:bg-[#EAF0E9] text-[#123C32] font-semibold"
             >
               <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Sign Out</span>

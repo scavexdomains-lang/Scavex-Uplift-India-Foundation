@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { DonationRecord } from "./db";
 import { SITE_META } from "@/data/foundation";
@@ -100,42 +102,47 @@ export async function generateDonationReceiptPdf(donation: DonationRecord): Prom
     color: GOLD,
   });
 
-  // Custom Emblem mark in vector lines (Gold & Champagne)
-  const cx = 66;
-  const cy = height - 88;
-  page.drawCircle({
-    x: cx,
-    y: cy,
-    size: 23,
-    borderColor: GOLD,
-    borderWidth: 1.5,
-    color: FOREST_GREEN,
-  });
-  page.drawCircle({
-    x: cx,
-    y: cy,
-    size: 16,
-    borderColor: CHAMPAGNE,
-    borderWidth: 0.75,
-  });
-  page.drawText("SU", {
-    x: cx - 10.5,
-    y: cy - 5,
-    size: 14,
-    font: fontSerif,
-    color: GOLD,
-  });
+  // Embed official Scavex logo PNG on a clean white card in the PDF header
+  let logoDrawn = false;
+  try {
+    const logoPath = path.join(process.cwd(), "public", "images", "scavex-logo.png");
+    if (fs.existsSync(logoPath)) {
+      const logoBytes = fs.readFileSync(logoPath);
+      const logoImg = await pdfDoc.embedPng(logoBytes);
+      const scaled = logoImg.scaleToFit(126, 38);
+      page.drawRectangle({
+        x: 42,
+        y: height - 108,
+        width: scaled.width + 18,
+        height: 48,
+        color: WHITE,
+        borderColor: GOLD,
+        borderWidth: 1,
+      });
+      page.drawImage(logoImg, {
+        x: 51,
+        y: height - 108 + (48 - scaled.height) / 2,
+        width: scaled.width,
+        height: scaled.height,
+      });
+      logoDrawn = true;
+    }
+  } catch {
+    logoDrawn = false;
+  }
+
+  const textStartX = logoDrawn ? 204 : 48;
 
   // Organisation Name & Tagline
   page.drawText("SCAVEX UPLIFT INDIA FOUNDATION", {
-    x: 104,
+    x: textStartX,
     y: height - 66,
-    size: 16.5,
+    size: logoDrawn ? 15 : 16.5,
     font: fontBold,
     color: WHITE,
   });
-  page.drawText("A Non-Profit Foundation for Education, Empowerment, Sustainability & Social Development", {
-    x: 104,
+  page.drawText("Education, Empowerment, Sustainability & Social Development", {
+    x: textStartX,
     y: height - 84,
     size: 8.5,
     font: fontRegular,
@@ -152,7 +159,7 @@ export async function generateDonationReceiptPdf(donation: DonationRecord): Prom
       : `Official Portal: ${SITE_META.url}`;
 
   page.drawText(contactLine, {
-    x: 104,
+    x: textStartX,
     y: height - 102,
     size: 8,
     font: fontRegular,

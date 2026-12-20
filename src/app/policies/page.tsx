@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
 import { LEGAL_POLICIES } from "@/data/foundation";
+import { SectionHeadingBox } from "@/components/MotionPrimitives";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -15,19 +15,13 @@ export default function PoliciesPage() {
   return (
     <div className="bg-white text-[#252B29] pt-28 sm:pt-36 pb-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div className="space-y-4 pb-6 border-b border-[#123C32]/15">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#087D58]">
-            <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-            <span>Governance &amp; Legal Compliance</span>
-          </div>
-          <h1 className="font-display font-bold text-3xl sm:text-5xl text-[#123C32]">
-            Policies &amp; Transparency Disclosures
-          </h1>
-          <p className="text-base text-[#252B29]/80 leading-relaxed">
-            Governing terms, privacy protections, voluntary donation rules, and transparency
-            disclosures applicable to Scavex Uplift India Foundation.
-          </p>
-        </div>
+        <SectionHeadingBox
+          eyebrow="Governance & Legal Compliance"
+          title="Policies & Transparency Disclosures"
+          description="Governing terms, privacy protections, voluntary donation rules, and transparency disclosures applicable to Scavex Uplift India Foundation."
+          headingTag="h1"
+          accent="emerald"
+        />
 
         <nav aria-label="Policy Sections" className="flex flex-wrap gap-2">
           {LEGAL_POLICIES.map((policy) => (

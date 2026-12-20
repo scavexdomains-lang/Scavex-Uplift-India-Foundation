@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   AlertCircle,
   CheckCircle2,
@@ -61,7 +62,9 @@ function loadRazorpayCheckoutScript(): Promise<boolean> {
   });
 }
 
-export function DonationExperience({ initialPurpose }: { initialPurpose?: string }) {
+export function DonationExperience() {
+  const searchParams = useSearchParams();
+  const initialPurpose = searchParams.get("purpose") || undefined;
   const defaultPurpose =
     DONATION_CATEGORIES.find((c) => c.title === initialPurpose)?.title ||
     DONATION_CATEGORIES[8].title;
@@ -343,17 +346,17 @@ export function DonationExperience({ initialPurpose }: { initialPurpose?: string
       >
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <div className="rounded-3xl bg-white border-2 border-[#C6A052]/50 shadow-xl overflow-hidden">
-            <div className="bg-[#123C32] text-white p-8 sm:p-10 text-center space-y-4">
-              <div className="w-16 h-16 rounded-full bg-[#087D58] text-white flex items-center justify-center mx-auto border-2 border-[#C6A052]">
+            <div className="bg-gradient-to-br from-[#F8F7F2] via-white to-[#EAF0E9] border-b border-[#123C32]/12 p-8 sm:p-10 text-center space-y-4">
+              <div className="w-16 h-16 rounded-full bg-[#EAF0E9] text-[#087D58] flex items-center justify-center mx-auto border-2 border-[#C6A052]">
                 <CheckCircle2 className="w-9 h-9" aria-hidden="true" />
               </div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#E9D8AE]">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#087D58]">
                 Payment Verified &amp; Receipt Ready
               </p>
-              <h2 className="font-display font-bold text-3xl sm:text-4xl text-white">
+              <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#123C32]">
                 Thank You for Supporting Our Mission
               </h2>
-              <p className="text-sm sm:text-base text-white/85 max-w-xl mx-auto">
+              <p className="text-sm sm:text-base text-[#252B29]/80 max-w-xl mx-auto">
                 Your contribution has been successfully received. Your donation receipt is ready to
                 download.
               </p>
@@ -512,32 +515,36 @@ export function DonationExperience({ initialPurpose }: { initialPurpose?: string
       >
         <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left Column: Amount Selector + Live Summary */}
+            {/* Left Column: Luminous Light Amount Selector + Live Summary */}
             <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
-              <div className="rounded-2xl bg-[#123C32] text-white p-7 sm:p-8 space-y-6 shadow-xl border border-[#C6A052]/35">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#C6A052]">
+              <div className="rounded-3xl bg-gradient-to-br from-white via-[#F8F7F2] to-[#EAF0E9]/85 text-[#252B29] p-7 sm:p-8 space-y-6 shadow-[0_14px_40px_rgba(18,60,50,0.08)] border border-[#C6A052]/45 relative overflow-hidden">
+                <div
+                  aria-hidden="true"
+                  className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#087D58] via-[#C6A052] to-[#123C32]"
+                />
+                <div className="flex items-center justify-between pt-1">
+                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#087D58]">
                     Step 01 • Contribution Amount
                   </span>
-                  <Lock className="w-4 h-4 text-[#E9D8AE]" aria-hidden="true" />
+                  <Lock className="w-4 h-4 text-[#087D58]" aria-hidden="true" />
                 </div>
 
                 {/* Prominent Selected Amount Display */}
-                <div className="p-5 rounded-xl bg-white/10 border border-white/15">
-                  <p className="text-xs text-[#E9D8AE] uppercase tracking-wider font-semibold">
+                <div className="p-5 rounded-2xl bg-white border border-[#123C32]/12 shadow-2xs">
+                  <p className="text-xs text-[#087D58] uppercase tracking-wider font-bold">
                     Selected Voluntary Contribution
                   </p>
-                  <p className="font-display font-bold text-4xl text-white mt-1">
+                  <p className="font-display font-bold text-4xl text-[#123C32] mt-1">
                     ₹{activeAmountInr > 0 ? activeAmountInr.toLocaleString("en-IN") : "0"}
                   </p>
-                  <p className="text-xs text-white/75 mt-2">
-                    Purpose: <strong className="text-[#E9D8AE]">{selectedPurpose}</strong>
+                  <p className="text-xs text-[#252B29]/75 mt-2">
+                    Purpose: <strong className="text-[#123C32]">{selectedPurpose}</strong>
                   </p>
                 </div>
 
                 {/* Suggested Amounts */}
                 <fieldset className="space-y-3">
-                  <legend className="text-xs font-semibold text-white/85">
+                  <legend className="text-xs font-semibold text-[#123C32]/85">
                     Suggested Contribution Values (Not Mandatory Minimums)
                   </legend>
                   <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-3 gap-2.5">
@@ -549,10 +556,10 @@ export function DonationExperience({ initialPurpose }: { initialPurpose?: string
                           type="button"
                           onClick={() => handlePresetSelect(amt)}
                           aria-pressed={active}
-                          className={`min-h-[46px] px-3 py-2 rounded-lg text-sm font-bold transition-all ${
+                          className={`min-h-[46px] px-3 py-2 rounded-xl text-sm font-bold transition-all ${
                             active
-                              ? "bg-[#C6A052] text-[#123C32] shadow"
-                              : "bg-white/10 text-white border border-white/20 hover:bg-white/20"
+                              ? "bg-[#123C32] text-white shadow ring-2 ring-[#C6A052]/50"
+                              : "bg-white text-[#123C32] border border-[#123C32]/15 hover:bg-[#EAF0E9]"
                           }`}
                         >
                           ₹{amt.toLocaleString("en-IN")}
@@ -563,10 +570,10 @@ export function DonationExperience({ initialPurpose }: { initialPurpose?: string
                       type="button"
                       onClick={() => setSelectedPreset("custom")}
                       aria-pressed={selectedPreset === "custom"}
-                      className={`min-h-[46px] px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
+                      className={`min-h-[46px] px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
                         selectedPreset === "custom"
-                          ? "bg-[#C6A052] text-[#123C32] shadow"
-                          : "bg-white/10 text-[#E9D8AE] border border-white/20 hover:bg-white/20"
+                          ? "bg-[#123C32] text-white shadow ring-2 ring-[#C6A052]/50"
+                          : "bg-white text-[#087D58] border border-[#087D58]/25 hover:bg-[#EAF0E9]"
                       }`}
                     >
                       Custom
@@ -577,7 +584,7 @@ export function DonationExperience({ initialPurpose }: { initialPurpose?: string
                 <div>
                   <label
                     htmlFor="custom-donation-amount"
-                    className="block text-xs font-semibold text-[#E9D8AE] mb-1.5"
+                    className="block text-xs font-bold text-[#123C32] mb-1.5"
                   >
                     Enter Any Voluntary Amount (INR)
                   </label>
@@ -588,13 +595,13 @@ export function DonationExperience({ initialPurpose }: { initialPurpose?: string
                     value={customAmount}
                     onChange={(e) => handleCustomAmountChange(e.target.value)}
                     placeholder="e.g., 1500"
-                    className="w-full min-h-[48px] px-4 py-2.5 rounded-lg bg-white text-[#123C32] font-bold text-base border border-[#C6A052]/50 focus:outline-none focus:ring-2 focus:ring-[#C6A052]"
+                    className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-white text-[#123C32] font-bold text-base border border-[#123C32]/20 focus:outline-none focus:ring-2 focus:ring-[#087D58]"
                   />
                 </div>
 
-                <div className="pt-2 border-t border-white/15 space-y-2 text-xs text-white/80">
+                <div className="pt-3 border-t border-[#123C32]/10 space-y-2 text-xs text-[#252B29]/80">
                   <div className="flex items-start gap-2">
-                    <ShieldCheck className="w-4 h-4 text-[#C6A052] shrink-0 mt-0.5" aria-hidden="true" />
+                    <ShieldCheck className="w-4 h-4 text-[#087D58] shrink-0 mt-0.5" aria-hidden="true" />
                     <span>
                       Processed via Razorpay with server-side order creation and cryptographic
                       payment verification.

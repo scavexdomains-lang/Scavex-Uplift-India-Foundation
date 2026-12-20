@@ -104,54 +104,48 @@ export function VolunteerForm() {
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {VOLUNTEER_PATHWAYS.map((pathway, idx) => (
-              <article
-                key={pathway.number}
-                className={`rounded-2xl p-7 border flex flex-col justify-between transition-all ${
-                  idx % 3 === 1
-                    ? "bg-[#123C32] text-white border-[#C6A052]/35"
-                    : "bg-white text-[#252B29] border-[#123C32]/12 shadow-sm"
-                }`}
-              >
-                <div className="space-y-3">
-                  <span
-                    className={`inline-block font-mono text-xs font-bold px-2.5 py-1 rounded ${
-                      idx % 3 === 1
-                        ? "bg-[#C6A052] text-[#123C32]"
-                        : "bg-[#EAF0E9] text-[#087D58]"
-                    }`}
-                  >
-                    {pathway.number}
-                  </span>
-                  <h3
-                    className={`font-display font-bold text-xl ${
-                      idx % 3 === 1 ? "text-white" : "text-[#123C32]"
-                    }`}
-                  >
-                    {pathway.title}
-                  </h3>
-                  <p
-                    className={`text-sm leading-relaxed ${
-                      idx % 3 === 1 ? "text-white/85" : "text-[#252B29]/80"
-                    }`}
-                  >
-                    {pathway.description}
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => selectPathway(pathway.participationType)}
-                  className={`mt-6 w-full min-h-[46px] px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors ${
-                    idx % 3 === 1
-                      ? "bg-white/15 text-[#E9D8AE] hover:bg-[#C6A052] hover:text-[#123C32]"
-                      : "bg-[#F8F7F2] text-[#123C32] border border-[#123C32]/15 hover:bg-[#123C32] hover:text-white"
+            {VOLUNTEER_PATHWAYS.map((pathway, idx) => {
+              const isGoldTint = idx % 3 === 1;
+              const isSageTint = idx % 3 === 2;
+              return (
+                <article
+                  key={pathway.number}
+                  className={`rounded-2xl p-7 border flex flex-col justify-between transition-all shadow-2xs hover:shadow-md ${
+                    isGoldTint
+                      ? "bg-[#FAF6EC] text-[#252B29] border-[#C6A052]/40"
+                      : isSageTint
+                        ? "bg-[#EAF0E9]/70 text-[#252B29] border-[#087D58]/20"
+                        : "bg-white text-[#252B29] border-[#123C32]/12"
                   }`}
                 >
-                  Apply as {pathway.participationType}
-                </button>
-              </article>
-            ))}
+                  <div className="space-y-3">
+                    <span
+                      className={`inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-full ${
+                        isGoldTint
+                          ? "bg-white border border-[#C6A052]/40 text-[#8B6821]"
+                          : "bg-[#EAF0E9] text-[#087D58]"
+                      }`}
+                    >
+                      {pathway.number}
+                    </span>
+                    <h3 className="font-display font-bold text-xl text-[#123C32]">
+                      {pathway.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[#252B29]/80">
+                      {pathway.description}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => selectPathway(pathway.participationType)}
+                    className="mt-6 w-full min-h-[46px] px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors bg-white text-[#123C32] border border-[#123C32]/15 hover:bg-[#123C32] hover:text-white"
+                  >
+                    Apply as {pathway.participationType}
+                  </button>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

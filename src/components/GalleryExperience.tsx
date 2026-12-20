@@ -15,10 +15,49 @@ export interface GalleryDisplayItem {
   aspect?: "landscape" | "portrait" | "square" | "wide";
 }
 
-export function GalleryExperience({ items }: { items: GalleryDisplayItem[] }) {
+export function GalleryExperience({
+  initialItems,
+}: {
+  initialItems: GalleryDisplayItem[];
+}) {
+  const [items, setItems] = useState<GalleryDisplayItem[]>(initialItems);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/gallery")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data?.items?.length) return;
+        const dynamicItems: GalleryDisplayItem[] = data.items.map(
+          (item: {
+            id: number;
+            title: string;
+            category: string;
+            caption: string;
+            mediaUrl: string;
+            mediaType: "image" | "video";
+            isRepresentative: boolean;
+          }) => ({
+            id: `db-${item.id}`,
+            title: item.title,
+            category: item.category,
+            caption: item.caption,
+            mediaUrl: item.mediaUrl,
+            mediaType: item.mediaType,
+            isRepresentative: item.isRepresentative,
+            aspect: "landscape",
+          })
+        );
+        setItems([...dynamicItems, ...initialItems]);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [initialItems]);
 
   const filtered =
     selectedCategory === "All"
@@ -199,7 +238,7 @@ export function GalleryExperience({ items }: { items: GalleryDisplayItem[] }) {
         </div>
       )}
 
-      {/* Native <dialog> Full-Screen Lightbox */}
+      {/* Native <dialog> Full-Screen Lightbox (Light Editorial Frame) */}
       <dialog
         ref={dialogRef}
         aria-labelledby="lightbox-title"
@@ -207,16 +246,16 @@ export function GalleryExperience({ items }: { items: GalleryDisplayItem[] }) {
         onClick={(e) => {
           if (e.target === dialogRef.current) closeLightbox();
         }}
-        className="m-auto max-w-5xl w-[94vw] rounded-2xl bg-[#0C2A23] text-white border border-[#C6A052]/40 p-0 overflow-hidden shadow-2xl backdrop:bg-[#0C2A23]/85 backdrop:backdrop-blur-sm"
+        className="m-auto max-w-5xl w-[94vw] rounded-3xl bg-white text-[#252B29] border border-[#C6A052]/40 p-0 overflow-hidden shadow-2xl backdrop:bg-[#123C32]/50 backdrop:backdrop-blur-md"
       >
         {activeItem && (
           <div className="flex flex-col">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
+            <div className="flex items-center justify-between px-6 py-4 bg-[#F8F7F2] border-b border-[#123C32]/10">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#C6A052]">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#087D58]">
                   {activeItem.category}
                 </p>
-                <h2 id="lightbox-title" className="font-display font-bold text-lg text-white">
+                <h2 id="lightbox-title" className="font-display font-bold text-lg text-[#123C32]">
                   {activeItem.title}
                 </h2>
               </div>
@@ -225,13 +264,13 @@ export function GalleryExperience({ items }: { items: GalleryDisplayItem[] }) {
                 onClick={closeLightbox}
                 autoFocus
                 aria-label="Close image viewer"
-                className="w-10 h-10 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white"
+                className="w-10 h-10 rounded-lg bg-white border border-[#123C32]/15 hover:bg-[#EAF0E9] flex items-center justify-center text-[#123C32]"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="relative bg-black/50 flex items-center justify-center max-h-[68vh]">
+            <div className="relative bg-[#F8F7F2] flex items-center justify-center max-h-[68vh]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={activeItem.mediaUrl}
@@ -245,7 +284,7 @@ export function GalleryExperience({ items }: { items: GalleryDisplayItem[] }) {
                     type="button"
                     onClick={goPrev}
                     aria-label="Previous image"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#123C32]/90 border border-[#C6A052]/40 text-white hover:bg-[#C6A052] hover:text-[#123C32] flex items-center justify-center transition-colors"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 border border-[#123C32]/20 text-[#123C32] hover:bg-[#087D58] hover:text-white flex items-center justify-center shadow transition-colors"
                   >
                     <ChevronLeft className="w-5 h-5" aria-hidden="true" />
                   </button>
@@ -253,7 +292,7 @@ export function GalleryExperience({ items }: { items: GalleryDisplayItem[] }) {
                     type="button"
                     onClick={goNext}
                     aria-label="Next image"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#123C32]/90 border border-[#C6A052]/40 text-white hover:bg-[#C6A052] hover:text-[#123C32] flex items-center justify-center transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 border border-[#123C32]/20 text-[#123C32] hover:bg-[#087D58] hover:text-white flex items-center justify-center shadow transition-colors"
                   >
                     <ChevronRight className="w-5 h-5" aria-hidden="true" />
                   </button>
@@ -261,9 +300,9 @@ export function GalleryExperience({ items }: { items: GalleryDisplayItem[] }) {
               )}
             </div>
 
-            <div className="px-6 py-4 bg-[#123C32] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-white/85">
+            <div className="px-6 py-4 bg-white border-t border-[#123C32]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#252B29]/80">
               <p className="leading-relaxed">{activeItem.caption}</p>
-              <span className="font-mono text-[#E9D8AE] shrink-0">
+              <span className="font-mono font-bold text-[#087D58] shrink-0">
                 {(activeIndex ?? 0) + 1} / {filtered.length}
               </span>
             </div>
