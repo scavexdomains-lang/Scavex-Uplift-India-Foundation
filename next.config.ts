@@ -7,14 +7,15 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
-      { source: "/index.html", destination: "/" },
-      { source: "/about.html", destination: "/about" },
-      { source: "/charity-services.html", destination: "/charity-services" },
-      { source: "/funds-and-donations.html", destination: "/funds-and-donations" },
-      { source: "/join-with-us.html", destination: "/join-with-us" },
-      { source: "/gallery.html", destination: "/gallery" },
-      { source: "/contact-us.html", destination: "/contact-us" },
-      { source: "/policies.html", destination: "/policies" },
+      { source: "/", destination: "/index.html" },
+      { source: "/about", destination: "/about.html" },
+      { source: "/charity-services", destination: "/charity-services.html" },
+      { source: "/funds-and-donations", destination: "/funds-and-donations.html" },
+      { source: "/join-with-us", destination: "/join-with-us.html" },
+      { source: "/gallery", destination: "/gallery.html" },
+      { source: "/contact-us", destination: "/contact-us.html" },
+      { source: "/policies", destination: "/policies.html" },
+      { source: "/admin", destination: "/admin.html" },
     ];
   },
   async headers() {

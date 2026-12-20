@@ -8,7 +8,7 @@ const __dirname = dirname(__filename);
 const eslintConfig = [
   ...coreWebVitals,
   {
-    ignores: [".next/**", "out/**", "build/**", "data/**"],
+    ignores: [".next/**", "out/**", "build/**", "data/**", "public/js/**"],
   },
 ];
 
