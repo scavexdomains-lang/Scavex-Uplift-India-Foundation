@@ -260,11 +260,11 @@
   .right-0 {
     right: 0px;
   }
+  .right-2\.5 {
+    right: calc(var(--spacing) * 2.5);
+  }
   .right-3 {
     right: calc(var(--spacing) * 3);
-  }
-  .right-3\.5 {
-    right: calc(var(--spacing) * 3.5);
   }
   .right-5 {
     right: calc(var(--spacing) * 5);
@@ -301,9 +301,6 @@
   }
   .left-3 {
     left: calc(var(--spacing) * 3);
-  }
-  .left-3\.5 {
-    left: calc(var(--spacing) * 3.5);
   }
   .left-4 {
     left: calc(var(--spacing) * 4);
@@ -376,6 +373,9 @@
   }
   .mt-3 {
     margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-5 {
+    margin-top: calc(var(--spacing) * 5);
   }
   .mt-6 {
     margin-top: calc(var(--spacing) * 6);
@@ -1470,8 +1470,8 @@
   .text-\[11px\] {
     font-size: 11px;
   }
-  .text-\[13\.5px\] {
-    font-size: 13.5px;
+  .text-\[13px\] {
+    font-size: 13px;
   }
   .text-\[15\.5px\] {
     font-size: 15.5px;
@@ -1962,6 +1962,9 @@
     .sm\:h-\[320px\] {
       height: 320px;
     }
+    .sm\:h-\[340px\] {
+      height: 340px;
+    }
     .sm\:h-\[380px\] {
       height: 380px;
     }
@@ -2309,6 +2312,11 @@
     }
     .xl\:hidden {
       display: none;
+    }
+  }
+  @media (width >= 96rem) {
+    .\32 xl\:px-3\.5 {
+      padding-inline: calc(var(--spacing) * 3.5);
     }
   }
 }

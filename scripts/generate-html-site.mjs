@@ -107,13 +107,13 @@ function breadcrumbsHtml(items, fallbackHref = "/") {
 function headerHtml(activePath) {
   const desktopLinks = MAIN_NAV_ITEMS.map((item) => {
     const active = item.href === activePath;
-    return `<a href="${item.href}" ${active ? 'aria-current="page"' : ""} class="relative px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-all rounded-lg ${
+    return `<a href="${item.href}" ${active ? 'aria-current="page"' : ""} class="relative px-2.5 2xl:px-3.5 py-2 text-[13px] font-semibold whitespace-nowrap transition-all rounded-lg ${
       active
         ? "text-[#123C32] bg-[#EAF0E9] border border-[#087D58]/20 shadow-2xs"
         : "text-[#252B29]/85 hover:text-[#123C32] hover:bg-[#F8F7F2]"
     }">${esc(item.label)}${
       active
-        ? '<span aria-hidden="true" class="absolute bottom-0.5 left-3.5 right-3.5 h-[2px] rounded-full bg-gradient-to-r from-[#087D58] to-[#C6A052]"></span>'
+        ? '<span aria-hidden="true" class="absolute bottom-0.5 left-2.5 right-2.5 h-[2px] rounded-full bg-gradient-to-r from-[#087D58] to-[#C6A052]"></span>'
         : ""
     }</a>`;
   }).join("");
@@ -1722,6 +1722,207 @@ writePageFiles("policies", wrapPage({
     pathUrl: "/policies",
     activeNav: "/policies",
     bodyHtml: policiesBody,
+  })
+);
+
+// 8B. CSR & FCRA (public/csr-and-fcra.html)
+const csrPillars = [
+  {
+    num: "01",
+    title: "Access to Education",
+    desc: "Advancing academic learning, vocational skill readiness, employability workshops, media literacy, and scientific curiosity for underserved learners.",
+    href: "/charity-services#education-skill-development",
+    accent: "border-l-[#087D58]",
+  },
+  {
+    num: "02",
+    title: "Access to Healthcare",
+    desc: "Promoting preventive healthcare education, yoga, mental and physical wellbeing, hygiene awareness, and vital community health campaigns.",
+    href: "/charity-services#healthcare-public-wellbeing",
+    accent: "border-l-[#C6A052]",
+  },
+  {
+    num: "03",
+    title: "Economic Opportunities",
+    desc: "Supporting self-employment readiness, women's welfare, entrepreneurship awareness programmes (EAP), innovation, and resilient livelihoods.",
+    href: "/charity-services#women-welfare-entrepreneurship",
+    accent: "border-l-[#123C32]",
+  },
+  {
+    num: "04",
+    title: "Healthy Environment",
+    desc: "Working towards environmental sustainability, natural resource conservation, ecological balance, climate awareness, and sustainable agriculture.",
+    href: "/charity-services#environmental-sustainability",
+    accent: "border-l-[#087D58]",
+  },
+];
+
+const csrApproaches = [
+  {
+    code: "PARTNERSHIP 01",
+    title: "Strategic Partnerships",
+    body: "Collaborating with mission-aligned corporate institutions, educational bodies, and social stakeholders within applicable statutory frameworks to amplify social impact.",
+  },
+  {
+    code: "ENGAGEMENT 02",
+    title: "Community Engagement",
+    body: "Centering local participation, citizen empowerment, and grassroots awareness so communities become active co-creators in long-term development.",
+  },
+  {
+    code: "INNOVATION 03",
+    title: "Innovative Social Initiatives",
+    body: "Designing practical, research-informed awareness, livelihood, and training programmes suited to evolving social, rural, and youth needs.",
+  },
+  {
+    code: "IMPACT 04",
+    title: "Measurable & Lasting Impact",
+    body: "Upholding transparent recordkeeping, clear milestone documentation, and non-profit application of income solely towards stated charitable objectives.",
+  },
+];
+
+const csrBody = `
+<section class="relative pt-32 pb-16 lg:pt-40 lg:pb-20 light-mesh-hero border-b border-[#123C32]/10 overflow-hidden">
+  <div aria-hidden="true" class="absolute inset-0 light-institutional-grid opacity-70 pointer-events-none"></div>
+  <div class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-8">
+    ${breadcrumbsHtml([{ label: "Home", href: "/" }, { label: "CSR & FCRA", href: "/csr-and-fcra" }])}
+    ${headingBox({
+      eyebrow: "Institutional Partnerships & Compliance",
+      title: "CSR & FCRA Framework",
+      description: "At Scavex Foundation, we envision an inclusive and sustainable society where every individual has access to education, healthcare, economic opportunities and a healthy environment. Through strategic partnerships, community engagement and innovative social development initiatives, we strive to create measurable and lasting impact.",
+      tag: "h1",
+      accent: "gold",
+    })}
+    ${guideBannerHtml("CSR & FCRA Overview", [
+      "Review our core CSR impact vision across education, healthcare, livelihoods, and environment",
+      "Explore our structured partnership & community engagement model",
+      "Inspect our statutory FCRA, 80G/12AB, and institutional compliance posture",
+    ])}
+  </div>
+</section>
+
+<section class="py-16 sm:py-24 bg-[#F8F7F2] border-b border-[#123C32]/10">
+  <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <div class="lg:col-span-7 space-y-6">
+      <div class="rounded-3xl bg-white border border-[#C6A052]/45 p-6 sm:p-9 shadow-[0_14px_40px_rgba(18,60,50,0.06)] relative overflow-hidden">
+        <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#087D58] via-[#C6A052] to-[#123C32]"></div>
+        <span class="inline-block px-3 py-1 rounded-full bg-[#EAF0E9] text-[#087D58] text-[11px] font-bold uppercase tracking-[0.18em] mb-3">Our CSR Partnership Vision</span>
+        <blockquote class="font-editorial italic text-2xl sm:text-3xl text-[#123C32] leading-snug border-l-4 border-[#087D58] pl-5">
+          &ldquo;At Scavex Foundation, we envision an inclusive and sustainable society where every individual has access to education, healthcare, economic opportunities and a healthy environment. Through strategic partnerships, community engagement and innovative social development initiatives, we strive to create measurable and lasting impact.&rdquo;
+        </blockquote>
+        <p class="mt-5 text-sm sm:text-base text-[#252B29]/85 leading-relaxed">
+          <span class="font-brand text-[0.82em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span> aligns its corporate social responsibility collaboration objectives with inclusive national development priorities—connecting responsible institutional support with long-term community benefit.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        ${csrPillars
+          .map(
+            (p) => `
+          <a href="${p.href}" class="obj-tile-highlight rounded-2xl bg-white border border-[#123C32]/14 border-l-4 ${p.accent} p-5 flex flex-col justify-between gap-2.5 shadow-2xs">
+            <div class="space-y-1.5">
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-[#F8F7F2] border border-[#C6A052]/40 font-mono text-[11px] font-bold text-[#087D58]">FOCUS ${p.num}</span>
+              <h2 class="font-display font-bold text-lg text-[#123C32]">${esc(p.title)}</h2>
+              <p class="text-xs sm:text-sm text-[#252B29]/80 leading-relaxed">${esc(p.desc)}</p>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#087D58]">Explore Initiatives &rarr;</span>
+          </a>`
+          )
+          .join("")}
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 space-y-5">
+      <figure class="rounded-3xl overflow-hidden bg-white p-3 border border-[#123C32]/12 shadow-lg">
+        <div class="relative rounded-2xl overflow-hidden h-[260px] sm:h-[340px]">
+          <img src="${REPRESENTATIVE_IMAGES.heroCommunity.src}" alt="${esc(REPRESENTATIVE_IMAGES.heroCommunity.alt)}" loading="lazy" class="w-full h-full object-cover" />
+        </div>
+        <figcaption class="px-3 pt-3 pb-1 text-xs text-[#252B29]/70">${esc(REPRESENTATIVE_IMAGES.heroCommunity.caption)}</figcaption>
+      </figure>
+      <div class="rounded-2xl bg-white border border-[#123C32]/12 p-6 space-y-3 shadow-2xs">
+        <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8B6821]">CSR Alignment Principles</span>
+        <ul class="space-y-2 text-xs sm:text-sm text-[#252B29]/85">
+          <li class="flex items-start gap-2.5"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Non-profit charitable application of funds solely towards stated objects.</span></li>
+          <li class="flex items-start gap-2.5"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Alignment with education, healthcare, livelihoods, and environmental stewardship.</span></li>
+          <li class="flex items-start gap-2.5"><span class="text-[#087D58] font-bold" aria-hidden="true">&#10003;</span><span>Transparent documentation and formal collaboration agreements subject to law.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 sm:py-24 bg-white border-b border-[#123C32]/10">
+  <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
+    ${headingBox({
+      eyebrow: "How Impact Is Built",
+      title: "Partnership & Execution Philosophy",
+      description: "Our development approach integrates institutional partnerships, grassroots community involvement, and structured accountability.",
+      accent: "emerald",
+    })}
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+      ${csrApproaches
+        .map(
+          (a) => `
+        <article class="obj-tile-highlight rounded-3xl bg-[#F8F7F2] border border-[#123C32]/14 p-6 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <span class="inline-block px-3 py-1 rounded-full bg-white border border-[#C6A052]/40 font-mono text-[10px] font-bold text-[#8B6821]">${a.code}</span>
+            <h3 class="font-display font-bold text-xl text-[#123C32]">${esc(a.title)}</h3>
+            <p class="text-sm text-[#252B29]/80 leading-relaxed">${esc(a.body)}</p>
+          </div>
+        </article>`
+        )
+        .join("")}
+    </div>
+  </div>
+</section>
+
+<section class="py-16 sm:py-24 light-sage-wash border-b border-[#123C32]/10">
+  <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
+    ${headingBox({
+      eyebrow: "FCRA & Regulatory Governance",
+      title: "Statutory Compliance & Transparency Disclosures",
+      description: "Clear legal disclosures governing CSR collaborations, domestic voluntary contributions, and Foreign Contribution (Regulation) Act (FCRA) applicability.",
+      accent: "forest",
+    })}
+    <div class="grid lg:grid-cols-3 gap-6">
+      <article class="rounded-3xl bg-white border border-[#123C32]/14 p-7 space-y-3 shadow-sm">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#EAF0E9] text-[#087D58] text-xs font-bold uppercase tracking-wider">CSR Collaboration Policy</span>
+        <h3 class="font-display font-bold text-xl text-[#123C32]">Corporate &amp; Institutional Partnerships</h3>
+        <p class="text-sm text-[#252B29]/85 leading-relaxed">Corporate Social Responsibility engagements with <span class="font-brand text-[0.82em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span> are subject to applicable Indian company laws, formal partnership documentation, CSR-1 / statutory verification where required, and transparent fund-application records.</p>
+      </article>
+      <article class="rounded-3xl bg-white border border-[#123C32]/14 p-7 space-y-3 shadow-sm">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#FAF6EC] border border-[#C6A052]/40 text-[#8B6821] text-xs font-bold uppercase tracking-wider">FCRA Compliance Statement</span>
+        <h3 class="font-display font-bold text-xl text-[#123C32]">Foreign Contribution Regulation Act (FCRA)</h3>
+        <p class="text-sm text-[#252B29]/85 leading-relaxed">In accordance with Indian law, foreign contributions governed by the Foreign Contribution (Regulation) Act (FCRA) may only be accepted or processed where valid statutory FCRA registration or prior permission is formally held and verified. Until formally notified, this portal does not solicit FCRA foreign contributions.</p>
+      </article>
+      <article class="rounded-3xl bg-white border border-[#123C32]/14 p-7 space-y-3 shadow-sm">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#EAF0E9] text-[#087D58] text-xs font-bold uppercase tracking-wider">Receipts &amp; Tax Clarity</span>
+        <h3 class="font-display font-bold text-xl text-[#123C32]">Accurate Financial Documentation</h3>
+        <p class="text-sm text-[#252B29]/85 leading-relaxed">Verified voluntary domestic contributions receive an official electronic <strong>Donation Receipt</strong> (PDF). Tax exemption claims (such as Section 80G or 12AB under the Income-tax Act) are not represented or implied unless valid statutory approvals are formally verified and published.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 sm:py-20 bg-[#F8F7F2]">
+  <div class="max-w-4xl mx-auto px-5 sm:px-6">
+    <div class="rounded-3xl bg-white border border-[#C6A052]/45 p-8 sm:p-12 text-center space-y-6 shadow-md">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-[#EAF0E9] text-[#087D58] text-xs font-bold uppercase tracking-[0.18em]">Partner With Scavex Foundation</span>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#123C32]">Explore Strategic Social Impact Collaborations</h2>
+      <p class="text-sm sm:text-base text-[#252B29]/80 max-w-2xl mx-auto leading-relaxed">Connect with our institutional desk regarding CSR discussions, compliance documentation inquiries, or philanthropic collaboration.</p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+        <a href="/contact-us" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[50px] px-7 py-3 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-sm uppercase tracking-wider shadow-sm">Submit Institutional Enquiry &rarr;</a>
+        <a href="/funds-and-donations" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[50px] px-7 py-3 rounded-xl bg-white border-2 border-[#123C32]/20 text-[#123C32] font-bold text-sm uppercase tracking-wider hover:bg-[#EAF0E9]">Support Voluntary Fund</a>
+      </div>
+    </div>
+  </div>
+</section>`;
+
+writePageFiles("csr-and-fcra", wrapPage({
+    title: "CSR & FCRA",
+    description: "Corporate Social Responsibility (CSR) strategic partnerships, community impact vision, and FCRA statutory compliance disclosures of Scavex Uplift India Foundation.",
+    pathUrl: "/csr-and-fcra",
+    activeNav: "/csr-and-fcra",
+    bodyHtml: csrBody,
   })
 );
 

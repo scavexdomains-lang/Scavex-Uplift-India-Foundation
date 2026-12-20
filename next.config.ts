@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
         { source: "/charity-services/", destination: "/charity-services.html" },
         { source: "/funds-and-donations", destination: "/funds-and-donations.html" },
         { source: "/funds-and-donations/", destination: "/funds-and-donations.html" },
+        { source: "/csr-and-fcra", destination: "/csr-and-fcra.html" },
+        { source: "/csr-and-fcra/", destination: "/csr-and-fcra.html" },
         { source: "/join-with-us", destination: "/join-with-us.html" },
         { source: "/join-with-us/", destination: "/join-with-us.html" },
         { source: "/gallery", destination: "/gallery.html" },

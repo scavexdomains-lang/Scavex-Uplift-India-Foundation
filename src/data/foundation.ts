@@ -15,6 +15,7 @@ export const MAIN_NAV_ITEMS = [
   { label: "About", href: "/about" },
   { label: "Charity Services", href: "/charity-services" },
   { label: "Funds and Donations", href: "/funds-and-donations" },
+  { label: "CSR & FCRA", href: "/csr-and-fcra" },
   { label: "Join With Us", href: "/join-with-us" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact Us", href: "/contact-us" },
