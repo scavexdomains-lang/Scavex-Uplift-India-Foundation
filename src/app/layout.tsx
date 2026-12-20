@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ScrollProgressBar } from "@/components/InstitutionalCharts";
+import { BackToTopButton } from "@/components/NavigationChrome";
 import { SITE_META } from "@/data/foundation";
 import { getOrganizationJsonLd } from "@/lib/seo";
 
@@ -81,6 +82,7 @@ export default function RootLayout({
           {children}
         </main>
 
+        <BackToTopButton />
         <Footer />
       </body>
     </html>

@@ -2,6 +2,7 @@ import React from "react";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { VolunteerForm } from "@/components/VolunteerForm";
 import { HeroEntrance, SectionHeadingBox } from "@/components/MotionPrimitives";
+import { Breadcrumbs } from "@/components/NavigationChrome";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -21,6 +22,12 @@ export default function JoinWithUsPage() {
           className="absolute inset-0 light-institutional-grid opacity-70 pointer-events-none"
         />
         <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Join With Us", href: "/join-with-us" },
+            ]}
+          />
           <SectionHeadingBox
             eyebrow="Participation & Volunteering"
             title="Be Part of Something Meaningful"

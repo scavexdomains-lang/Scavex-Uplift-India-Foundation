@@ -8,6 +8,7 @@ import {
   SectionHeadingBox,
 } from "@/components/MotionPrimitives";
 import { PillarSynergyDiagram } from "@/components/InstitutionalCharts";
+import { Breadcrumbs } from "@/components/NavigationChrome";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -27,6 +28,12 @@ export default function AboutPage() {
           className="absolute inset-0 light-institutional-grid opacity-70 pointer-events-none"
         />
         <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "About", href: "/about" },
+            ]}
+          />
           <SectionHeadingBox
             eyebrow="Institutional Profile"
             title="About Scavex Uplift India Foundation"

@@ -6,6 +6,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   AlertCircle,
+  ArrowLeft,
+  ArrowRight,
   CheckCircle2,
   Download,
   HeartHandshake,
@@ -64,6 +66,7 @@ export function DonationExperience() {
     DONATION_CATEGORIES.find((c) => c.title === initialPurpose)?.title ||
     DONATION_CATEGORIES[8].title;
 
+  const [step, setStep] = useState<1 | 2 | 3>(1);
   const [selectedPurpose, setSelectedPurpose] = useState<string>(defaultPurpose);
   const [selectedPreset, setSelectedPreset] = useState<number | "custom">(
     hasValidInitialAmount ? (isPresetMatch ? initialAmountRaw : "custom") : 1000
@@ -88,6 +91,7 @@ export function DonationExperience() {
   const [commsConsent, setCommsConsent] = useState(false);
   const [honeypot, setHoneypot] = useState("");
 
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{
     type: "error" | "info" | "pending";
@@ -96,6 +100,7 @@ export function DonationExperience() {
   const [successData, setSuccessData] = useState<VerifiedSuccessData | null>(null);
 
   const formSectionRef = useRef<HTMLDivElement>(null);
+  const stepHeadingRef = useRef<HTMLHeadingElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
 
   const activeAmountInr =
@@ -108,41 +113,95 @@ export function DonationExperience() {
     }
   }, [successData]);
 
+  const moveFocusToStepHeading = () => {
+    requestAnimationFrame(() => {
+      stepHeadingRef.current?.focus({ preventScroll: false });
+    });
+  };
+
   const handleSelectCategory = (title: string) => {
     setSelectedPurpose(title);
+    setStep(1);
     formSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const handlePresetSelect = (amount: number) => {
     setSelectedPreset(amount);
     setCustomAmount(String(amount));
+    setStatusMessage(null);
   };
 
   const handleCustomAmountChange = (val: string) => {
     const cleaned = val.replace(/[^\d.]/g, "");
     setSelectedPreset("custom");
     setCustomAmount(cleaned);
+    setStatusMessage(null);
   };
 
-  const handleProceedToPayment = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatusMessage(null);
+  const clearFieldError = (field: string) => {
+    if (fieldErrors[field]) {
+      setFieldErrors((prev) => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
+  };
 
+  const validateStep1 = (): boolean => {
     if (!Number.isFinite(activeAmountInr) || activeAmountInr < 1) {
       setStatusMessage({
         type: "error",
         text: "Please enter a valid voluntary contribution amount (minimum ₹1).",
       });
-      return;
+      return false;
+    }
+    setStatusMessage(null);
+    return true;
+  };
+
+  const validateStep2 = (): boolean => {
+    const errors: Record<string, string> = {};
+    if (fullName.trim().length < 2) errors.fullName = "Please enter your full name.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      errors.email = "Please enter a valid email address.";
+    }
+    if (!/^[+\d\s()-]{7,20}$/.test(mobile.trim())) {
+      errors.mobile = "Please enter a valid mobile number.";
+    }
+    if (country.trim().length < 2) errors.country = "Please enter your country.";
+    if (stateName.trim().length < 2) errors.stateName = "Please enter your state.";
+    if (city.trim().length < 2) errors.city = "Please enter your city.";
+    if (pan.trim() && !/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(pan.trim().toUpperCase())) {
+      errors.pan = "Enter a valid 10-character PAN (e.g., ABCDE1234F).";
+    }
+    if (!privacyConsent) {
+      errors.privacyConsent = "Consent to the Privacy & Donation Policy is required.";
     }
 
-    if (!privacyConsent) {
+    setFieldErrors(errors);
+    if (Object.keys(errors).length > 0) {
       setStatusMessage({
         type: "error",
-        text: "Please accept the Privacy Policy and voluntary donation terms to proceed.",
+        text: Object.values(errors)[0],
       });
-      return;
+      return false;
     }
+    setStatusMessage(null);
+    return true;
+  };
+
+  const goToStep = (target: 1 | 2 | 3) => {
+    if (target === 2 && !validateStep1()) return;
+    if (target === 3 && (!validateStep1() || !validateStep2())) return;
+    setStep(target);
+    moveFocusToStepHeading();
+  };
+
+  const handleProceedToPayment = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!validateStep1() || !validateStep2()) return;
+    setStatusMessage(null);
 
     setSubmitting(true);
     try {
@@ -247,7 +306,7 @@ export function DonationExperience() {
                 type: "pending",
                 text:
                   verifyData.message ||
-                  "Payment is awaiting confirmation from your bank. Use Receipt Lookup once settled.",
+                  "Payment is awaiting confirmation from your bank.",
               });
             } else {
               setStatusMessage({
@@ -258,7 +317,7 @@ export function DonationExperience() {
           } catch {
             setStatusMessage({
               type: "error",
-              text: "Network error while verifying payment. Please use Receipt Lookup below if your account was debited.",
+              text: "Network error while verifying payment.",
             });
           } finally {
             setSubmitting(false);
@@ -294,7 +353,6 @@ export function DonationExperience() {
     }
   };
 
-  // Dedicated Payment Success Screen (Only after server-side signature + payment verification)
   if (successData) {
     const downloadHref = `/api/donations/receipt?ref=${encodeURIComponent(
       successData.donationRef
@@ -378,14 +436,14 @@ export function DonationExperience() {
               <div className="flex flex-col sm:flex-row gap-4">
                 <a
                   href={downloadHref}
-                  className="flex-1 inline-flex items-center justify-center gap-2.5 min-h-[52px] px-6 py-3.5 rounded-lg bg-[#123C32] text-white font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#087D58] transition-colors shadow-md"
+                  className="flex-1 inline-flex items-center justify-center gap-2.5 min-h-[52px] px-6 py-3.5 rounded-xl bg-[#123C32] text-white font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#087D58] transition-colors shadow-md"
                 >
                   <Download className="w-4 h-4" aria-hidden="true" />
                   <span>DOWNLOAD DONATION RECEIPT</span>
                 </a>
                 <Link
                   href="/"
-                  className="inline-flex items-center justify-center min-h-[52px] px-6 py-3.5 rounded-lg border border-[#123C32]/25 text-[#123C32] font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#F8F7F2] transition-colors"
+                  className="inline-flex items-center justify-center min-h-[52px] px-6 py-3.5 rounded-xl border border-[#123C32]/25 text-[#123C32] font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#F8F7F2] transition-colors"
                 >
                   RETURN TO HOME
                 </Link>
@@ -404,7 +462,7 @@ export function DonationExperience() {
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-10">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#087D58]">
-              Select Purpose
+              Explore Focus Areas
             </span>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#123C32] mt-2">
               Areas of Charitable Support
@@ -430,7 +488,7 @@ export function DonationExperience() {
                   }`}
                 >
                   <div>
-                    <div className="relative h-44 bg-[#123C32]">
+                    <div className="relative h-44 bg-[#EAF0E9]">
                       <Image
                         src={cat.image.src}
                         alt={cat.image.alt}
@@ -454,7 +512,7 @@ export function DonationExperience() {
                     <button
                       type="button"
                       onClick={() => handleSelectCategory(cat.title)}
-                      className={`w-full min-h-[46px] px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors ${
+                      className={`w-full min-h-[46px] px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors ${
                         isSelected
                           ? "bg-[#087D58] text-white"
                           : "bg-[#EAF0E9] text-[#123C32] hover:bg-[#123C32] hover:text-white"
@@ -470,34 +528,75 @@ export function DonationExperience() {
         </div>
       </section>
 
-      {/* SECTION 03 & 04 — AMOUNT SELECTION & DONATION FORM */}
+      {/* SECTION 03–05 — 3-STEP DISTRACTION-FREE DONATION WIZARD */}
       <section
         ref={formSectionRef}
         id="donation-form"
         className="py-16 sm:py-24 bg-white scroll-mt-24"
       >
         <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Progress Tracker Bar */}
+          <nav aria-label="Donation progress" className="mb-10">
+            <ol className="grid grid-cols-3 gap-2 sm:gap-4 max-w-3xl mx-auto">
+              {[
+                { num: 1, title: "Amount & Purpose" },
+                { num: 2, title: "Donor Particulars" },
+                { num: 3, title: "Review & Pay" },
+              ].map((item) => {
+                const isCurrent = step === item.num;
+                const isDone = step > item.num;
+                return (
+                  <li
+                    key={item.num}
+                    aria-current={isCurrent ? "step" : undefined}
+                    className={`rounded-2xl p-3 sm:p-4 border transition-all text-center ${
+                      isCurrent
+                        ? "bg-[#EAF0E9] border-[#087D58] shadow-xs"
+                        : isDone
+                          ? "bg-[#F8F7F2] border-[#C6A052]/50"
+                          : "bg-[#F8F7F2]/60 border-[#123C32]/10 opacity-75"
+                    }`}
+                  >
+                    <span
+                      className={`inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold mb-1 ${
+                        isCurrent
+                          ? "bg-[#123C32] text-[#E9D8AE]"
+                          : isDone
+                            ? "bg-[#087D58] text-white"
+                            : "bg-white text-[#123C32] border border-[#123C32]/20"
+                      }`}
+                    >
+                      {isDone ? "✓" : item.num}
+                    </span>
+                    <p className="font-display font-bold text-xs sm:text-sm text-[#123C32]">
+                      {item.title}
+                    </p>
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
+
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left Column: Luminous Light Amount Selector + Live Summary */}
-            <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
-              <div className="rounded-3xl bg-gradient-to-br from-white via-[#F8F7F2] to-[#EAF0E9]/85 text-[#252B29] p-7 sm:p-8 space-y-6 shadow-[0_14px_40px_rgba(18,60,50,0.08)] border border-[#C6A052]/45 relative overflow-hidden">
+            {/* Left Sticky Live Summary & Trust Panel */}
+            <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-28 order-2 lg:order-1">
+              <div className="rounded-3xl bg-gradient-to-br from-white via-[#F8F7F2] to-[#EAF0E9]/85 p-6 sm:p-7 space-y-5 shadow-sm border border-[#C6A052]/45 relative overflow-hidden">
                 <div
                   aria-hidden="true"
                   className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#087D58] via-[#C6A052] to-[#123C32]"
                 />
                 <div className="flex items-center justify-between pt-1">
-                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#087D58]">
-                    Step 01 • Contribution Amount
+                  <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#087D58]">
+                    Contribution Summary
                   </span>
                   <Lock className="w-4 h-4 text-[#087D58]" aria-hidden="true" />
                 </div>
 
-                {/* Prominent Selected Amount Display */}
-                <div className="p-5 rounded-2xl bg-white border border-[#123C32]/12 shadow-2xs">
-                  <p className="text-xs text-[#087D58] uppercase tracking-wider font-bold">
-                    Selected Voluntary Contribution
+                <div className="p-4 rounded-2xl bg-white border border-[#123C32]/12">
+                  <p className="text-[11px] text-[#087D58] uppercase tracking-wider font-bold">
+                    Voluntary Amount
                   </p>
-                  <p className="font-display font-bold text-4xl text-[#123C32] mt-1">
+                  <p className="font-display font-bold text-3xl text-[#123C32] mt-1">
                     ₹{activeAmountInr > 0 ? activeAmountInr.toLocaleString("en-IN") : "0"}
                   </p>
                   <p className="text-xs text-[#252B29]/75 mt-2">
@@ -505,102 +604,30 @@ export function DonationExperience() {
                   </p>
                 </div>
 
-                {/* Suggested Amounts */}
-                <fieldset className="space-y-3">
-                  <legend className="text-xs font-semibold text-[#123C32]/85">
-                    Suggested Contribution Values (Not Mandatory Minimums)
-                  </legend>
-                  <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-3 gap-2.5">
-                    {SUGGESTED_DONATION_AMOUNTS.map((amt) => {
-                      const active = selectedPreset === amt;
-                      return (
-                        <button
-                          key={amt}
-                          type="button"
-                          onClick={() => handlePresetSelect(amt)}
-                          aria-pressed={active}
-                          className={`min-h-[46px] px-3 py-2 rounded-xl text-sm font-bold transition-all ${
-                            active
-                              ? "bg-[#123C32] text-white shadow ring-2 ring-[#C6A052]/50"
-                              : "bg-white text-[#123C32] border border-[#123C32]/15 hover:bg-[#EAF0E9]"
-                          }`}
-                        >
-                          ₹{amt.toLocaleString("en-IN")}
-                        </button>
-                      );
-                    })}
-                    <button
-                      type="button"
-                      onClick={() => setSelectedPreset("custom")}
-                      aria-pressed={selectedPreset === "custom"}
-                      className={`min-h-[46px] px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
-                        selectedPreset === "custom"
-                          ? "bg-[#123C32] text-white shadow ring-2 ring-[#C6A052]/50"
-                          : "bg-white text-[#087D58] border border-[#087D58]/25 hover:bg-[#EAF0E9]"
-                      }`}
-                    >
-                      Custom
-                    </button>
-                  </div>
-                </fieldset>
-
-                <div>
-                  <label
-                    htmlFor="custom-donation-amount"
-                    className="block text-xs font-bold text-[#123C32] mb-1.5"
-                  >
-                    Enter Any Voluntary Amount (INR)
-                  </label>
-                  <input
-                    id="custom-donation-amount"
-                    type="text"
-                    inputMode="decimal"
-                    value={customAmount}
-                    onChange={(e) => handleCustomAmountChange(e.target.value)}
-                    placeholder="e.g., 1500"
-                    className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-white text-[#123C32] font-bold text-base border border-[#123C32]/20 focus:outline-none focus:ring-2 focus:ring-[#087D58]"
-                  />
-                </div>
-
-                <div className="pt-3 border-t border-[#123C32]/10 space-y-2 text-xs text-[#252B29]/80">
-                  <div className="flex items-start gap-2">
+                <ul className="space-y-2.5 text-xs text-[#252B29]/80">
+                  <li className="flex items-start gap-2">
                     <ShieldCheck className="w-4 h-4 text-[#087D58] shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>
-                      Processed via Razorpay with server-side order creation and cryptographic
-                      payment verification.
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-2">
+                    <span>Server-validated order creation &amp; Razorpay signature check.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
                     <Sparkles className="w-4 h-4 text-[#C6A052] shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>
-                      Official electronic Donation Receipt (PDF) issued immediately after verified
-                      payment.
-                    </span>
-                  </div>
-                </div>
+                    <span>Instant PDF Donation Receipt upon verified payment.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Lock className="w-4 h-4 text-[#087D58] shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>Supports UPI, Cards, NetBanking &amp; approved wallets.</span>
+                  </li>
+                </ul>
               </div>
             </div>
 
-            {/* Right Column: Donor Details Form */}
-            <div className="lg:col-span-7">
+            {/* Right Main 3-Step Form */}
+            <div className="lg:col-span-8 order-1 lg:order-2">
               <form
                 onSubmit={handleProceedToPayment}
-                className="rounded-2xl bg-[#F8F7F2] border border-[#123C32]/15 p-6 sm:p-10 space-y-6"
+                noValidate
+                className="rounded-3xl bg-[#F8F7F2] border border-[#123C32]/15 p-6 sm:p-10 space-y-6"
               >
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#087D58]">
-                    Step 02 • Donor Details
-                  </span>
-                  <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#123C32] mt-1">
-                    Voluntary Contribution Form
-                  </h2>
-                  <p className="text-xs sm:text-sm text-[#252B29]/75 mt-1.5">
-                    All contributions are strictly voluntary. Fields marked with * are required for
-                    payment processing and accurate donation recordkeeping.
-                  </p>
-                </div>
-
-                {/* Honeypot */}
                 <input
                   type="text"
                   name="website"
@@ -620,7 +647,7 @@ export function DonationExperience() {
                         ? "bg-red-50 border-red-200 text-red-900"
                         : statusMessage.type === "pending"
                           ? "bg-amber-50 border-amber-200 text-amber-900"
-                          : "bg-slate-50 border-slate-200 text-slate-800"
+                          : "bg-white border-[#123C32]/20 text-[#123C32]"
                     }`}
                   >
                     <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
@@ -628,309 +655,556 @@ export function DonationExperience() {
                   </div>
                 )}
 
-                {/* Donor Type Radio (2 choices -> visible radios per accessibility guidance) */}
-                <fieldset className="space-y-2">
-                  <legend className="text-sm font-semibold text-[#123C32]">
-                    Donor Type <span aria-hidden="true">*</span>
-                  </legend>
-                  <div className="grid grid-cols-2 gap-3">
-                    {(["Individual", "Organisation"] as const).map((type) => (
+                {/* STEP 1: AMOUNT & PURPOSE */}
+                {step === 1 && (
+                  <div className="space-y-6">
+                    <div>
+                      <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#087D58]">
+                        Step 1 of 3
+                      </span>
+                      <h2
+                        ref={stepHeadingRef}
+                        tabIndex={-1}
+                        className="font-display font-bold text-2xl sm:text-3xl text-[#123C32] mt-1 outline-none"
+                      >
+                        Select Amount &amp; Charitable Purpose
+                      </h2>
+                    </div>
+
+                    <fieldset className="space-y-3">
+                      <legend className="text-sm font-semibold text-[#123C32]">
+                        Suggested Contribution Values (Not Mandatory Minimums)
+                      </legend>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        {SUGGESTED_DONATION_AMOUNTS.map((amt) => {
+                          const active = selectedPreset === amt;
+                          return (
+                            <button
+                              key={amt}
+                              type="button"
+                              onClick={() => handlePresetSelect(amt)}
+                              aria-pressed={active}
+                              className={`min-h-[50px] px-4 py-2.5 rounded-xl text-sm font-bold transition-all ${
+                                active
+                                  ? "bg-[#123C32] text-white shadow-md ring-2 ring-[#C6A052]/50"
+                                  : "bg-white text-[#123C32] border border-[#123C32]/15 hover:bg-[#EAF0E9]"
+                              }`}
+                            >
+                              ₹{amt.toLocaleString("en-IN")}
+                            </button>
+                          );
+                        })}
+                        <button
+                          type="button"
+                          onClick={() => setSelectedPreset("custom")}
+                          aria-pressed={selectedPreset === "custom"}
+                          className={`min-h-[50px] px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
+                            selectedPreset === "custom"
+                              ? "bg-[#123C32] text-white shadow-md ring-2 ring-[#C6A052]/50"
+                              : "bg-white text-[#087D58] border border-[#087D58]/30 hover:bg-[#EAF0E9]"
+                          }`}
+                        >
+                          Custom Amount
+                        </button>
+                      </div>
+                    </fieldset>
+
+                    <div>
                       <label
-                        key={type}
-                        className={`flex items-center gap-3 min-h-[48px] px-4 py-2.5 rounded-lg border cursor-pointer transition-colors ${
-                          donorType === type
-                            ? "bg-white border-[#087D58] ring-2 ring-[#087D58]/20 font-semibold text-[#123C32]"
-                            : "bg-white/70 border-[#cbd3cf] text-[#252B29]"
-                        }`}
+                        htmlFor="custom-donation-amount"
+                        className="block text-sm font-semibold text-[#123C32] mb-1.5"
                       >
-                        <input
-                          type="radio"
-                          name="donorType"
-                          value={type}
-                          checked={donorType === type}
-                          onChange={() => setDonorType(type)}
-                          className="accent-[#087D58] w-4 h-4"
-                        />
-                        <span className="text-sm">{type}</span>
+                        Contribution Amount (INR) <span aria-hidden="true">*</span>
                       </label>
-                    ))}
-                  </div>
-                </fieldset>
+                      <input
+                        id="custom-donation-amount"
+                        type="text"
+                        inputMode="decimal"
+                        enterKeyHint="next"
+                        value={customAmount}
+                        onChange={(e) => handleCustomAmountChange(e.target.value)}
+                        placeholder="Enter any voluntary amount"
+                        className="field-control font-bold text-lg text-[#123C32]"
+                      />
+                    </div>
 
-                {/* Donation Purpose Select */}
-                <div>
-                  <label htmlFor="donation-purpose" className="block text-sm font-semibold text-[#123C32] mb-1.5">
-                    Donation Purpose <span aria-hidden="true">*</span>
-                  </label>
-                  <select
-                    id="donation-purpose"
-                    name="purpose"
-                    value={selectedPurpose}
-                    onChange={(e) => setSelectedPurpose(e.target.value)}
-                    required
-                    className="field-control"
-                  >
-                    {DONATION_CATEGORIES.map((cat) => (
-                      <option key={cat.id} value={cat.title}>
-                        {cat.title}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* Personal / Organisation Identification */}
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div className="sm:col-span-2">
-                    <label htmlFor="donor-full-name" className="block text-sm font-semibold text-[#123C32] mb-1.5">
-                      {donorType === "Organisation" ? "Organisation / Contact Full Name" : "Full Name"}{" "}
-                      <span aria-hidden="true">*</span>
-                    </label>
-                    <input
-                      id="donor-full-name"
-                      name="fullName"
-                      type="text"
-                      required
-                      autoComplete="name"
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      className="field-control"
-                      placeholder="Enter full name"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="donor-mobile" className="block text-sm font-semibold text-[#123C32] mb-1.5">
-                      Mobile Number <span aria-hidden="true">*</span>
-                    </label>
-                    <input
-                      id="donor-mobile"
-                      name="mobile"
-                      type="tel"
-                      required
-                      autoComplete="tel"
-                      inputMode="tel"
-                      value={mobile}
-                      onChange={(e) => setMobile(e.target.value)}
-                      className="field-control"
-                      placeholder="+91 98765 43210"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="donor-email" className="block text-sm font-semibold text-[#123C32] mb-1.5">
-                      Email Address <span aria-hidden="true">*</span>
-                    </label>
-                    <input
-                      id="donor-email"
-                      name="email"
-                      type="email"
-                      required
-                      autoComplete="email"
-                      autoCapitalize="none"
-                      spellCheck={false}
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="field-control"
-                      placeholder="name@example.com"
-                    />
-                  </div>
-                </div>
-
-                {/* Location Fields */}
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div>
-                    <label htmlFor="donor-country" className="block text-sm font-semibold text-[#123C32] mb-1.5">
-                      Country <span aria-hidden="true">*</span>
-                    </label>
-                    <input
-                      id="donor-country"
-                      name="country"
-                      type="text"
-                      required
-                      autoComplete="country-name"
-                      value={country}
-                      onChange={(e) => setCountry(e.target.value)}
-                      className="field-control"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="donor-state" className="block text-sm font-semibold text-[#123C32] mb-1.5">
-                      State <span aria-hidden="true">*</span>
-                    </label>
-                    <input
-                      id="donor-state"
-                      name="state"
-                      type="text"
-                      required
-                      autoComplete="address-level1"
-                      value={stateName}
-                      onChange={(e) => setStateName(e.target.value)}
-                      className="field-control"
-                      placeholder="e.g., Tamil Nadu"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="donor-city" className="block text-sm font-semibold text-[#123C32] mb-1.5">
-                      City <span aria-hidden="true">*</span>
-                    </label>
-                    <input
-                      id="donor-city"
-                      name="city"
-                      type="text"
-                      required
-                      autoComplete="address-level2"
-                      value={city}
-                      onChange={(e) => setCity(e.target.value)}
-                      className="field-control"
-                      placeholder="e.g., Chennai"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="donor-postal" className="block text-sm font-semibold text-[#123C32] mb-1.5">
-                      Postal Code <span className="text-xs font-normal text-[#252B29]/60">(Optional)</span>
-                    </label>
-                    <input
-                      id="donor-postal"
-                      name="postalCode"
-                      type="text"
-                      autoComplete="postal-code"
-                      inputMode="numeric"
-                      value={postalCode}
-                      onChange={(e) => setPostalCode(e.target.value)}
-                      className="field-control"
-                      placeholder="600001"
-                    />
-                  </div>
-                </div>
-
-                {/* Optional Documentation Fields */}
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div>
-                    <label htmlFor="donor-pan" className="block text-sm font-semibold text-[#123C32] mb-1.5">
-                      PAN{" "}
-                      <span className="text-xs font-normal text-[#252B29]/60">
-                        (Only if needed for applicable records)
-                      </span>
-                    </label>
-                    <input
-                      id="donor-pan"
-                      name="pan"
-                      type="text"
-                      maxLength={10}
-                      pattern="^$|^[A-Za-z]{5}[0-9]{4}[A-Za-z]{1}$"
-                      value={pan}
-                      onChange={(e) => setPan(e.target.value.toUpperCase())}
-                      className="field-control uppercase font-mono"
-                      placeholder="ABCDE1234F"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="donor-address" className="block text-sm font-semibold text-[#123C32] mb-1.5">
-                      Address{" "}
-                      <span className="text-xs font-normal text-[#252B29]/60">
-                        (Optional / where required)
-                      </span>
-                    </label>
-                    <input
-                      id="donor-address"
-                      name="address"
-                      type="text"
-                      autoComplete="street-address"
-                      value={address}
-                      onChange={(e) => setAddress(e.target.value)}
-                      className="field-control"
-                      placeholder="Street / Locality"
-                    />
-                  </div>
-                </div>
-
-                {/* Preferences & Consents */}
-                <div className="space-y-3 pt-2 border-t border-[#123C32]/10">
-                  <div className="flex items-start gap-3">
-                    <input
-                      id="donor-anonymous"
-                      type="checkbox"
-                      checked={isAnonymous}
-                      onChange={(e) => setIsAnonymous(e.target.checked)}
-                      className="mt-1 w-5 h-5 accent-[#087D58] shrink-0"
-                    />
-                    <label htmlFor="donor-anonymous" className="text-sm text-[#252B29]/85 leading-relaxed cursor-pointer">
-                      Keep my contribution anonymous in any public acknowledgements (subject to
-                      mandatory accounting and legal recordkeeping requirements).
-                    </label>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <input
-                      id="donor-privacy-consent"
-                      type="checkbox"
-                      required
-                      checked={privacyConsent}
-                      onChange={(e) => setPrivacyConsent(e.target.checked)}
-                      className="mt-1 w-5 h-5 accent-[#087D58] shrink-0"
-                    />
-                    <label htmlFor="donor-privacy-consent" className="text-sm text-[#252B29]/90 leading-relaxed cursor-pointer">
-                      I confirm that this contribution is strictly voluntary and agree to the{" "}
-                      <Link href="/policies#privacy-policy" className="underline font-semibold text-[#123C32]">
-                        Privacy Policy
-                      </Link>
-                      ,{" "}
-                      <Link href="/policies#donation-policy" className="underline font-semibold text-[#123C32]">
-                        Donation Policy
-                      </Link>
-                      , and{" "}
-                      <Link
-                        href="/policies#refund-and-cancellation"
-                        className="underline font-semibold text-[#123C32]"
+                    <div>
+                      <label
+                        htmlFor="donation-purpose"
+                        className="block text-sm font-semibold text-[#123C32] mb-1.5"
                       >
-                        Refund Policy
-                      </Link>
-                      . <span aria-hidden="true">*</span>
-                    </label>
+                        Donation Purpose <span aria-hidden="true">*</span>
+                      </label>
+                      <select
+                        id="donation-purpose"
+                        name="purpose"
+                        value={selectedPurpose}
+                        onChange={(e) => setSelectedPurpose(e.target.value)}
+                        className="field-control"
+                      >
+                        {DONATION_CATEGORIES.map((cat) => (
+                          <option key={cat.id} value={cat.title}>
+                            {cat.title}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="pt-2">
+                      <button
+                        type="button"
+                        onClick={() => goToStep(2)}
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[52px] px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs sm:text-sm uppercase tracking-wider hover:opacity-95 transition-opacity shadow-md"
+                      >
+                        <span>Continue to Donor Particulars</span>
+                        <ArrowRight className="w-4 h-4 text-[#E9D8AE]" aria-hidden="true" />
+                      </button>
+                    </div>
                   </div>
+                )}
 
-                  <div className="flex items-start gap-3">
-                    <input
-                      id="donor-comms-consent"
-                      type="checkbox"
-                      checked={commsConsent}
-                      onChange={(e) => setCommsConsent(e.target.checked)}
-                      className="mt-1 w-5 h-5 accent-[#087D58] shrink-0"
-                    />
-                    <label htmlFor="donor-comms-consent" className="text-sm text-[#252B29]/80 leading-relaxed cursor-pointer">
-                      I consent to receive necessary donation receipt confirmations and related
-                      organisational updates.
-                    </label>
+                {/* STEP 2: DONOR PARTICULARS */}
+                {step === 2 && (
+                  <div className="space-y-6">
+                    <div>
+                      <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#087D58]">
+                        Step 2 of 3
+                      </span>
+                      <h2
+                        ref={stepHeadingRef}
+                        tabIndex={-1}
+                        className="font-display font-bold text-2xl sm:text-3xl text-[#123C32] mt-1 outline-none"
+                      >
+                        Donor Particulars
+                      </h2>
+                      <p className="text-xs sm:text-sm text-[#252B29]/75 mt-1">
+                        We respect your privacy. Contact details are used strictly for payment
+                        verification and your official Donation Receipt.
+                      </p>
+                    </div>
+
+                    <fieldset className="space-y-2">
+                      <legend className="text-sm font-semibold text-[#123C32]">
+                        Donor Type <span aria-hidden="true">*</span>
+                      </legend>
+                      <div className="grid grid-cols-2 gap-3">
+                        {(["Individual", "Organisation"] as const).map((type) => (
+                          <label
+                            key={type}
+                            className={`flex items-center gap-3 min-h-[48px] px-4 py-2.5 rounded-xl border cursor-pointer transition-colors ${
+                              donorType === type
+                                ? "bg-white border-[#087D58] ring-2 ring-[#087D58]/20 font-semibold text-[#123C32]"
+                                : "bg-white/70 border-[#cbd3cf] text-[#252B29]"
+                            }`}
+                          >
+                            <input
+                              type="radio"
+                              name="donorType"
+                              value={type}
+                              checked={donorType === type}
+                              onChange={() => setDonorType(type)}
+                              className="accent-[#087D58] w-4 h-4"
+                            />
+                            <span className="text-sm">{type}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
+
+                    <div className="grid sm:grid-cols-2 gap-5">
+                      <div className="sm:col-span-2">
+                        <label
+                          htmlFor="donor-full-name"
+                          className="block text-sm font-semibold text-[#123C32] mb-1.5"
+                        >
+                          {donorType === "Organisation"
+                            ? "Organisation / Contact Full Name"
+                            : "Full Name"}{" "}
+                          <span aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          id="donor-full-name"
+                          name="fullName"
+                          type="text"
+                          required
+                          autoComplete="name"
+                          aria-invalid={Boolean(fieldErrors.fullName)}
+                          value={fullName}
+                          onChange={(e) => {
+                            setFullName(e.target.value);
+                            clearFieldError("fullName");
+                          }}
+                          className="field-control"
+                          placeholder="Enter full name"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="donor-mobile"
+                          className="block text-sm font-semibold text-[#123C32] mb-1.5"
+                        >
+                          Mobile Number <span aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          id="donor-mobile"
+                          name="mobile"
+                          type="tel"
+                          required
+                          autoComplete="tel"
+                          inputMode="tel"
+                          aria-invalid={Boolean(fieldErrors.mobile)}
+                          value={mobile}
+                          onChange={(e) => {
+                            setMobile(e.target.value);
+                            clearFieldError("mobile");
+                          }}
+                          className="field-control"
+                          placeholder="+91 98765 43210"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="donor-email"
+                          className="block text-sm font-semibold text-[#123C32] mb-1.5"
+                        >
+                          Email Address <span aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          id="donor-email"
+                          name="email"
+                          type="email"
+                          required
+                          autoComplete="email"
+                          autoCapitalize="none"
+                          spellCheck={false}
+                          aria-invalid={Boolean(fieldErrors.email)}
+                          value={email}
+                          onChange={(e) => {
+                            setEmail(e.target.value);
+                            clearFieldError("email");
+                          }}
+                          className="field-control"
+                          placeholder="name@example.com"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="donor-country"
+                          className="block text-sm font-semibold text-[#123C32] mb-1.5"
+                        >
+                          Country <span aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          id="donor-country"
+                          name="country"
+                          type="text"
+                          required
+                          autoComplete="country-name"
+                          value={country}
+                          onChange={(e) => {
+                            setCountry(e.target.value);
+                            clearFieldError("country");
+                          }}
+                          className="field-control"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="donor-state"
+                          className="block text-sm font-semibold text-[#123C32] mb-1.5"
+                        >
+                          State <span aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          id="donor-state"
+                          name="state"
+                          type="text"
+                          required
+                          autoComplete="address-level1"
+                          value={stateName}
+                          onChange={(e) => {
+                            setStateName(e.target.value);
+                            clearFieldError("stateName");
+                          }}
+                          className="field-control"
+                          placeholder="e.g., Tamil Nadu"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="donor-city"
+                          className="block text-sm font-semibold text-[#123C32] mb-1.5"
+                        >
+                          City <span aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          id="donor-city"
+                          name="city"
+                          type="text"
+                          required
+                          autoComplete="address-level2"
+                          value={city}
+                          onChange={(e) => {
+                            setCity(e.target.value);
+                            clearFieldError("city");
+                          }}
+                          className="field-control"
+                          placeholder="e.g., Chennai"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="donor-postal"
+                          className="block text-sm font-semibold text-[#123C32] mb-1.5"
+                        >
+                          Postal Code{" "}
+                          <span className="text-xs font-normal text-[#252B29]/60">(Optional)</span>
+                        </label>
+                        <input
+                          id="donor-postal"
+                          name="postalCode"
+                          type="text"
+                          autoComplete="postal-code"
+                          inputMode="numeric"
+                          value={postalCode}
+                          onChange={(e) => setPostalCode(e.target.value)}
+                          className="field-control"
+                          placeholder="600001"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="donor-pan"
+                          className="block text-sm font-semibold text-[#123C32] mb-1.5"
+                        >
+                          PAN{" "}
+                          <span className="text-xs font-normal text-[#252B29]/60">(Optional)</span>
+                        </label>
+                        <input
+                          id="donor-pan"
+                          name="pan"
+                          type="text"
+                          maxLength={10}
+                          value={pan}
+                          onChange={(e) => {
+                            setPan(e.target.value.toUpperCase());
+                            clearFieldError("pan");
+                          }}
+                          className="field-control uppercase font-mono"
+                          placeholder="ABCDE1234F"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="donor-address"
+                          className="block text-sm font-semibold text-[#123C32] mb-1.5"
+                        >
+                          Address{" "}
+                          <span className="text-xs font-normal text-[#252B29]/60">(Optional)</span>
+                        </label>
+                        <input
+                          id="donor-address"
+                          name="address"
+                          type="text"
+                          autoComplete="street-address"
+                          value={address}
+                          onChange={(e) => setAddress(e.target.value)}
+                          className="field-control"
+                          placeholder="Street / Locality"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-3 pt-2 border-t border-[#123C32]/10">
+                      <div className="flex items-start gap-3">
+                        <input
+                          id="donor-anonymous"
+                          type="checkbox"
+                          checked={isAnonymous}
+                          onChange={(e) => setIsAnonymous(e.target.checked)}
+                          className="mt-1 w-5 h-5 accent-[#087D58] shrink-0"
+                        />
+                        <label
+                          htmlFor="donor-anonymous"
+                          className="text-sm text-[#252B29]/85 leading-relaxed cursor-pointer"
+                        >
+                          Keep my contribution anonymous in any public acknowledgements (subject to
+                          mandatory accounting and legal recordkeeping).
+                        </label>
+                      </div>
+
+                      <div className="flex items-start gap-3">
+                        <input
+                          id="donor-privacy-consent"
+                          type="checkbox"
+                          required
+                          checked={privacyConsent}
+                          onChange={(e) => {
+                            setPrivacyConsent(e.target.checked);
+                            clearFieldError("privacyConsent");
+                          }}
+                          className="mt-1 w-5 h-5 accent-[#087D58] shrink-0"
+                        />
+                        <label
+                          htmlFor="donor-privacy-consent"
+                          className="text-sm text-[#252B29]/90 leading-relaxed cursor-pointer"
+                        >
+                          I confirm that this contribution is strictly voluntary and agree to the{" "}
+                          <Link
+                            href="/policies#privacy-policy"
+                            className="underline font-semibold text-[#123C32]"
+                          >
+                            Privacy Policy
+                          </Link>
+                          ,{" "}
+                          <Link
+                            href="/policies#donation-policy"
+                            className="underline font-semibold text-[#123C32]"
+                          >
+                            Donation Policy
+                          </Link>
+                          , and{" "}
+                          <Link
+                            href="/policies#refund-and-cancellation"
+                            className="underline font-semibold text-[#123C32]"
+                          >
+                            Refund Policy
+                          </Link>
+                          . <span aria-hidden="true">*</span>
+                        </label>
+                      </div>
+
+                      <div className="flex items-start gap-3">
+                        <input
+                          id="donor-comms-consent"
+                          type="checkbox"
+                          checked={commsConsent}
+                          onChange={(e) => setCommsConsent(e.target.checked)}
+                          className="mt-1 w-5 h-5 accent-[#087D58] shrink-0"
+                        />
+                        <label
+                          htmlFor="donor-comms-consent"
+                          className="text-sm text-[#252B29]/80 leading-relaxed cursor-pointer"
+                        >
+                          I consent to receive necessary donation receipt confirmations and
+                          organisational updates.
+                        </label>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                      <button
+                        type="button"
+                        onClick={() => goToStep(1)}
+                        className="inline-flex items-center justify-center gap-2 min-h-[50px] px-6 py-3 rounded-xl bg-white border border-[#123C32]/20 text-[#123C32] font-bold text-xs uppercase tracking-wider hover:bg-[#EAF0E9]"
+                      >
+                        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                        <span>Back to Amount</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => goToStep(3)}
+                        className="flex-1 inline-flex items-center justify-center gap-2.5 min-h-[50px] px-8 py-3 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs sm:text-sm uppercase tracking-wider hover:opacity-95 shadow-md"
+                      >
+                        <span>Review &amp; Proceed to Payment</span>
+                        <ArrowRight className="w-4 h-4 text-[#E9D8AE]" aria-hidden="true" />
+                      </button>
+                    </div>
                   </div>
-                </div>
+                )}
 
-                {/* Compliance Notice */}
-                <div className="p-4 rounded-xl bg-white border border-[#C6A052]/40 text-xs text-[#252B29]/80 leading-relaxed">
-                  <strong>Important Disclosure:</strong> Voluntary contributions support the
-                  charitable objectives of Scavex Uplift India Foundation. After successful server-side
-                  verification, an official <strong>Donation Receipt</strong> (not a GST tax
-                  invoice) is issued. Tax exemptions (80G/12AB) and FCRA eligibility are not claimed
-                  unless separately notified with verified statutory approval.
-                </div>
+                {/* STEP 3: REVIEW & RAZORPAY CHECKOUT */}
+                {step === 3 && (
+                  <div className="space-y-6">
+                    <div>
+                      <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#087D58]">
+                        Step 3 of 3
+                      </span>
+                      <h2
+                        ref={stepHeadingRef}
+                        tabIndex={-1}
+                        className="font-display font-bold text-2xl sm:text-3xl text-[#123C32] mt-1 outline-none"
+                      >
+                        Review &amp; Complete Contribution
+                      </h2>
+                    </div>
 
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="w-full inline-flex items-center justify-center gap-2.5 min-h-[54px] px-8 py-4 rounded-lg bg-[#123C32] text-white font-bold text-sm tracking-[0.08em] uppercase hover:bg-[#087D58] disabled:opacity-60 transition-colors shadow-md"
-                >
-                  <HeartHandshake className="w-5 h-5 text-[#C6A052]" aria-hidden="true" />
-                  <span>
-                    {submitting
-                      ? "Initiating Secure Payment..."
-                      : `PROCEED TO PAYMENT — ₹${
-                          activeAmountInr > 0 ? activeAmountInr.toLocaleString("en-IN") : "0"
-                        }`}
-                  </span>
-                </button>
+                    <dl className="grid sm:grid-cols-2 gap-4 p-5 rounded-2xl bg-white border border-[#123C32]/12 text-sm">
+                      <div>
+                        <dt className="text-xs font-bold uppercase text-[#252B29]/60">
+                          Contribution Amount
+                        </dt>
+                        <dd className="font-display font-bold text-xl text-[#087D58] mt-0.5">
+                          ₹{activeAmountInr.toLocaleString("en-IN")} (INR)
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs font-bold uppercase text-[#252B29]/60">Purpose</dt>
+                        <dd className="font-semibold text-[#123C32] mt-0.5">{selectedPurpose}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs font-bold uppercase text-[#252B29]/60">
+                          Donor ({donorType})
+                        </dt>
+                        <dd className="font-semibold text-[#123C32] mt-0.5">
+                          {fullName} {isAnonymous ? "(Anonymous Public Display)" : ""}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs font-bold uppercase text-[#252B29]/60">Contact</dt>
+                        <dd className="text-[#252B29] mt-0.5">
+                          {email} • {mobile}
+                        </dd>
+                      </div>
+                      <div className="sm:col-span-2">
+                        <dt className="text-xs font-bold uppercase text-[#252B29]/60">Location</dt>
+                        <dd className="text-[#252B29] mt-0.5">
+                          {[city, stateName, country, postalCode].filter(Boolean).join(", ")}
+                        </dd>
+                      </div>
+                    </dl>
+
+                    <div className="p-4 rounded-xl bg-white border border-[#C6A052]/40 text-xs text-[#252B29]/80 leading-relaxed">
+                      <strong>Important Disclosure:</strong> Voluntary contributions support the
+                      charitable objectives of Scavex Uplift India Foundation. After successful
+                      server-side verification, an official <strong>Donation Receipt</strong> (not a
+                      GST tax invoice) is issued. Tax exemptions (80G/12AB) and FCRA eligibility are
+                      not claimed unless separately notified with verified statutory approval.
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row gap-3">
+                      <button
+                        type="button"
+                        onClick={() => goToStep(2)}
+                        className="inline-flex items-center justify-center gap-2 min-h-[54px] px-6 py-3.5 rounded-xl bg-white border border-[#123C32]/20 text-[#123C32] font-bold text-xs uppercase tracking-wider hover:bg-[#EAF0E9]"
+                      >
+                        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                        <span>Edit Details</span>
+                      </button>
+
+                      <button
+                        type="submit"
+                        disabled={submitting}
+                        className="flex-1 inline-flex items-center justify-center gap-2.5 min-h-[54px] px-8 py-4 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-sm tracking-[0.08em] uppercase hover:opacity-95 disabled:opacity-60 transition-opacity shadow-md"
+                      >
+                        <HeartHandshake className="w-5 h-5 text-[#E9D8AE]" aria-hidden="true" />
+                        <span>
+                          {submitting
+                            ? "Initiating Secure Payment..."
+                            : `PROCEED TO PAYMENT — ₹${activeAmountInr.toLocaleString("en-IN")}`}
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                )}
               </form>
             </div>
           </div>

@@ -2,6 +2,7 @@ import React from "react";
 import { REPRESENTATIVE_GALLERY_ITEMS } from "@/data/foundation";
 import { GalleryExperience } from "@/components/GalleryExperience";
 import { SectionHeadingBox } from "@/components/MotionPrimitives";
+import { Breadcrumbs } from "@/components/NavigationChrome";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -15,7 +16,13 @@ export default function GalleryPage() {
   return (
     <div className="bg-white text-[#252B29]">
       <section className="pt-32 pb-12 sm:pt-36 light-mesh-hero border-b border-[#123C32]/10">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Gallery", href: "/gallery" },
+            ]}
+          />
           <SectionHeadingBox
             eyebrow="Visual Archive & Focus Areas"
             title="Foundation Gallery"

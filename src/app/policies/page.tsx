@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { LEGAL_POLICIES } from "@/data/foundation";
 import { SectionHeadingBox } from "@/components/MotionPrimitives";
+import { Breadcrumbs } from "@/components/NavigationChrome";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -15,6 +16,12 @@ export default function PoliciesPage() {
   return (
     <div className="bg-white text-[#252B29] pt-28 sm:pt-36 pb-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <Breadcrumbs
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Policies & Disclosures", href: "/policies" },
+          ]}
+        />
         <SectionHeadingBox
           eyebrow="Governance & Legal Compliance"
           title="Policies & Transparency Disclosures"

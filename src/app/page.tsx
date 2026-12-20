@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   Compass,
   FileCheck2,
+  HeartHandshake,
   Scale,
   ShieldCheck,
   Users,
@@ -28,6 +29,7 @@ import {
 import {
   CharterScopeChart,
   DonorFundingShowcase,
+  NationalFrameworkDiagram,
   PillarSynergyDiagram,
 } from "@/components/InstitutionalCharts";
 import { buildPageMetadata } from "@/lib/seo";
@@ -43,7 +45,7 @@ export default function HomePage() {
   return (
     <div className="bg-white text-[#252B29]">
       {/* =====================================================================
-          SECTION 01 — LUMINOUS LIGHT HERO + HIGHLIGHTED SCAVEX LOGO + VISUAL COLLAGE
+          SECTION 01 — INTERNATIONAL EDITORIAL LIGHT HERO + LOGO SHOWCASE + AUDIENCE GATEWAY
       ===================================================================== */}
       <section className="relative pt-28 pb-16 sm:pt-36 sm:pb-24 light-mesh-hero overflow-hidden border-b border-[#123C32]/10">
         <div
@@ -52,7 +54,7 @@ export default function HomePage() {
         />
 
         <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Highlighted Opening Logo Showcase Pedestal */}
+          {/* Official SCAVEX Logo Pedestal */}
           <div className="mb-10 sm:mb-12">
             <LogoHighlightBeacon>
               <div className="rounded-3xl bg-white/95 backdrop-blur-md border border-[#C6A052]/45 p-5 sm:p-7 logo-halo-pulse">
@@ -96,7 +98,7 @@ export default function HomePage() {
             </LogoHighlightBeacon>
           </div>
 
-          {/* Main Hero Split: Highlighted Headline Box + Multi-Photo Documentary Collage */}
+          {/* Asymmetric Editorial Hero Split */}
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <HeroEntrance delay={0.08}>
@@ -135,25 +137,47 @@ export default function HomePage() {
                     href="/funds-and-donations"
                     className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs sm:text-sm tracking-[0.08em] uppercase hover:opacity-95 transition-opacity shadow-md"
                   >
-                    <span>SUPPORT OUR FOUNDATION</span>
+                    <span>SUPPORT OUR MISSION</span>
                     <ArrowRight className="w-4 h-4 text-[#E9D8AE]" aria-hidden="true" />
                   </Link>
                   <Link
                     href="/about"
                     className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 py-3.5 rounded-xl bg-white border-2 border-[#C6A052] text-[#123C32] font-bold text-xs sm:text-sm tracking-[0.08em] uppercase hover:bg-[#FAF6EC] transition-colors shadow-sm"
                   >
-                    <span>EXPLORE OUR MISSION</span>
+                    <span>EXPLORE OUR MANDATE</span>
                     <ArrowUpRight className="w-4 h-4 text-[#087D58]" aria-hidden="true" />
                   </Link>
                 </div>
               </HeroEntrance>
+
+              {/* Audience-First Gateway Shortcuts (Inspired by Tier-One International Foundations) */}
+              <HeroEntrance delay={0.3}>
+                <div className="grid grid-cols-3 gap-2.5 pt-2">
+                  {[
+                    { title: "For Donors", sub: "Razorpay + PDF Receipt", href: "/funds-and-donations" },
+                    { title: "For Volunteers", sub: "6 Participation Paths", href: "/join-with-us" },
+                    { title: "Service Charter", sub: "10 Categories • 79 Areas", href: "/charity-services" },
+                  ].map((gw) => (
+                    <Link
+                      key={gw.title}
+                      href={gw.href}
+                      className="p-3 rounded-xl bg-white/85 border border-[#123C32]/12 hover:border-[#087D58] transition-all group"
+                    >
+                      <p className="font-display font-bold text-xs text-[#123C32] group-hover:text-[#087D58]">
+                        {gw.title} &rarr;
+                      </p>
+                      <p className="text-[11px] text-[#252B29]/70 mt-0.5">{gw.sub}</p>
+                    </Link>
+                  ))}
+                </div>
+              </HeroEntrance>
             </div>
 
-            {/* Right: Rich Multi-Photo Documentary Collage + Charter Metric Strip */}
+            {/* Right: Multi-Photo Documentary Collage */}
             <HeroEntrance delay={0.18} className="lg:col-span-6">
               <div className="grid grid-cols-12 gap-3.5">
                 <figure className="col-span-12 rounded-3xl overflow-hidden bg-white p-2 border border-[#123C32]/12 shadow-lg">
-                  <div className="relative rounded-2xl overflow-hidden h-[230px] sm:h-[290px]">
+                  <div className="relative rounded-2xl overflow-hidden h-[230px] sm:h-[300px]">
                     <Image
                       src={REPRESENTATIVE_IMAGES.heroCommunity.src}
                       alt={REPRESENTATIVE_IMAGES.heroCommunity.alt}
@@ -185,8 +209,8 @@ export default function HomePage() {
                 <div className="col-span-6 rounded-2xl overflow-hidden bg-white p-1.5 border border-[#123C32]/10 shadow-sm">
                   <div className="relative rounded-xl overflow-hidden h-28 sm:h-36">
                     <Image
-                      src={REPRESENTATIVE_IMAGES.environmentAgriculture.src}
-                      alt={REPRESENTATIVE_IMAGES.environmentAgriculture.alt}
+                      src={REPRESENTATIVE_IMAGES.womenWelfare.src}
+                      alt={REPRESENTATIVE_IMAGES.womenWelfare.alt}
                       fill
                       sizes="(max-width: 1024px) 50vw, 24vw"
                       className="object-cover"
@@ -197,7 +221,7 @@ export default function HomePage() {
             </HeroEntrance>
           </div>
 
-          {/* Factual Charter Architecture Strip (100% Real Mandate Metrics) */}
+          {/* Factual Charter Architecture Strip */}
           <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               { value: "07", label: "Institutional Objective Pillars" },
@@ -222,7 +246,7 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          SECTION 02 — INSTITUTIONAL INTRODUCTION
+          SECTION 02 — EDITORIAL MISSION INTRODUCTION
       ===================================================================== */}
       <section className="py-16 sm:py-24 bg-[#F8F7F2] border-b border-[#123C32]/10">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
@@ -233,7 +257,12 @@ export default function HomePage() {
           />
 
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <InstitutionalReveal className="lg:col-span-6 space-y-5">
+            <InstitutionalReveal className="lg:col-span-7 space-y-5">
+              <p className="font-editorial italic text-2xl sm:text-3xl text-[#123C32] border-l-2 border-[#C6A052] pl-5 leading-snug">
+                Uniting education, ecological stewardship, community welfare, heritage
+                preservation, and sports development under one non-profit mandate.
+              </p>
+
               <div className="space-y-4 text-[#252B29]/90 text-base sm:text-[17px] leading-relaxed">
                 <p>
                   Scavex Uplift India Foundation is established with a broad vision of supporting
@@ -253,37 +282,24 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-4 pt-2">
-                <div className="p-5 rounded-xl bg-white border border-[#123C32]/10 shadow-2xs">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#087D58]">
-                    Non-Profit Mandate
-                  </p>
-                  <p className="text-sm text-[#252B29] mt-1">
-                    Pursuing charitable public welfare without profit-earning motive.
-                  </p>
-                </div>
-                <div className="p-5 rounded-xl bg-white border border-[#123C32]/10 shadow-2xs">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#087D58]">
-                    Holistic Scope
-                  </p>
-                  <p className="text-sm text-[#252B29] mt-1">
-                    Seven integrated pillars spanning education, ecology, culture, and sports.
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-2">
+              <div className="flex flex-wrap gap-4 pt-2">
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-2.5 min-h-[48px] px-6 py-3 rounded-lg bg-[#123C32] text-white font-semibold text-sm hover:bg-[#087D58] transition-colors shadow-sm"
+                  className="inline-flex items-center gap-2.5 min-h-[48px] px-6 py-3 rounded-xl bg-[#123C32] text-white font-semibold text-sm hover:bg-[#087D58] transition-colors shadow-sm"
                 >
                   <span>Explore Institutional Profile</span>
                   <ArrowRight className="w-4 h-4 text-[#E9D8AE]" aria-hidden="true" />
                 </Link>
+                <Link
+                  href="/charity-services"
+                  className="inline-flex items-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-white border border-[#123C32]/20 text-[#123C32] font-semibold text-sm hover:bg-[#EAF0E9] transition-colors"
+                >
+                  <span>Search 79 Objectives</span>
+                </Link>
               </div>
             </InstitutionalReveal>
 
-            <InstitutionalReveal delay={0.1} className="lg:col-span-6">
+            <InstitutionalReveal delay={0.1} className="lg:col-span-5">
               <figure className="rounded-3xl overflow-hidden bg-white p-2.5 border border-[#123C32]/12 shadow-lg">
                 <div className="relative rounded-2xl overflow-hidden h-[280px] sm:h-[380px]">
                   <Image
@@ -291,7 +307,7 @@ export default function HomePage() {
                     alt={REPRESENTATIVE_IMAGES.aboutVision.alt}
                     fill
                     loading="lazy"
-                    sizes="(max-width: 1024px) 100vw, 48vw"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
                     className="object-cover"
                   />
                 </div>
@@ -312,7 +328,7 @@ export default function HomePage() {
           <SectionHeadingBox
             eyebrow="Our Core Objectives"
             title="A Broad Vision for a Better Society"
-            description="Inspect our seven institutional objective pillars below through both interactive visual previews and our architectural synergy wheel."
+            description="Inspect our seven institutional objective pillars through interactive visual previews and our architectural synergy wheel."
             accent="gold"
           />
 
@@ -325,21 +341,25 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          SECTION 04 — VISUAL CHARITABLE FOCUS + INTERACTIVE SCOPE GRAPH
+          SECTION 04 — VISUAL CHARITABLE FOCUS + DATA VISUALISATIONS
       ===================================================================== */}
       <section className="py-16 sm:py-24 light-sage-wash border-y border-[#123C32]/10">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <SectionHeadingBox
-            eyebrow="Our Charitable Focus & Data Scope"
+            eyebrow="Our Charitable Focus & Mandate Data"
             title="Working Across Multiple Areas of Social Development"
-            description="Explore each development domain below, inspect the visual gallery across all focus areas, and review the distribution of 79 charitable initiatives across our 10 directory categories."
+            description="Explore each development domain, review our non-numeric national framework, inspect our thematic gallery, and analyze the distribution of 79 charitable initiatives across 10 categories."
             align="center"
             accent="forest"
           />
 
           <DevelopmentDomainExplorer />
 
-          {/* 8-Image Thematic Gallery Mosaic (All Photography Immediately Visible) */}
+          <InstitutionalReveal>
+            <NationalFrameworkDiagram />
+          </InstitutionalReveal>
+
+          {/* 8-Image Thematic Gallery Mosaic */}
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
@@ -390,7 +410,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Interactive Mandate Scope Bar Chart */}
+          {/* Interactive Mandate Scope Bar + Ring + Data Table Chart */}
           <InstitutionalReveal>
             <CharterScopeChart />
           </InstitutionalReveal>
@@ -398,7 +418,7 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          SECTION 05 — DONOR FUNDING ACCELERATOR & OFFICIAL RECEIPT PREVIEW
+          SECTION 05 — FUNDRAISING CONVERSION SHOWCASE & RECEIPT PREVIEW
       ===================================================================== */}
       <section className="py-16 sm:py-24 bg-[#F8F7F2] border-b border-[#123C32]/10">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -417,10 +437,10 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          SECTION 06 — NON-PROFIT GOVERNANCE & LUMINOUS FINAL CTA
+          SECTION 06 — GOVERNANCE, INSTITUTIONAL FAQ & FINAL CTA
       ===================================================================== */}
       <section className="py-16 sm:py-24 bg-white">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <SectionHeadingBox
             eyebrow="Governance & Stewardship"
             title="A Mission Focused on Social Benefit"
@@ -475,10 +495,65 @@ export default function HomePage() {
             })}
           </div>
 
+          {/* Native <details> Institutional FAQ Accordion */}
+          <div className="max-w-4xl mx-auto space-y-6">
+            <div className="text-center space-y-2">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#087D58]">
+                Donor &amp; Governance Clarity
+              </span>
+              <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#123C32]">
+                Frequently Asked Questions
+              </h2>
+            </div>
+
+            <div className="institutional-accordion space-y-3">
+              <details>
+                <summary>How are voluntary donations processed and verified?</summary>
+                <div className="px-6 pb-5 text-sm text-[#252B29]/85 leading-relaxed">
+                  All online contributions are validated on our server before creating a Razorpay
+                  order. Once completed, our backend cryptographically verifies the Razorpay payment
+                  signature and confirms captured status with Razorpay before issuing your official
+                  PDF Donation Receipt.
+                </div>
+              </details>
+
+              <details>
+                <summary>Are contributions tied exclusively to a single project or restricted fund?</summary>
+                <div className="px-6 pb-5 text-sm text-[#252B29]/85 leading-relaxed">
+                  Selecting a donation category indicates your preferred area of interest. Unless a
+                  separate restricted-fund agreement is formally executed in writing, voluntary
+                  contributions support the foundation&apos;s wider charitable and non-profit
+                  objectives in accordance with applicable laws.
+                </div>
+              </details>
+
+              <details>
+                <summary>What document do I receive after donating?</summary>
+                <div className="px-6 pb-5 text-sm text-[#252B29]/85 leading-relaxed">
+                  After server-side payment verification, you can immediately download an official
+                  electronic <strong>Donation Receipt</strong> (PDF)—not a GST commercial invoice—with
+                  your unique receipt number, donation reference, Razorpay IDs, and authorised
+                  declaration. Tax exemption claims (such as 80G) are not implied unless separately
+                  notified with verified statutory approvals.
+                </div>
+              </details>
+
+              <details>
+                <summary>How can individuals or organisations participate beyond donating?</summary>
+                <div className="px-6 pb-5 text-sm text-[#252B29]/85 leading-relaxed">
+                  Visit the <Link href="/join-with-us" className="underline font-semibold text-[#087D58]">Join With Us</Link> page
+                  to express interest as a volunteer, education supporter, environmental volunteer,
+                  cricket supporter, professional contributor, or institutional collaborator.
+                </div>
+              </details>
+            </div>
+          </div>
+
           <InstitutionalReveal>
             <div className="rounded-3xl bg-gradient-to-br from-[#F8F7F2] via-white to-[#FAF6EC] border-2 border-[#C6A052]/40 p-8 sm:p-12 lg:p-14 text-center space-y-6 shadow-[0_20px_50px_rgba(18,60,50,0.06)]">
               <span className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#EAF0E9] border border-[#087D58]/20 text-xs font-bold uppercase tracking-[0.2em] text-[#087D58]">
-                Participate &amp; Contribute
+                <HeartHandshake className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Participate &amp; Contribute</span>
               </span>
               <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#123C32] leading-tight">
                 Be a Part of Meaningful Change

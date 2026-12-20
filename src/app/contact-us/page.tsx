@@ -4,6 +4,7 @@ import { Building2, HeartHandshake, Mail, MessageSquareText, Users } from "lucid
 import { SITE_META } from "@/data/foundation";
 import { ContactForm } from "@/components/ContactForm";
 import { SectionHeadingBox } from "@/components/MotionPrimitives";
+import { Breadcrumbs } from "@/components/NavigationChrome";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -18,7 +19,13 @@ export default function ContactUsPage() {
     <div className="bg-white text-[#252B29]">
       {/* Section 01 — Light Contact Introduction */}
       <section className="pt-32 pb-12 sm:pt-36 sm:pb-16 light-mesh-hero border-b border-[#123C32]/10">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Contact Us", href: "/contact-us" },
+            ]}
+          />
           <SectionHeadingBox
             eyebrow="Contact & Enquiries"
             title="Connect With Scavex Uplift India Foundation"

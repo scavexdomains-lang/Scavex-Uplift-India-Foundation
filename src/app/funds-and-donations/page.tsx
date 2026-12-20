@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowDown, ShieldCheck, FileCheck2, Lock } from "lucide-react";
 import { DonationExperience } from "@/components/DonationExperience";
 import { HeroEntrance, SectionHeadingBox } from "@/components/MotionPrimitives";
+import { Breadcrumbs } from "@/components/NavigationChrome";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -22,6 +23,12 @@ export default function FundsAndDonationsPage() {
           className="absolute inset-0 light-institutional-grid opacity-70 pointer-events-none"
         />
         <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Funds and Donations", href: "/funds-and-donations" },
+            ]}
+          />
           <SectionHeadingBox
             eyebrow="Funds & Voluntary Contributions"
             title="Your Contribution Can Support Meaningful Change"

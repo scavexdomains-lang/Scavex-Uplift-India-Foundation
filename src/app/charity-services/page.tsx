@@ -9,6 +9,8 @@ import {
   SectionHeadingBox,
 } from "@/components/MotionPrimitives";
 import { CharterScopeChart } from "@/components/InstitutionalCharts";
+import { CharityServicesSearch } from "@/components/CharityServicesSearch";
+import { Breadcrumbs } from "@/components/NavigationChrome";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -28,6 +30,12 @@ export default function CharityServicesPage() {
           className="absolute inset-0 light-institutional-grid opacity-70 pointer-events-none"
         />
         <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Charity Services", href: "/charity-services" },
+            ]}
+          />
           <SectionHeadingBox
             eyebrow="Institutional Service Directory"
             title="Charity Services & Development Objectives"
@@ -35,6 +43,8 @@ export default function CharityServicesPage() {
             headingTag="h1"
             accent="emerald"
           />
+
+          <CharityServicesSearch />
 
           {/* Quick Category Anchor Strip */}
           <HeroEntrance delay={0.18}>
