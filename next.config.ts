@@ -5,19 +5,6 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [],
   },
-  async rewrites() {
-    return [
-      { source: "/", destination: "/index.html" },
-      { source: "/about", destination: "/about.html" },
-      { source: "/charity-services", destination: "/charity-services.html" },
-      { source: "/funds-and-donations", destination: "/funds-and-donations.html" },
-      { source: "/join-with-us", destination: "/join-with-us.html" },
-      { source: "/gallery", destination: "/gallery.html" },
-      { source: "/contact-us", destination: "/contact-us.html" },
-      { source: "/policies", destination: "/policies.html" },
-      { source: "/admin", destination: "/admin.html" },
-    ];
-  },
   async headers() {
     return [
       {
