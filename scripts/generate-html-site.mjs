@@ -236,6 +236,15 @@ function footerHtml() {
   </footer>`;
 }
 
+function writePageFiles(slug, html) {
+  fs.writeFileSync(path.join(OUT_DIR, `${slug}.html`), html, "utf8");
+  if (slug !== "index") {
+    const dir = path.join(OUT_DIR, slug);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "index.html"), html, "utf8");
+  }
+}
+
 function wrapPage({ title, description, pathUrl, activeNav, bodyHtml, scripts = [], noIndex = false, includeChrome = true }) {
   const fullTitle = pathUrl === "/" ? `${SITE_META.name} | ${SITE_META.tagline}` : `${title} | ${SITE_META.name}`;
   const canonical = `${SITE_META.url}${pathUrl === "/" ? "" : pathUrl}`;
@@ -994,9 +1003,7 @@ const homeBody = `
   </div>
 </section>`;
 
-fs.writeFileSync(
-  path.join(OUT_DIR, "index.html"),
-  wrapPage({
+writePageFiles("index", wrapPage({
     title: "Home",
     description: "Scavex Uplift India Foundation — Igniting India Infinitely. Advancing education, civic empowerment, sustainability, agriculture, healthcare awareness, cultural preservation, and sports development.",
     pathUrl: "/",
@@ -1154,9 +1161,7 @@ const aboutBody = `
   </div>
 </section>`;
 
-fs.writeFileSync(
-  path.join(OUT_DIR, "about.html"),
-  wrapPage({
+writePageFiles("about", wrapPage({
     title: "About",
     description: "Institutional profile, vision, mission, non-profit philosophy, and seven core organisational pillars of Scavex Uplift India Foundation.",
     pathUrl: "/about",
@@ -1272,9 +1277,7 @@ ${catSections}
   </div>
 </section>`;
 
-fs.writeFileSync(
-  path.join(OUT_DIR, "charity-services.html"),
-  wrapPage({
+writePageFiles("charity-services", wrapPage({
     title: "Charity Services",
     description: "Comprehensive directory of all eleven charitable service categories and objectives of Scavex Uplift India Foundation.",
     pathUrl: "/charity-services",
@@ -1468,9 +1471,7 @@ const donationsBody = `
   </div>
 </section>`;
 
-fs.writeFileSync(
-  path.join(OUT_DIR, "funds-and-donations.html"),
-  wrapPage({
+writePageFiles("funds-and-donations", wrapPage({
     title: "Funds and Donations",
     description: "Support Scavex Uplift India Foundation through secure Razorpay voluntary contributions with official PDF donation receipts.",
     pathUrl: "/funds-and-donations",
@@ -1554,9 +1555,7 @@ const joinBody = `
   </div>
 </section>`;
 
-fs.writeFileSync(
-  path.join(OUT_DIR, "join-with-us.html"),
-  wrapPage({
+writePageFiles("join-with-us", wrapPage({
     title: "Join With Us",
     description: "Express your interest in volunteering, education support, environmental initiatives, cricket development, or institutional collaboration.",
     pathUrl: "/join-with-us",
@@ -1618,9 +1617,7 @@ const galleryBody = `
   </div>
 </section>`;
 
-fs.writeFileSync(
-  path.join(OUT_DIR, "gallery.html"),
-  wrapPage({
+writePageFiles("gallery", wrapPage({
     title: "Gallery",
     description: "Editorial gallery showcasing foundation media archives and representative thematic visuals across ten development areas.",
     pathUrl: "/gallery",
@@ -1694,9 +1691,7 @@ const contactBody = `
   <div class="max-w-4xl mx-auto px-5 sm:px-6"><div class="rounded-3xl bg-white border border-[#C6A052]/40 p-8 sm:p-12 text-center space-y-5 shadow-md"><h2 class="font-display font-bold text-3xl sm:text-4xl text-[#123C32]">Let's Work Together Towards a Better Tomorrow.</h2><div class="flex flex-col sm:flex-row justify-center gap-4 pt-2"><a href="/funds-and-donations" class="min-h-[48px] px-7 py-3 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs uppercase flex items-center justify-center">Support Our Mission</a><a href="/join-with-us" class="min-h-[48px] px-7 py-3 rounded-xl bg-white border-2 border-[#123C32]/20 text-[#123C32] font-bold text-xs uppercase flex items-center justify-center">Join With Us</a></div></div></div>
 </section>`;
 
-fs.writeFileSync(
-  path.join(OUT_DIR, "contact-us.html"),
-  wrapPage({
+writePageFiles("contact-us", wrapPage({
     title: "Contact Us",
     description: "Connect with Scavex Uplift India Foundation for charitable, volunteer, donation, and institutional enquiries.",
     pathUrl: "/contact-us",
@@ -1721,9 +1716,7 @@ const policiesBody = `
   </div>
 </section>`;
 
-fs.writeFileSync(
-  path.join(OUT_DIR, "policies.html"),
-  wrapPage({
+writePageFiles("policies", wrapPage({
     title: "Policies & Disclosures",
     description: "Privacy Policy, Terms, Donation Policy, Refund Policy, Volunteer Disclaimer, and Financial Transparency Statement.",
     pathUrl: "/policies",
@@ -1825,9 +1818,7 @@ const adminBody = `
   </div>
 </div>`;
 
-fs.writeFileSync(
-  path.join(OUT_DIR, "admin.html"),
-  wrapPage({
+writePageFiles("admin", wrapPage({
     title: "Administrative Portal",
     description: "Internal Administrative Portal for Scavex Uplift India Foundation.",
     pathUrl: "/admin",

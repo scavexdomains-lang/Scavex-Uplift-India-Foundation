@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#123C32" />
+  <title>Administrative Portal | Scavex Uplift India Foundation</title>
+  <meta name="description" content="Internal Administrative Portal for Scavex Uplift India Foundation." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Scavex Uplift India Foundation" />
+  <meta property="og:title" content="Administrative Portal | Scavex Uplift India Foundation" />
+  <meta property="og:description" content="Internal Administrative Portal for Scavex Uplift India Foundation." />
+  <meta property="og:url" content="https://scavexuplift.org/admin" />
+  <meta property="og:image" content="https://scavexuplift.org/images/hero-community.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Michroma&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/site.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"Scavex Uplift India Foundation","url":"https://scavexuplift.org","slogan":"Igniting India Infinitely","areaServed":"IN"}</script>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-[#252B29] antialiased selection:bg-[#123C32] selection:text-white">
+  
+  
+  <main id="main-content" tabindex="-1" class="flex-1 outline-none">
+<div id="admin-login-screen" class="min-h-screen light-mesh-hero flex flex-col justify-center items-center px-4 py-12">
+  <div class="w-full max-w-md rounded-3xl bg-white p-8 sm:p-10 shadow-xl border border-[#C6A052]/40 space-y-6">
+    <div class="flex flex-col items-center text-center space-y-3">
+      <img src="/images/scavex-logo.webp" alt="Scavex Logo" width="1560" height="463" class="h-10 w-auto object-contain" />
+      <span class="font-brand text-[9px] text-[#123C32]">UPLIFT INDIA FOUNDATION</span>
+      <span class="px-3 py-1 rounded-full bg-[#EAF0E9] text-[#087D58] text-xs font-bold uppercase">Internal Administration</span>
+      <h1 class="font-display font-bold text-2xl text-[#123C32]">Authorised Sign In</h1>
+    </div>
+    <form id="admin-login-form" class="space-y-4">
+      <p id="admin-login-error" hidden role="alert" class="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-800"></p>
+      <div><label for="admin-email" class="block text-xs font-bold uppercase text-[#123C32] mb-1.5">Administrator Email</label><input id="admin-email" type="email" required value="admin@scavexuplift.org" autocomplete="username" class="field-control" /></div>
+      <div><label for="admin-password" class="block text-xs font-bold uppercase text-[#123C32] mb-1.5">Password</label><input id="admin-password" type="password" required autocomplete="current-password" class="field-control" /></div>
+      <button type="submit" class="w-full min-h-[48px] rounded-lg bg-[#123C32] text-white font-bold text-xs uppercase hover:bg-[#087D58]">Sign In to Dashboard</button>
+    </form>
+    <div class="pt-3 border-t border-[#123C32]/10 text-center"><a href="/" class="text-xs text-[#087D58] hover:underline font-semibold">&larr; Return to Public Foundation Website</a></div>
+  </div>
+</div>
+
+<div id="admin-dashboard-screen" hidden class="min-h-screen bg-[#F8F7F2] text-[#252B29]">
+  <header class="bg-white text-[#123C32] border-b border-[#123C32]/12 shadow-2xs">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4"><img src="/images/scavex-logo.webp" alt="Scavex Logo" class="h-8 w-auto" /><span class="px-2.5 py-1 rounded-full bg-[#EAF0E9] text-[11px] font-bold uppercase text-[#087D58]">Admin Portal</span></div>
+      <div class="flex items-center gap-4 text-xs"><span id="admin-user-email" class="hidden md:inline text-[#252B29]/75"></span><a href="/" class="text-[#087D58] font-semibold hover:underline">Public Site</a><button type="button" id="admin-logout-btn" class="px-3 py-1.5 rounded-lg bg-[#F8F7F2] border border-[#123C32]/15 font-semibold">Sign Out</button></div>
+    </div>
+  </header>
+  <div class="max-w-[1440px] mx-auto px-5 sm:px-6 lg:px-8 py-8 space-y-8">
+    <nav aria-label="Admin Sections" class="flex flex-wrap gap-2">
+      <button type="button" data-admin-tab="overview" class="min-h-[44px] px-4 py-2 rounded-lg text-xs font-bold uppercase bg-[#123C32] text-white">Overview &amp; Audit</button>
+      <button type="button" data-admin-tab="donations" class="min-h-[44px] px-4 py-2 rounded-lg text-xs font-bold uppercase bg-white text-[#123C32] border border-[#123C32]/15">Donations &amp; Receipts</button>
+      <button type="button" data-admin-tab="volunteers" class="min-h-[44px] px-4 py-2 rounded-lg text-xs font-bold uppercase bg-white text-[#123C32] border border-[#123C32]/15">Volunteers</button>
+      <button type="button" data-admin-tab="enquiries" class="min-h-[44px] px-4 py-2 rounded-lg text-xs font-bold uppercase bg-white text-[#123C32] border border-[#123C32]/15">Enquiries</button>
+      <button type="button" data-admin-tab="gallery" class="min-h-[44px] px-4 py-2 rounded-lg text-xs font-bold uppercase bg-white text-[#123C32] border border-[#123C32]/15">Gallery Media</button>
+    </nav>
+
+    <div data-admin-panel="overview" class="space-y-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="p-5 rounded-xl bg-white border border-[#123C32]/12"><p class="text-xs font-bold uppercase text-[#087D58]">Verified Donations</p><p id="ov-total-inr" class="font-display font-bold text-2xl text-[#123C32] mt-1">&#8377;0</p><p id="ov-paid-count" class="text-xs text-[#252B29]/65 mt-1"></p></div>
+        <div class="p-5 rounded-xl bg-white border border-[#123C32]/12"><p class="text-xs font-bold uppercase text-amber-700">Pending / Created</p><p id="ov-pending" class="font-display font-bold text-2xl text-[#123C32] mt-1">0</p></div>
+        <div class="p-5 rounded-xl bg-white border border-[#123C32]/12"><p class="text-xs font-bold uppercase text-[#123C32]/70">Volunteers</p><p id="ov-volunteers" class="font-display font-bold text-2xl text-[#123C32] mt-1">0</p></div>
+        <div class="p-5 rounded-xl bg-white border border-[#123C32]/12"><p class="text-xs font-bold uppercase text-[#123C32]/70">Enquiries</p><p id="ov-enquiries" class="font-display font-bold text-2xl text-[#123C32] mt-1">0</p></div>
+        <div class="p-5 rounded-xl bg-white border border-[#123C32]/12"><p class="text-xs font-bold uppercase text-[#123C32]/70">Published Media</p><p id="ov-gallery" class="font-display font-bold text-2xl text-[#123C32] mt-1">0</p></div>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="rounded-xl bg-white border border-[#123C32]/12 p-6 space-y-4"><h2 class="font-display font-bold text-lg text-[#123C32]">Recent Transactions</h2><div class="overflow-x-auto"><table class="w-full text-xs text-left"><tbody id="ov-recent-donations"></tbody></table></div></div>
+        <div class="rounded-xl bg-white border border-[#123C32]/12 p-6 space-y-4"><h2 class="font-display font-bold text-lg text-[#123C32]">Audit Log</h2><ul id="ov-audit-logs" class="space-y-2.5 max-h-80 overflow-y-auto text-xs"></ul></div>
+      </div>
+    </div>
+
+    <div data-admin-panel="donations" hidden class="space-y-6">
+      <div class="flex flex-wrap justify-between gap-4"><div><h2 class="font-display font-bold text-2xl text-[#123C32]">Donation Records</h2><p class="text-sm">Filtered Verified Total: <strong id="don-filtered-total" class="text-[#087D58]">&#8377;0</strong></p></div><a id="don-export-csv" href="/api/admin/donations/export" class="px-4 py-2 rounded-lg bg-[#087D58] text-white text-xs font-bold uppercase">Export CSV</a></div>
+      <div class="rounded-xl bg-white p-4 border border-[#123C32]/12 grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <input id="don-filter-search" type="search" placeholder="Search donor, receipt, ID..." class="field-control text-sm" />
+        <select id="don-filter-status" class="field-control text-sm"><option value="all">All Statuses</option><option value="paid">Paid</option><option value="pending">Pending</option><option value="created">Created</option><option value="failed">Failed</option><option value="cancelled">Cancelled</option></select>
+        <select id="don-filter-purpose" class="field-control text-sm"><option value="all">All Categories</option><option value="Education and Skill Development">Education and Skill Development</option><option value="Environmental Sustainability">Environmental Sustainability</option><option value="Agricultural and Rural Development">Agricultural and Rural Development</option><option value="Women Welfare">Women Welfare</option><option value="Healthcare Awareness">Healthcare Awareness</option><option value="Social Welfare and Humanitarian Relief">Social Welfare and Humanitarian Relief</option><option value="Cultural and Spiritual Heritage">Cultural and Spiritual Heritage</option><option value="Sports and Cricket Development">Sports and Cricket Development</option><option value="General Foundation Support">General Foundation Support</option></select>
+        <input id="don-filter-from" type="date" class="field-control text-sm" />
+        <input id="don-filter-to" type="date" class="field-control text-sm" />
+      </div>
+      <div class="rounded-xl bg-white border border-[#123C32]/12 overflow-x-auto"><table class="w-full text-xs text-left"><thead class="bg-[#123C32] text-white uppercase"><tr><th class="p-3.5">Ref</th><th class="p-3.5">Donor</th><th class="p-3.5">Purpose</th><th class="p-3.5">Amount</th><th class="p-3.5">Razorpay IDs</th><th class="p-3.5">Status</th><th class="p-3.5">PDF</th></tr></thead><tbody id="don-table-body"></tbody></table></div>
+    </div>
+
+    <div data-admin-panel="volunteers" hidden class="space-y-6">
+      <div class="flex justify-between"><h2 class="font-display font-bold text-2xl text-[#123C32]">Volunteer Applications</h2><a href="/api/admin/volunteers?format=csv" class="px-4 py-2 rounded-lg bg-[#087D58] text-white text-xs font-bold uppercase">Export CSV</a></div>
+      <div class="rounded-xl bg-white p-4 border border-[#123C32]/12 grid sm:grid-cols-2 gap-3"><input id="vol-filter-search" type="search" placeholder="Search applicants..." class="field-control text-sm" /><select id="vol-filter-status" class="field-control text-sm"><option value="all">All Statuses</option><option value="Pending Review">Pending Review</option><option value="Under Review">Under Review</option><option value="Shortlisted">Shortlisted</option><option value="Archived">Archived</option></select></div>
+      <div id="vol-list" class="space-y-4"></div>
+    </div>
+
+    <div data-admin-panel="enquiries" hidden class="space-y-6">
+      <h2 class="font-display font-bold text-2xl text-[#123C32]">Contact Enquiries</h2>
+      <div class="rounded-xl bg-white p-4 border border-[#123C32]/12 grid sm:grid-cols-2 gap-3"><select id="enq-filter-cat" class="field-control text-sm"><option value="all">All Categories</option><option value="General Enquiry">General Enquiry</option><option value="Donation Enquiry">Donation Enquiry</option><option value="Volunteer Enquiry">Volunteer Enquiry</option><option value="Charity Services">Charity Services</option><option value="Institutional Collaboration">Institutional Collaboration</option><option value="Media Enquiry">Media Enquiry</option><option value="Other">Other</option></select><select id="enq-filter-status" class="field-control text-sm"><option value="all">All Statuses</option><option value="Open">Open</option><option value="In Progress">In Progress</option><option value="Resolved">Resolved</option><option value="Archived">Archived</option></select></div>
+      <div id="enq-list" class="space-y-4"></div>
+    </div>
+
+    <div data-admin-panel="gallery" hidden class="space-y-8">
+      <h2 class="font-display font-bold text-2xl text-[#123C32]">Gallery Media Management</h2>
+      <form id="adm-gal-form" class="rounded-xl bg-white border border-[#123C32]/12 p-6 space-y-4">
+        <p id="gal-status-msg" hidden class="text-xs font-semibold text-[#087D58] bg-[#EAF0E9] p-3 rounded-lg"></p>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input id="gal-title" type="text" required placeholder="Title *" class="field-control text-sm" />
+          <select id="gal-cat" class="field-control text-sm"><option value="Education and Skill Development">Education and Skill Development</option><option value="Environmental Awareness">Environmental Awareness</option><option value="Agriculture and Rural Development">Agriculture and Rural Development</option><option value="Women Welfare">Women Welfare</option><option value="Social Welfare">Social Welfare</option><option value="Healthcare Awareness">Healthcare Awareness</option><option value="Cultural and Spiritual Heritage">Cultural and Spiritual Heritage</option><option value="Sports and Cricket">Sports and Cricket</option><option value="Science and Innovation">Science and Innovation</option><option value="Community Development">Community Development</option></select>
+          <input id="gal-caption" type="text" required placeholder="Descriptive Caption *" class="sm:col-span-2 field-control text-sm" />
+          <input id="gal-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif,video/mp4,video/webm" class="field-control text-xs py-2.5" />
+          <input id="gal-url" type="url" placeholder="Or Hosted Media URL" class="field-control text-sm" />
+        </div>
+        <label class="flex items-center gap-2 text-sm"><input id="gal-pub" type="checkbox" checked class="w-4 h-4 accent-[#087D58]" /><span>Publish immediately</span></label>
+        <button type="submit" class="min-h-[46px] px-6 py-2.5 rounded-lg bg-[#123C32] text-white text-xs font-bold uppercase">Save Media Item</button>
+      </form>
+      <div id="adm-gal-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </div>
+</div></main>
+  
+  
+  <script defer src="/js/admin.js"></script>
+</body>
+</html>
