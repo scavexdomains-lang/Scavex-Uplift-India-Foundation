@@ -563,9 +563,6 @@
   .min-h-\[54px\] {
     min-height: 54px;
   }
-  .min-h-\[200px\] {
-    min-height: 200px;
-  }
   .min-h-screen {
     min-height: 100vh;
   }
@@ -912,6 +909,10 @@
     border-top-style: var(--tw-border-style);
     border-top-width: 1px;
   }
+  .border-t-4 {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 4px;
+  }
   .border-b {
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 1px;
@@ -1001,6 +1002,9 @@
   .border-transparent {
     border-color: transparent;
   }
+  .border-t-\[\#087D58\] {
+    border-top-color: #087D58;
+  }
   .border-l-\[\#087D58\] {
     border-left-color: #087D58;
   }
@@ -1036,6 +1040,9 @@
   }
   .bg-\[\#F8F7F2\]\/60 {
     background-color: color-mix(in oklab, #F8F7F2 60%, transparent);
+  }
+  .bg-\[\#F8F7F2\]\/65 {
+    background-color: color-mix(in oklab, #F8F7F2 65%, transparent);
   }
   .bg-\[\#F8F7F2\]\/75 {
     background-color: color-mix(in oklab, #F8F7F2 75%, transparent);
@@ -1927,11 +1934,17 @@
     .sm\:block {
       display: block;
     }
+    .sm\:grid {
+      display: grid;
+    }
     .sm\:hidden {
       display: none;
     }
     .sm\:inline {
       display: inline;
+    }
+    .sm\:inline-block {
+      display: inline-block;
     }
     .sm\:inline-flex {
       display: inline-flex;
@@ -1953,9 +1966,6 @@
     }
     .sm\:h-18 {
       height: calc(var(--spacing) * 18);
-    }
-    .sm\:h-20 {
-      height: calc(var(--spacing) * 20);
     }
     .sm\:h-36 {
       height: calc(var(--spacing) * 36);
@@ -1981,6 +1991,12 @@
     .sm\:h-\[380px\] {
       height: 380px;
     }
+    .sm\:h-full {
+      height: 100%;
+    }
+    .sm\:min-h-\[230px\] {
+      min-height: 230px;
+    }
     .sm\:w-7 {
       width: calc(var(--spacing) * 7);
     }
@@ -1989,9 +2005,6 @@
     }
     .sm\:w-18 {
       width: calc(var(--spacing) * 18);
-    }
-    .sm\:w-20 {
-      width: calc(var(--spacing) * 20);
     }
     .sm\:w-44 {
       width: calc(var(--spacing) * 44);
@@ -2067,6 +2080,14 @@
     }
     .sm\:self-center {
       align-self: center;
+    }
+    .sm\:border-t-0 {
+      border-top-style: var(--tw-border-style);
+      border-top-width: 0px;
+    }
+    .sm\:border-l {
+      border-left-style: var(--tw-border-style);
+      border-left-width: 1px;
     }
     .sm\:p-4 {
       padding: calc(var(--spacing) * 4);
@@ -2192,8 +2213,17 @@
     }
   }
   @media (width >= 48rem) {
+    .md\:col-span-1 {
+      grid-column: span 1 / span 1;
+    }
+    .md\:col-span-2 {
+      grid-column: span 2 / span 2;
+    }
     .md\:inline {
       display: inline;
+    }
+    .md\:w-auto {
+      width: auto;
     }
     .md\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -872,38 +872,54 @@ const homeBody = `
 </section>
 
 <section class="py-16 sm:py-24 bg-white border-b border-[#123C32]/10">
-  <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
+  <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
-      ${headingBox({ eyebrow: "Thematic Visual Highlights", title: "Working Across Multiple Areas of Social Development", accent: "emerald" })}
-      <a href="/gallery" class="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-[#F8F7F2] border border-[#123C32]/15 text-xs font-bold uppercase tracking-wider text-[#123C32] hover:bg-[#EAF0E9] shrink-0 shadow-2xs">Open Masonry Gallery &nearr;</a>
+      <div class="flex-1">${headingBox({ eyebrow: "Thematic Visual Highlights", title: "Working Across Multiple Areas of Social Development", accent: "emerald" })}</div>
+      <a href="/gallery" class="w-full md:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-xl bg-[#F8F7F2] border border-[#123C32]/15 text-xs font-bold uppercase tracking-wider text-[#123C32] hover:bg-[#EAF0E9] shrink-0 shadow-2xs">Open Masonry Gallery &nearr;</a>
     </div>
 
-    <div class="grid lg:grid-cols-12 gap-5 sm:gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6">
       ${CHARITABLE_FOCUS_AREAS.slice(0, 2)
         .map(
-          (area) => `
-          <a href="${area.href}" class="lg:col-span-6 group rounded-3xl overflow-hidden bg-[#F8F7F2] border border-[#123C32]/14 shadow-sm hover:shadow-lg transition-all grid sm:grid-cols-12">
-            <div class="sm:col-span-5 relative min-h-[200px] overflow-hidden bg-[#EAF0E9]"><img src="${area.image.src}" alt="${esc(area.image.alt)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>
-            <div class="sm:col-span-7 p-6 flex flex-col justify-between gap-4">
+          (area, aIdx) => `
+          <a href="${area.href}" class="md:col-span-2 lg:col-span-6 group rounded-3xl overflow-hidden bg-white border border-[#123C32]/14 shadow-sm hover:shadow-lg transition-all flex flex-col sm:grid sm:grid-cols-12">
+            <div class="relative h-48 sm:h-full sm:min-h-[230px] sm:col-span-5 overflow-hidden bg-[#EAF0E9]">
+              <img src="${area.image.src}" alt="${esc(area.image.alt)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-[#087D58] text-[10px] font-bold uppercase tracking-wider border border-[#087D58]/25 shadow-2xs sm:hidden">Featured 0${aIdx + 1}</span>
+            </div>
+            <div class="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4 border-t sm:border-t-0 sm:border-l border-[#123C32]/10">
               <div class="space-y-2.5">
-                <span class="inline-block px-3 py-1 rounded-full bg-[#EAF0E9] text-[#087D58] text-[10px] font-bold uppercase tracking-wider border border-[#087D58]/20">Featured Theme</span>
-                <h3 class="font-display font-bold text-xl text-[#123C32] group-hover:text-[#087D58]">${esc(area.title)}</h3>
-                <p class="text-xs sm:text-sm text-[#252B29]/80 leading-relaxed">${esc(area.note)}</p>
+                <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#EAF0E9] text-[#087D58] text-[10px] font-bold uppercase tracking-wider border border-[#087D58]/20">Featured Theme</span>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-[#123C32] group-hover:text-[#087D58] leading-snug">${esc(area.title)}</h3>
+                <p class="text-sm text-[#252B29]/80 leading-relaxed">${esc(area.note)}</p>
               </div>
-              <span class="text-xs font-bold uppercase tracking-wider text-[#087D58]">Explore Initiatives &rarr;</span>
+              <div class="pt-3 border-t border-[#123C32]/10 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#087D58]">
+                <span>Explore Initiatives</span>
+                <span aria-hidden="true">&rarr;</span>
+              </div>
             </div>
           </a>`
         )
         .join("")}
       ${CHARITABLE_FOCUS_AREAS.slice(2)
         .map(
-          (area) => `
-          <a href="${area.href}" class="lg:col-span-4 sm:col-span-6 group rounded-2xl p-4 sm:p-5 bg-white border border-[#123C32]/14 border-l-4 border-l-[#087D58] shadow-2xs hover:border-[#C6A052] hover:shadow-md transition-all flex items-start gap-4">
-            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-[#EAF0E9] shrink-0"><img src="${area.image.src}" alt="${esc(area.image.alt)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>
-            <div class="min-w-0 flex-1 space-y-1.5">
-              <h3 class="font-display font-bold text-sm sm:text-base text-[#123C32] group-hover:text-[#087D58] leading-snug">${esc(area.title)}</h3>
-              <p class="text-xs text-[#252B29]/75 leading-relaxed">${esc(area.note)}</p>
-              <span class="inline-block text-[11px] font-bold text-[#087D58]">View Area &rarr;</span>
+          (area, aIdx) => `
+          <a href="${area.href}" class="md:col-span-1 lg:col-span-4 group rounded-3xl p-5 sm:p-6 bg-[#F8F7F2]/65 hover:bg-white border border-[#123C32]/14 border-t-4 border-t-[#087D58] shadow-2xs hover:border-[#C6A052] hover:shadow-md transition-all flex flex-col justify-between gap-4">
+            <div class="space-y-3.5">
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl overflow-hidden bg-[#EAF0E9] border border-[#123C32]/10 shrink-0">
+                  <img src="${area.image.src}" alt="${esc(area.image.alt)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div class="min-w-0 flex-1 space-y-1">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-white border border-[#C6A052]/40 font-mono text-[10px] font-bold text-[#8B6821]">AREA 0${aIdx + 3}</span>
+                  <h3 class="font-display font-bold text-base sm:text-lg text-[#123C32] group-hover:text-[#087D58] leading-snug">${esc(area.title)}</h3>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-[#252B29]/80 leading-relaxed">${esc(area.note)}</p>
+            </div>
+            <div class="pt-3 border-t border-[#123C32]/10 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#087D58]">
+              <span>Explore Focus Area</span>
+              <span aria-hidden="true">&rarr;</span>
             </div>
           </a>`
         )
