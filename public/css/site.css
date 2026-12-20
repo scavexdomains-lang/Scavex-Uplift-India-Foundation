@@ -506,6 +506,9 @@
   .h-\[72px\] {
     height: 72px;
   }
+  .h-\[200px\] {
+    height: 200px;
+  }
   .h-\[220px\] {
     height: 220px;
   }
@@ -1705,6 +1708,10 @@
     --tw-shadow: 0 18px 46px var(--tw-shadow-color, rgba(18,60,50,0.08));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
+  .shadow-\[0_18px_48px_rgba\(18\,60\,50\,0\.08\)\] {
+    --tw-shadow: 0 18px 48px var(--tw-shadow-color, rgba(18,60,50,0.08));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
   .shadow-\[0_18px_50px_rgba\(18\,60\,50\,0\.06\)\] {
     --tw-shadow: 0 18px 50px var(--tw-shadow-color, rgba(18,60,50,0.06));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -1956,8 +1963,14 @@
     .sm\:h-\[74px\] {
       height: 74px;
     }
+    .sm\:h-\[240px\] {
+      height: 240px;
+    }
     .sm\:h-\[300px\] {
       height: 300px;
+    }
+    .sm\:h-\[310px\] {
+      height: 310px;
     }
     .sm\:h-\[320px\] {
       height: 320px;
@@ -2033,6 +2046,9 @@
     }
     .sm\:gap-7 {
       gap: calc(var(--spacing) * 7);
+    }
+    .sm\:gap-8 {
+      gap: calc(var(--spacing) * 8);
     }
     :where(.sm\:space-y-3 > :not(:last-child)) {
       --tw-space-y-reverse: 0;

@@ -58,7 +58,7 @@ function headingBox({ eyebrow, title, description = "", align = "left", accent =
 
   return `
   <div data-reveal class="relative rounded-3xl bg-white border border-[#123C32]/14 shadow-[0_14px_42px_rgba(18,60,50,0.08)] p-6 sm:p-9 overflow-hidden ${
-    isCentered ? "text-center mx-auto max-w-4xl" : "max-w-4xl"
+    isCentered ? "text-center mx-auto max-w-4xl" : "w-full"
   }">
     <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${bar}"></div>
     <div aria-hidden="true" class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-[#EAF0E9]/85 blur-2xl pointer-events-none"></div>
@@ -1072,15 +1072,31 @@ const aboutBody = `
   <div aria-hidden="true" class="absolute inset-0 light-institutional-grid opacity-70 pointer-events-none"></div>
   <div class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-8">
     ${breadcrumbsHtml([{ label: "Home", href: "/" }, { label: "About", href: "/about" }])}
-    ${headingBox({ eyebrow: "Institutional Profile", title: "About Scavex Uplift India Foundation", tag: "h1", accent: "emerald" })}
-    <div class="inline-flex flex-wrap items-center gap-3 px-4 py-2 rounded-xl bg-white border border-[#C6A052]/40 shadow-2xs">
-      <span class="font-brand text-[10px] sm:text-xs text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span>
-      <span class="text-[#C6A052]" aria-hidden="true">&bull;</span>
-      <span class="font-editorial italic text-base text-[#087D58]">${esc(SITE_META.tagline)}</span>
-    </div>
-    <div class="max-w-4xl rounded-2xl bg-white/90 border border-[#123C32]/10 p-6 sm:p-8 shadow-sm space-y-4 text-base sm:text-lg text-[#252B29]/85 leading-relaxed">
-      <p><span class="font-brand text-[0.82em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span> is an organisation established with a broad social-development vision encompassing education, civic empowerment, public awareness, environmental sustainability, agricultural advancement, cultural preservation, sports development and community welfare.</p>
-      <p>Its objectives bring together multiple areas of social responsibility with the intention of supporting informed communities, encouraging individual development and promoting sustainable progress.</p>
+    <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        ${headingBox({ eyebrow: "Institutional Profile", title: "About Scavex Uplift India Foundation", tag: "h1", accent: "emerald" })}
+        <div class="inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-xl bg-white border border-[#C6A052]/40 shadow-2xs">
+          <span class="font-brand text-[10px] sm:text-xs text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span>
+          <span class="text-[#C6A052]" aria-hidden="true">&bull;</span>
+          <span class="font-editorial italic text-base text-[#087D58]">${esc(SITE_META.tagline)}</span>
+        </div>
+        <div class="rounded-2xl bg-white/95 border border-[#123C32]/12 p-6 sm:p-8 shadow-sm space-y-4 text-base sm:text-lg text-[#252B29]/85 leading-relaxed">
+          <p><span class="font-brand text-[0.82em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span> is an organisation established with a broad social-development vision encompassing education, civic empowerment, public awareness, environmental sustainability, agricultural advancement, cultural preservation, sports development and community welfare.</p>
+          <p>Its objectives bring together multiple areas of social responsibility with the intention of supporting informed communities, encouraging individual development and promoting sustainable progress.</p>
+        </div>
+      </div>
+      <div class="lg:col-span-5 space-y-5">
+        <figure class="rounded-3xl overflow-hidden bg-white p-2.5 border border-[#123C32]/12 shadow-lg">
+          <div class="relative rounded-2xl overflow-hidden h-[240px] sm:h-[310px]"><img src="${REPRESENTATIVE_IMAGES.aboutVision.src}" alt="${esc(REPRESENTATIVE_IMAGES.aboutVision.alt)}" fetchpriority="high" class="w-full h-full object-cover" /></div>
+          <figcaption class="px-3 pt-2.5 pb-1 text-[11px] text-[#252B29]/70">${esc(REPRESENTATIVE_IMAGES.aboutVision.caption)}</figcaption>
+        </figure>
+        <div class="grid grid-cols-2 gap-3.5">
+          <div class="rounded-2xl bg-white border border-[#123C32]/12 p-4 shadow-2xs"><span class="font-display font-extrabold text-2xl text-[#087D58]">07</span><p class="text-xs font-semibold text-[#123C32] mt-0.5">Institutional Pillars</p></div>
+          <div class="rounded-2xl bg-white border border-[#123C32]/12 p-4 shadow-2xs"><span class="font-display font-extrabold text-2xl text-[#087D58]">${totalCats}</span><p class="text-xs font-semibold text-[#123C32] mt-0.5">Service Categories</p></div>
+          <div class="rounded-2xl bg-white border border-[#123C32]/12 p-4 shadow-2xs"><span class="font-display font-extrabold text-2xl text-[#087D58]">${totalSubs}</span><p class="text-xs font-semibold text-[#123C32] mt-0.5">Focus Initiatives</p></div>
+          <div class="rounded-2xl bg-white border border-[#123C32]/12 p-4 shadow-2xs"><span class="font-display font-extrabold text-2xl text-[#8B6821]">100%</span><p class="text-xs font-semibold text-[#123C32] mt-0.5">Non-Profit Mandate</p></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1239,7 +1255,17 @@ const servicesBody = `
   <div aria-hidden="true" class="absolute inset-0 light-institutional-grid opacity-70 pointer-events-none"></div>
   <div class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-8">
     ${breadcrumbsHtml([{ label: "Home", href: "/" }, { label: "Charity Services", href: "/charity-services" }])}
-    ${headingBox({ eyebrow: "Institutional Service Directory", title: "Charity Services & Development Objectives", description: `Scavex Uplift India Foundation aims to promote social progress across ${totalCats} structured charitable categories and ${totalSubs} focus areas.`, tag: "h1", accent: "emerald" })}
+    <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div class="lg:col-span-8 space-y-6">
+        ${headingBox({ eyebrow: "Institutional Service Directory", title: "Charity Services & Development Objectives", description: `Scavex Uplift India Foundation aims to promote social progress across ${totalCats} structured charitable categories and ${totalSubs} focus areas.`, tag: "h1", accent: "emerald" })}
+      </div>
+      <div class="lg:col-span-4">
+        <figure class="rounded-3xl overflow-hidden bg-white p-2.5 border border-[#123C32]/12 shadow-lg">
+          <div class="relative rounded-2xl overflow-hidden h-[200px] sm:h-[240px]"><img src="${REPRESENTATIVE_IMAGES.educationSkills.src}" alt="${esc(REPRESENTATIVE_IMAGES.educationSkills.alt)}" fetchpriority="high" class="w-full h-full object-cover" /></div>
+          <figcaption class="px-3 pt-2.5 pb-1 text-[11px] text-[#252B29]/70 flex items-center justify-between gap-2"><span>${totalCats} Categories • ${totalSubs} Initiatives</span><span class="font-bold text-[#087D58]">Full Directory</span></figcaption>
+        </figure>
+      </div>
+    </div>
     ${guideBannerHtml("How to Browse This Directory", [
       "Search by keyword or click any category tag below to jump directly to its section",
       "Explore category counts visually using the Scope Chart",
@@ -1291,18 +1317,38 @@ writePageFiles("charity-services", wrapPage({
 const donationsBody = `
 <section class="relative pt-32 pb-16 lg:pt-40 lg:pb-20 light-mesh-hero border-b border-[#123C32]/10 overflow-hidden">
   <div aria-hidden="true" class="absolute inset-0 light-institutional-grid opacity-70 pointer-events-none"></div>
-  <div class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-7">
+  <div class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-8">
     ${breadcrumbsHtml([{ label: "Home", href: "/" }, { label: "Funds and Donations", href: "/funds-and-donations" }])}
-    ${headingBox({ eyebrow: "Funds & Voluntary Contributions", title: "Your Contribution Can Support Meaningful Change", tag: "h1", accent: "gold" })}
-    <div class="max-w-4xl space-y-5 text-base sm:text-lg text-[#252B29]/85 leading-relaxed">
-      <p>Support the charitable objectives of <span class="font-brand text-[0.82em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span> through voluntary contributions.</p>
-      <p>Your contribution supports education, environmental sustainability, agricultural development, women's welfare, public health awareness, community development, cultural preservation and sports development.</p>
-      ${guideBannerHtml("Simple 3-Step Donation Process", [
-        "Step 1: Choose contribution amount & purpose right below (or pick a focus area card further down)",
-        "Step 2: Enter donor particulars & consent",
-        "Step 3: Review summary, complete Razorpay payment & download your official PDF receipt",
-      ])}
+    <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        ${headingBox({ eyebrow: "Funds & Voluntary Contributions", title: "Your Contribution Can Support Meaningful Change", tag: "h1", accent: "gold" })}
+        <div class="rounded-2xl bg-white/95 border border-[#123C32]/12 p-6 space-y-3 text-base sm:text-lg text-[#252B29]/85 leading-relaxed shadow-2xs">
+          <p>Support the charitable objectives of <span class="font-brand text-[0.82em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span> through voluntary contributions.</p>
+          <p>Your contribution supports education, environmental sustainability, agricultural development, women's welfare, public health awareness, community development, cultural preservation and sports development.</p>
+        </div>
+      </div>
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl bg-white border border-[#C6A052]/50 p-6 sm:p-7 shadow-[0_18px_48px_rgba(18,60,50,0.08)] space-y-5 relative overflow-hidden">
+          <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#123C32] via-[#C6A052] to-[#087D58]"></div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-[#EAF0E9] text-[#087D58] text-xs font-bold uppercase tracking-wider">Verified Gateway</span>
+            <span class="font-mono text-xs font-bold text-[#8B6821]">INR Voluntary Support</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[#F8F7F2] border border-[#123C32]/10 font-semibold text-[#123C32]">&#10003; Server Order Check</div>
+            <div class="p-3.5 rounded-xl bg-[#F8F7F2] border border-[#123C32]/10 font-semibold text-[#123C32]">&#10003; Razorpay Checkout</div>
+            <div class="p-3.5 rounded-xl bg-[#F8F7F2] border border-[#123C32]/10 font-semibold text-[#123C32]">&#10003; Cryptographic Verify</div>
+            <div class="p-3.5 rounded-xl bg-[#F8F7F2] border border-[#123C32]/10 font-semibold text-[#123C32]">&#10003; Instant PDF Receipt</div>
+          </div>
+          <a href="#donation-form" class="flex items-center justify-center gap-2 w-full min-h-[48px] rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs uppercase tracking-wider shadow-sm">Proceed to Contribution Form &darr;</a>
+        </div>
+      </div>
     </div>
+    ${guideBannerHtml("Simple 3-Step Donation Process", [
+      "Step 1: Choose contribution amount & purpose right below (or pick a focus area card further down)",
+      "Step 2: Enter donor particulars & consent",
+      "Step 3: Review summary, complete Razorpay payment & download your official PDF receipt",
+    ])}
   </div>
 </section>
 
@@ -1485,18 +1531,28 @@ writePageFiles("funds-and-donations", wrapPage({
 const joinBody = `
 <section class="relative pt-32 pb-16 lg:pt-40 lg:pb-20 light-mesh-hero border-b border-[#123C32]/10 overflow-hidden">
   <div aria-hidden="true" class="absolute inset-0 light-institutional-grid opacity-70 pointer-events-none"></div>
-  <div class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-7">
+  <div class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-8">
     ${breadcrumbsHtml([{ label: "Home", href: "/" }, { label: "Join With Us", href: "/join-with-us" }])}
-    ${headingBox({ eyebrow: "Participation & Volunteering", title: "Be Part of Something Meaningful", tag: "h1", accent: "emerald" })}
-    <div class="max-w-4xl space-y-5 text-base sm:text-lg text-[#252B29]/85 leading-relaxed">
-      <p>Participate in the vision of <span class="font-brand text-[0.82em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span> and contribute towards education, civic awareness, environmental sustainability, community development, agriculture, cultural preservation and sports development.</p>
-      ${guideBannerHtml("How to Apply in 3 Steps", [
-        "Pick one of the six pathways below to pre-select your role",
-        "Complete your profile, area of interest, and availability in the form",
-        "Submit to receive a unique application reference number for review",
-      ])}
-      <div class="pt-1"><a href="#volunteer-form" class="inline-flex items-center gap-2.5 min-h-[50px] px-7 py-3 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md">BECOME A VOLUNTEER &darr;</a></div>
+    <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        ${headingBox({ eyebrow: "Participation & Volunteering", title: "Be Part of Something Meaningful", tag: "h1", accent: "emerald" })}
+        <div class="rounded-2xl bg-white/95 border border-[#123C32]/12 p-6 space-y-4 text-base sm:text-lg text-[#252B29]/85 leading-relaxed shadow-2xs">
+          <p>Participate in the vision of <span class="font-brand text-[0.82em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span> and contribute towards education, civic awareness, environmental sustainability, community development, agriculture, cultural preservation and sports development.</p>
+          <div><a href="#volunteer-form" class="inline-flex items-center gap-2.5 min-h-[50px] px-7 py-3 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md">BECOME A VOLUNTEER &darr;</a></div>
+        </div>
+      </div>
+      <div class="lg:col-span-5">
+        <figure class="rounded-3xl overflow-hidden bg-white p-2.5 border border-[#123C32]/12 shadow-lg">
+          <div class="relative rounded-2xl overflow-hidden h-[240px] sm:h-[300px]"><img src="${REPRESENTATIVE_IMAGES.cricketDevelopment.src}" alt="${esc(REPRESENTATIVE_IMAGES.cricketDevelopment.alt)}" fetchpriority="high" class="w-full h-full object-cover" /></div>
+          <figcaption class="px-3 pt-2.5 pb-1 text-[11px] text-[#252B29]/70 flex items-center justify-between gap-2"><span>${esc(REPRESENTATIVE_IMAGES.cricketDevelopment.caption)}</span><span class="font-bold text-[#087D58] shrink-0">6 Pathways</span></figcaption>
+        </figure>
+      </div>
     </div>
+    ${guideBannerHtml("How to Apply in 3 Steps", [
+      "Pick one of the six pathways below to pre-select your role",
+      "Complete your profile, area of interest, and availability in the form",
+      "Submit to receive a unique application reference number for review",
+    ])}
   </div>
 </section>
 
@@ -1568,9 +1624,19 @@ writePageFiles("join-with-us", wrapPage({
 // 6. GALLERY (public/gallery.html)
 const galleryBody = `
 <section class="pt-32 pb-12 sm:pt-36 light-mesh-hero border-b border-[#123C32]/10">
-  <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-6">
+  <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-8">
     ${breadcrumbsHtml([{ label: "Home", href: "/" }, { label: "Gallery", href: "/gallery" }])}
-    ${headingBox({ eyebrow: "Visual Archive & Focus Areas", title: "Foundation Gallery", description: "Explore our thematic visual directory across ten development areas. Authentic foundation photographs and videos are published here as initiatives are conducted and documented.", tag: "h1", accent: "emerald" })}
+    <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div class="lg:col-span-8">
+        ${headingBox({ eyebrow: "Visual Archive & Focus Areas", title: "Foundation Gallery", description: "Explore our thematic visual directory across ten development areas. Authentic foundation photographs and videos are published here as initiatives are conducted and documented.", tag: "h1", accent: "emerald" })}
+      </div>
+      <div class="lg:col-span-4">
+        <figure class="rounded-3xl overflow-hidden bg-white p-2.5 border border-[#123C32]/12 shadow-lg">
+          <div class="relative rounded-2xl overflow-hidden h-[200px] sm:h-[240px]"><img src="${REPRESENTATIVE_IMAGES.culturalHeritage.src}" alt="${esc(REPRESENTATIVE_IMAGES.culturalHeritage.alt)}" fetchpriority="high" class="w-full h-full object-cover" /></div>
+          <figcaption class="px-3 pt-2.5 pb-1 text-[11px] text-[#252B29]/70 flex items-center justify-between gap-2"><span>10 Focus Categories</span><span class="font-bold text-[#087D58]">Masonry + Lightbox</span></figcaption>
+        </figure>
+      </div>
+    </div>
     ${guideBannerHtml("How to Explore Gallery", [
       "Filter visuals by clicking any of the 10 development categories below",
       "Tap any photograph to open the full-screen lightbox viewer",
@@ -1630,9 +1696,21 @@ writePageFiles("gallery", wrapPage({
 // 7. CONTACT US (public/contact-us.html)
 const contactBody = `
 <section class="pt-32 pb-12 sm:pt-36 sm:pb-16 light-mesh-hero border-b border-[#123C32]/10">
-  <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-6">
+  <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-8">
     ${breadcrumbsHtml([{ label: "Home", href: "/" }, { label: "Contact Us", href: "/contact-us" }])}
-    ${headingBox({ eyebrow: "Contact & Enquiries", title: "Connect With Scavex Uplift India Foundation", description: "For enquiries relating to the foundation's charitable objectives, participation opportunities, donations, volunteering and institutional collaboration, use the contact form to reach the organisation.", tag: "h1", accent: "emerald" })}
+    <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div class="lg:col-span-8">
+        ${headingBox({ eyebrow: "Contact & Enquiries", title: "Connect With Scavex Uplift India Foundation", description: "For enquiries relating to the foundation's charitable objectives, participation opportunities, donations, volunteering and institutional collaboration, use the contact form to reach the organisation.", tag: "h1", accent: "emerald" })}
+      </div>
+      <div class="lg:col-span-4">
+        <div class="rounded-3xl bg-white border border-[#C6A052]/45 p-6 shadow-md space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#EAF0E9] text-[#087D58] text-xs font-bold uppercase tracking-wider">Institutional Helpdesk</span>
+          <p class="font-display font-bold text-lg text-[#123C32]">Structured Enquiry Routing</p>
+          <p class="text-xs text-[#252B29]/75 leading-relaxed">Every submission is recorded securely with an immediate reference number across 7 enquiry categories.</p>
+          <a href="#contact-enquiry-form" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#087D58] hover:text-[#123C32]">Go to Enquiry Form &darr;</a>
+        </div>
+      </div>
+    </div>
     ${guideBannerHtml("How Enquiries Work", [
       "Select the appropriate Enquiry Category (General, Donation, Volunteer, Institutional, etc.)",
       "Provide your contact details, subject, and message",
@@ -1704,14 +1782,23 @@ writePageFiles("contact-us", wrapPage({
 // 8. POLICIES (public/policies.html)
 const policiesBody = `
 <section class="pt-28 sm:pt-36 pb-20 bg-white">
-  <div class="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
+  <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
     ${breadcrumbsHtml([{ label: "Home", href: "/" }, { label: "Policies & Disclosures", href: "/policies" }])}
-    ${headingBox({ eyebrow: "Governance & Legal Compliance", title: "Policies & Transparency Disclosures", description: "Governing terms, privacy protections, voluntary donation rules, and transparency disclosures applicable to Scavex Uplift India Foundation.", tag: "h1", accent: "emerald" })}
+    <div class="grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8">
+        ${headingBox({ eyebrow: "Governance & Legal Compliance", title: "Policies & Transparency Disclosures", description: "Governing terms, privacy protections, voluntary donation rules, and transparency disclosures applicable to Scavex Uplift India Foundation.", tag: "h1", accent: "emerald" })}
+      </div>
+      <div class="lg:col-span-4 rounded-3xl bg-[#F8F7F2] border border-[#C6A052]/40 p-6 space-y-3 shadow-2xs">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#EAF0E9] text-[#087D58] text-xs font-bold uppercase tracking-wider">6 Governing Statements</span>
+        <p class="font-display font-bold text-lg text-[#123C32]">Clear Legal &amp; Financial Standards</p>
+        <p class="text-xs text-[#252B29]/75 leading-relaxed">Select any policy badge below to jump straight to its complete statutory disclosure.</p>
+      </div>
+    </div>
     <nav aria-label="Policy Sections" class="flex flex-wrap gap-2">
-      ${LEGAL_POLICIES.map((p) => `<a href="#${p.id}" class="px-3.5 py-2 rounded-lg bg-[#F8F7F2] border border-[#123C32]/12 text-xs font-semibold text-[#123C32] hover:bg-[#EAF0E9]">${esc(p.title)}</a>`).join("")}
+      ${LEGAL_POLICIES.map((p) => `<a href="#${p.id}" class="px-4 py-2 rounded-xl bg-[#F8F7F2] border border-[#123C32]/12 text-xs font-semibold text-[#123C32] hover:bg-[#EAF0E9]">${esc(p.title)}</a>`).join("")}
     </nav>
-    <div class="space-y-8">
-      ${LEGAL_POLICIES.map((p) => `<section id="${p.id}" class="rounded-2xl bg-[#F8F7F2] border border-[#123C32]/12 p-7 sm:p-9 space-y-4 scroll-mt-28"><h2 class="font-display font-bold text-2xl text-[#123C32]">${esc(p.title)}</h2><div class="space-y-3 text-sm sm:text-base text-[#252B29]/85 leading-relaxed">${p.body.map((b) => `<p>${esc(b)}</p>`).join("")}</div></section>`).join("")}
+    <div class="grid lg:grid-cols-2 gap-6 sm:gap-8">
+      ${LEGAL_POLICIES.map((p) => `<section id="${p.id}" class="rounded-3xl bg-[#F8F7F2] border border-[#123C32]/12 p-7 sm:p-9 space-y-4 scroll-mt-28"><h2 class="font-display font-bold text-2xl text-[#123C32] border-l-4 border-[#087D58] pl-3">${esc(p.title)}</h2><div class="space-y-3 text-sm sm:text-base text-[#252B29]/85 leading-relaxed">${p.body.map((b) => `<p>${esc(b)}</p>`).join("")}</div></section>`).join("")}
     </div>
   </div>
 </section>`;
