@@ -464,4 +464,65 @@
       });
     }
   }
+
+  // 7. Highlighted 87-Objective Directory Filter (Home Page)
+  document.querySelectorAll("[data-all87-explorer]").forEach(function (explorer) {
+    const filterBtns = Array.from(explorer.querySelectorAll("[data-87-filter]"));
+    const cardsWrapGroups = Array.from(explorer.querySelectorAll("[data-87-group]"));
+    const searchField = explorer.querySelector("[data-87-search]");
+    const countBadge = explorer.querySelector("[data-87-count]");
+    const emptyBox = explorer.querySelector("[data-87-empty]");
+    let activeCat = "all";
+
+    function apply87Filter() {
+      const q = searchField ? searchField.value.trim().toLowerCase() : "";
+      let visibleObjectives = 0;
+
+      cardsWrapGroups.forEach(function (group) {
+        const groupCat = group.getAttribute("data-87-group");
+        const catMatches = activeCat === "all" || activeCat === groupCat;
+        const items = Array.from(group.querySelectorAll("[data-87-item]"));
+        let groupVisibleCount = 0;
+
+        items.forEach(function (item) {
+          const text = (item.getAttribute("data-87-title") || "").toLowerCase();
+          const show = catMatches && (!q || text.includes(q));
+          item.hidden = !show;
+          if (show) {
+            groupVisibleCount++;
+            visibleObjectives++;
+          }
+        });
+
+        group.hidden = groupVisibleCount === 0;
+      });
+
+      filterBtns.forEach(function (btn) {
+        const val = btn.getAttribute("data-87-filter");
+        const active = val === activeCat;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.classList.toggle("is-active-87-filter", active);
+      });
+
+      if (countBadge) {
+        countBadge.textContent = "Showing " + visibleObjectives + " of 87 Highlighted Objectives";
+      }
+      if (emptyBox) {
+        emptyBox.hidden = visibleObjectives > 0;
+      }
+    }
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeCat = btn.getAttribute("data-87-filter") || "all";
+        apply87Filter();
+      });
+    });
+
+    if (searchField) {
+      searchField.addEventListener("input", apply87Filter);
+    }
+
+    apply87Filter();
+  });
 })();
