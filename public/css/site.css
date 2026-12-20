@@ -275,9 +275,6 @@
   .-bottom-10 {
     bottom: calc(var(--spacing) * -10);
   }
-  .-bottom-12 {
-    bottom: calc(var(--spacing) * -12);
-  }
   .bottom-0\.5 {
     bottom: calc(var(--spacing) * 0.5);
   }
@@ -295,9 +292,6 @@
   }
   .-left-10 {
     left: calc(var(--spacing) * -10);
-  }
-  .-left-12 {
-    left: calc(var(--spacing) * -12);
   }
   .left-0 {
     left: 0px;
@@ -368,17 +362,11 @@
   .mx-auto {
     margin-inline: auto;
   }
-  .my-4 {
-    margin-block: calc(var(--spacing) * 4);
-  }
   .mt-0\.5 {
     margin-top: calc(var(--spacing) * 0.5);
   }
   .mt-1 {
     margin-top: var(--spacing);
-  }
-  .mt-1\.5 {
-    margin-top: calc(var(--spacing) * 1.5);
   }
   .mt-2 {
     margin-top: calc(var(--spacing) * 2);
@@ -610,9 +598,6 @@
   }
   .w-24 {
     width: calc(var(--spacing) * 24);
-  }
-  .w-32 {
-    width: calc(var(--spacing) * 32);
   }
   .w-36 {
     width: calc(var(--spacing) * 36);
@@ -899,9 +884,6 @@
   .rounded-3xl {
     border-radius: var(--radius-3xl);
   }
-  .rounded-\[28px\] {
-    border-radius: 28px;
-  }
   .rounded-full {
     border-radius: calc(infinity * 1px);
   }
@@ -1067,9 +1049,6 @@
   .bg-\[\#FAF6EC\] {
     background-color: #FAF6EC;
   }
-  .bg-\[\#FAF6EC\]\/80 {
-    background-color: color-mix(in oklab, #FAF6EC 80%, transparent);
-  }
   .bg-\[\#FAF6EC\]\/85 {
     background-color: color-mix(in oklab, #FAF6EC 85%, transparent);
   }
@@ -1096,10 +1075,6 @@
   }
   .bg-white\/95 {
     background-color: color-mix(in oklab, #FFFFFF 95%, transparent);
-  }
-  .bg-gradient-to-b {
-    --tw-gradient-position: to bottom in oklab;
-    background-image: linear-gradient(var(--tw-gradient-stops));
   }
   .bg-gradient-to-br {
     --tw-gradient-position: to bottom right in oklab;
@@ -1139,10 +1114,6 @@
   }
   .from-\[\#FAF6EC\] {
     --tw-gradient-from: #FAF6EC;
-    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
-  }
-  .from-transparent {
-    --tw-gradient-from: transparent;
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
   .from-white {
@@ -1211,10 +1182,6 @@
   }
   .to-\[\#EAF0E9\]\/60 {
     --tw-gradient-to: color-mix(in oklab, #EAF0E9 60%, transparent);
-    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
-  }
-  .to-\[\#EAF0E9\]\/65 {
-    --tw-gradient-to: color-mix(in oklab, #EAF0E9 65%, transparent);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
   .to-\[\#EAF0E9\]\/70 {
@@ -1346,9 +1313,6 @@
   .py-5 {
     padding-block: calc(var(--spacing) * 5);
   }
-  .py-7 {
-    padding-block: calc(var(--spacing) * 7);
-  }
   .py-8 {
     padding-block: calc(var(--spacing) * 8);
   }
@@ -1382,6 +1346,9 @@
   .pt-8 {
     padding-top: calc(var(--spacing) * 8);
   }
+  .pt-24 {
+    padding-top: calc(var(--spacing) * 24);
+  }
   .pt-28 {
     padding-top: calc(var(--spacing) * 28);
   }
@@ -1414,6 +1381,9 @@
   }
   .pb-12 {
     padding-bottom: calc(var(--spacing) * 12);
+  }
+  .pb-14 {
+    padding-bottom: calc(var(--spacing) * 14);
   }
   .pb-16 {
     padding-bottom: calc(var(--spacing) * 16);
@@ -1730,6 +1700,10 @@
     --tw-shadow: 0 16px 44px var(--tw-shadow-color, rgba(18,60,50,0.06));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
+  .shadow-\[0_16px_46px_rgba\(18\,60\,50\,0\.06\)\] {
+    --tw-shadow: 0 16px 46px var(--tw-shadow-color, rgba(18,60,50,0.06));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
   .shadow-\[0_18px_46px_rgba\(18\,60\,50\,0\.08\)\] {
     --tw-shadow: 0 18px 46px var(--tw-shadow-color, rgba(18,60,50,0.08));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -1744,10 +1718,6 @@
   }
   .shadow-\[0_20px_50px_rgba\(18\,60\,50\,0\.06\)\] {
     --tw-shadow: 0 20px 50px var(--tw-shadow-color, rgba(18,60,50,0.06));
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-  .shadow-\[0_20px_54px_rgba\(18\,60\,50\,0\.08\)\] {
-    --tw-shadow: 0 20px 54px var(--tw-shadow-color, rgba(18,60,50,0.08));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .shadow-lg {
@@ -1950,9 +1920,6 @@
     .sm\:mb-10 {
       margin-bottom: calc(var(--spacing) * 10);
     }
-    .sm\:mb-12 {
-      margin-bottom: calc(var(--spacing) * 12);
-    }
     .sm\:block {
       display: block;
     }
@@ -1977,14 +1944,14 @@
     .sm\:h-11 {
       height: calc(var(--spacing) * 11);
     }
+    .sm\:h-14 {
+      height: calc(var(--spacing) * 14);
+    }
     .sm\:h-18 {
       height: calc(var(--spacing) * 18);
     }
     .sm\:h-20 {
       height: calc(var(--spacing) * 20);
-    }
-    .sm\:h-24 {
-      height: calc(var(--spacing) * 24);
     }
     .sm\:h-36 {
       height: calc(var(--spacing) * 36);
@@ -2124,14 +2091,8 @@
     .sm\:px-9 {
       padding-inline: calc(var(--spacing) * 9);
     }
-    .sm\:px-10 {
-      padding-inline: calc(var(--spacing) * 10);
-    }
     .sm\:py-4 {
       padding-block: calc(var(--spacing) * 4);
-    }
-    .sm\:py-9 {
-      padding-block: calc(var(--spacing) * 9);
     }
     .sm\:py-16 {
       padding-block: calc(var(--spacing) * 16);
@@ -2142,14 +2103,20 @@
     .sm\:py-24 {
       padding-block: calc(var(--spacing) * 24);
     }
+    .sm\:pt-32 {
+      padding-top: calc(var(--spacing) * 32);
+    }
     .sm\:pt-36 {
       padding-top: calc(var(--spacing) * 36);
     }
     .sm\:pb-16 {
       padding-bottom: calc(var(--spacing) * 16);
     }
-    .sm\:pb-24 {
-      padding-bottom: calc(var(--spacing) * 24);
+    .sm\:pb-22 {
+      padding-bottom: calc(var(--spacing) * 22);
+    }
+    .sm\:text-left {
+      text-align: left;
     }
     .sm\:text-2xl {
       font-size: var(--text-2xl);
@@ -2174,10 +2141,6 @@
     .sm\:text-sm {
       font-size: var(--text-sm);
       line-height: var(--tw-leading, var(--text-sm--line-height));
-    }
-    .sm\:text-xl {
-      font-size: var(--text-xl);
-      line-height: var(--tw-leading, var(--text-xl--line-height));
     }
     .sm\:text-xs {
       font-size: var(--text-xs);
@@ -2262,9 +2225,6 @@
     .lg\:hidden {
       display: none;
     }
-    .lg\:h-28 {
-      height: calc(var(--spacing) * 28);
-    }
     .lg\:h-\[80px\] {
       height: 80px;
     }
@@ -2325,14 +2285,6 @@
     .lg\:pb-20 {
       padding-bottom: calc(var(--spacing) * 20);
     }
-    .lg\:text-2xl {
-      font-size: var(--text-2xl);
-      line-height: var(--tw-leading, var(--text-2xl--line-height));
-    }
-    .lg\:text-3xl {
-      font-size: var(--text-3xl);
-      line-height: var(--tw-leading, var(--text-3xl--line-height));
-    }
     .lg\:text-5xl {
       font-size: var(--text-5xl);
       line-height: var(--tw-leading, var(--text-5xl--line-height));
@@ -2342,9 +2294,6 @@
     }
     .lg\:text-\[42px\] {
       font-size: 42px;
-    }
-    .lg\:text-\[46px\] {
-      font-size: 46px;
     }
   }
   @media (width >= 80rem) {

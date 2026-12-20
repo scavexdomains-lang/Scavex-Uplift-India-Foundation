@@ -759,28 +759,27 @@ function all87ObjectivesSectionHtml() {
 
 // 1. HOME (public/index.html)
 const homeBody = `
-<section class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 light-mesh-hero overflow-hidden border-b border-[#123C32]/10">
+<section class="relative pt-24 pb-14 sm:pt-32 sm:pb-22 light-mesh-hero overflow-hidden border-b border-[#123C32]/10">
   <div aria-hidden="true" class="absolute inset-0 light-institutional-grid opacity-75 pointer-events-none"></div>
   <div class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8">
-    <div class="mb-8 sm:mb-12">
-      <div class="max-w-3xl mx-auto rounded-[28px] bg-gradient-to-b from-[#F8F7F2] via-white to-[#EAF0E9]/65 backdrop-blur-md border-2 border-[#C6A052]/50 px-6 py-7 sm:px-10 sm:py-9 text-center shadow-[0_20px_54px_rgba(18,60,50,0.08)] logo-halo-pulse relative overflow-hidden">
-        <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#123C32] via-[#C6A052] to-[#087D58]"></div>
-        <div aria-hidden="true" class="absolute -left-12 -top-12 w-40 h-40 rounded-full bg-[#EAF0E9]/70 blur-2xl pointer-events-none"></div>
-        <div aria-hidden="true" class="absolute -right-12 -bottom-12 w-40 h-40 rounded-full bg-[#FAF6EC]/80 blur-2xl pointer-events-none"></div>
-        <div class="relative z-10 flex flex-col items-center">
-          <img src="/images/scavex-logo.webp" alt="Scavex Uplift India Foundation Official Logo" width="1560" height="463" fetchpriority="high" class="h-16 sm:h-24 lg:h-28 w-auto object-contain mx-auto" />
-          <div aria-hidden="true" class="w-32 sm:w-44 h-[2px] my-4 bg-gradient-to-r from-transparent via-[#C6A052] to-transparent"></div>
-          <p class="font-brand text-xs sm:text-xl lg:text-2xl font-bold uppercase text-[#123C32] leading-snug tracking-[0.06em] sm:tracking-[0.14em]">SCAVEX UPLIFT INDIA FOUNDATION</p>
-          <p class="font-editorial italic text-xl sm:text-2xl lg:text-3xl font-semibold text-[#087D58] mt-1.5 leading-snug">${esc(SITE_META.tagline)}</p>
-        </div>
-      </div>
-    </div>
-
     <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       <div class="lg:col-span-6 space-y-6">
-        <div class="rounded-2xl bg-white border border-[#123C32]/12 p-5 sm:p-8 shadow-[0_14px_40px_rgba(18,60,50,0.06)] relative overflow-hidden">
-          <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#087D58] via-[#C6A052] to-[#123C32]"></div>
-          <h1 class="font-display font-bold text-2xl sm:text-4xl lg:text-[46px] text-[#123C32] leading-[1.15] tracking-tight">Building Opportunities. <span class="text-[#087D58]">Empowering Communities.</span> Creating Lasting Change.</h1>
+        <div class="rounded-3xl bg-white border border-[#123C32]/12 p-5 sm:p-8 shadow-[0_16px_46px_rgba(18,60,50,0.06)] relative overflow-hidden">
+          <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#123C32] via-[#087D58] to-[#C6A052]"></div>
+          <div aria-hidden="true" class="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-[#EAF0E9]/70 blur-2xl pointer-events-none"></div>
+
+          <div class="relative z-10 space-y-5">
+            <div class="flex flex-col items-center text-center sm:items-start sm:text-left space-y-3 pb-5 border-b border-[#123C32]/10">
+              <img src="/images/scavex-logo.webp" alt="Scavex Uplift India Foundation Official Logo" width="1560" height="463" fetchpriority="high" class="h-11 sm:h-14 w-auto object-contain" />
+              <div class="space-y-1">
+                <p class="font-brand text-[11px] sm:text-sm font-bold uppercase text-[#123C32] tracking-[0.08em] sm:tracking-[0.14em] leading-snug">SCAVEX UPLIFT INDIA FOUNDATION</p>
+                <p class="font-editorial italic text-xl sm:text-2xl font-semibold text-[#087D58] leading-snug">${esc(SITE_META.tagline)}</p>
+              </div>
+              <div aria-hidden="true" class="h-[2px] w-16 bg-gradient-to-r from-[#087D58] to-[#C6A052] rounded-full"></div>
+            </div>
+
+            <h1 class="font-display font-bold text-2xl sm:text-4xl lg:text-[42px] text-[#123C32] leading-[1.15] tracking-tight">Building Opportunities. <span class="text-[#087D58]">Empowering Communities.</span> Creating Lasting Change.</h1>
+          </div>
         </div>
         <div class="space-y-3 text-[15px] sm:text-[17px] text-[#252B29]/85 leading-relaxed">
           <p><span class="font-brand text-[0.82em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span> is committed to advancing education, social welfare, environmental sustainability, community development, cultural preservation and public awareness through charitable and development-oriented initiatives.</p>
