@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { Suspense, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -53,27 +53,44 @@ function loadRazorpayCheckoutScript(): Promise<boolean> {
   });
 }
 
-export function DonationExperience() {
+function DonationQuerySync({
+  onSync,
+}: {
+  onSync: (purpose?: string, amount?: number) => void;
+}) {
   const searchParams = useSearchParams();
-  const initialPurpose = searchParams.get("purpose") || undefined;
-  const initialAmountRaw = Number(searchParams.get("amount"));
-  const hasValidInitialAmount = Number.isFinite(initialAmountRaw) && initialAmountRaw >= 1;
-  const isPresetMatch = SUGGESTED_DONATION_AMOUNTS.includes(
-    initialAmountRaw as (typeof SUGGESTED_DONATION_AMOUNTS)[number]
-  );
+  const purpose = searchParams.get("purpose") || undefined;
+  const amountRaw = Number(searchParams.get("amount"));
+  const amount = Number.isFinite(amountRaw) && amountRaw >= 1 ? amountRaw : undefined;
 
-  const defaultPurpose =
-    DONATION_CATEGORIES.find((c) => c.title === initialPurpose)?.title ||
-    DONATION_CATEGORIES[8].title;
+  useEffect(() => {
+    if (purpose || amount) {
+      onSync(purpose, amount);
+    }
+  }, [purpose, amount, onSync]);
 
+  return null;
+}
+
+export function DonationExperience() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [selectedPurpose, setSelectedPurpose] = useState<string>(defaultPurpose);
-  const [selectedPreset, setSelectedPreset] = useState<number | "custom">(
-    hasValidInitialAmount ? (isPresetMatch ? initialAmountRaw : "custom") : 1000
-  );
-  const [customAmount, setCustomAmount] = useState<string>(
-    hasValidInitialAmount ? String(initialAmountRaw) : "1000"
-  );
+  const [selectedPurpose, setSelectedPurpose] = useState<string>(DONATION_CATEGORIES[8].title);
+  const [selectedPreset, setSelectedPreset] = useState<number | "custom">(1000);
+  const [customAmount, setCustomAmount] = useState<string>("1000");
+
+  const handleQuerySync = React.useCallback((purpose?: string, amount?: number) => {
+    if (purpose) {
+      const matched = DONATION_CATEGORIES.find((c) => c.title === purpose);
+      if (matched) setSelectedPurpose(matched.title);
+    }
+    if (amount) {
+      const isPreset = SUGGESTED_DONATION_AMOUNTS.includes(
+        amount as (typeof SUGGESTED_DONATION_AMOUNTS)[number]
+      );
+      setSelectedPreset(isPreset ? amount : "custom");
+      setCustomAmount(String(amount));
+    }
+  }, []);
 
   // Donor form state
   const [donorType, setDonorType] = useState<"Individual" | "Organisation">("Individual");
@@ -457,6 +474,9 @@ export function DonationExperience() {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <DonationQuerySync onSync={handleQuerySync} />
+      </Suspense>
       {/* SECTION 02 — DONATION CATEGORIES */}
       <section className="py-16 sm:py-20 bg-[#F8F7F2] border-b border-[#123C32]/10">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">

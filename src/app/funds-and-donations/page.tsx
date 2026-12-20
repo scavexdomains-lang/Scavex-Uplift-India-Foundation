@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import Link from "next/link";
 import { ArrowDown, ShieldCheck, FileCheck2, Lock } from "lucide-react";
 import { DonationExperience } from "@/components/DonationExperience";
@@ -62,15 +62,7 @@ export default function FundsAndDonationsPage() {
       </section>
 
       {/* Sections 02–06 — Interactive Categories, Amount, Form, Razorpay Checkout, Receipt */}
-      <Suspense
-        fallback={
-          <div className="py-20 text-center text-sm text-[#252B29]/70">
-            Loading contribution interface...
-          </div>
-        }
-      >
-        <DonationExperience />
-      </Suspense>
+      <DonationExperience />
 
       {/* Section 08 — Donation Transparency */}
       <section className="py-16 sm:py-20 bg-white border-t border-[#123C32]/10">
