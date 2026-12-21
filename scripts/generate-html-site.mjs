@@ -2492,4 +2492,101 @@ fs.writeFileSync(path.join(OUT_DIR, "sitemap-pages.xml"), sitemapPagesXml, "utf8
 fs.writeFileSync(path.join(OUT_DIR, "sitemap-images.xml"), sitemapImagesXml, "utf8");
 fs.writeFileSync(path.join(OUT_DIR, "sitemap-services.xml"), sitemapServicesXml, "utf8");
 fs.writeFileSync(path.join(OUT_DIR, "sitemap-index.xml"), sitemapIndexXml, "utf8");
-console.log("Generated separate XML sitemaps: sitemap-pages.xml, sitemap-images.xml, sitemap-services.xml, sitemap-index.xml");
+
+// Primary public/sitemap.xml (full urlset with Google Image tags for immediate Search Console indexing)
+const sitemapMainXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>${baseUrl}</loc>
+    <lastmod>${todayIso}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>${baseUrl}/images/og-logo-card.jpg</image:loc>
+      <image:title>${esc(SITE_META.name)}</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>${baseUrl}${REPRESENTATIVE_IMAGES.heroCommunity.src}</image:loc>
+      <image:title>${esc(REPRESENTATIVE_IMAGES.heroCommunity.alt)}</image:title>
+    </image:image>
+  </url>
+${pageEntries
+  .filter((p) => p.path !== "/")
+  .map(
+    (p) => `  <url>
+    <loc>${baseUrl}${p.path}</loc>
+    <lastmod>${todayIso}</lastmod>
+    <changefreq>${p.changefreq}</changefreq>
+    <priority>${p.priority}</priority>
+  </url>`
+  )
+  .join("\n")}
+</urlset>
+`;
+fs.writeFileSync(path.join(OUT_DIR, "sitemap.xml"), sitemapMainXml, "utf8");
+
+// Static public/robots.txt so both static hosting (public/) and Next.js serve /robots.txt with 200 OK
+const robotsTxt = `User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-Agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-Agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-Agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-Agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-Agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-Agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-Agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-Agent: anthropic-ai
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-Agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-Agent: Applebot-Extended
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+Host: ${baseUrl}
+Sitemap: ${baseUrl}/sitemap.xml
+Sitemap: ${baseUrl}/sitemap-index.xml
+Sitemap: ${baseUrl}/sitemap-pages.xml
+Sitemap: ${baseUrl}/sitemap-images.xml
+Sitemap: ${baseUrl}/sitemap-services.xml
+`;
+fs.writeFileSync(path.join(OUT_DIR, "robots.txt"), robotsTxt, "utf8");
+console.log("Generated public/sitemap.xml, public/robots.txt, and separate XML sitemaps");

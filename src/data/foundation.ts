@@ -4,7 +4,7 @@ const resolvedSiteUrl = (
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
-      : "https://scavexuplift.org")
+      : "https://www.scavexfoundation.org")
 ).replace(/\/$/, "");
 
 export const SITE_META = {

@@ -5,15 +5,15 @@
 Scavex Uplift India Foundation is an Indian charitable, non-profit foundation dedicated to advancing education, skill development, civic empowerment, environmental sustainability, sustainable agriculture, women welfare, healthcare awareness, cultural heritage preservation, and sports development.
 
 ## Core Pages
-- [Home](https://scavexuplift.org/): Overview of mission, 7 institutional pillars, and charitable programmes.
-- [About](https://scavexuplift.org/about): Institutional profile, vision, mission, philosophy, and 7 core pillars.
-- [Charity Services](https://scavexuplift.org/charity-services): Directory of all 8 charitable focus areas and objectives.
-- [Funds and Donations](https://scavexuplift.org/funds-and-donations): Donate securely via Razorpay (razorpay.me/@scavexupliftindiafoundation); official receipts issued within 24 hours.
-- [CSR & FCRA](https://scavexuplift.org/csr-and-fcra): Corporate Social Responsibility (CSR) partnerships and FCRA statutory compliance disclosures.
-- [Join With Us](https://scavexuplift.org/join-with-us): Volunteer applications, mentoring, and institutional collaboration.
-- [Gallery](https://scavexuplift.org/gallery): Representative visuals and foundation media archive.
-- [Contact Us](https://scavexuplift.org/contact-us): Official online enquiry portal.
-- [Policies & Disclosures](https://scavexuplift.org/policies): Privacy, Terms, Donation, Refund, Volunteer Disclaimer, and Financial Transparency disclosures.
+- [Home](https://www.scavexfoundation.org/): Overview of mission, 7 institutional pillars, and charitable programmes.
+- [About](https://www.scavexfoundation.org/about): Institutional profile, vision, mission, philosophy, and 7 core pillars.
+- [Charity Services](https://www.scavexfoundation.org/charity-services): Directory of all 8 charitable focus areas and objectives.
+- [Funds and Donations](https://www.scavexfoundation.org/funds-and-donations): Donate securely via Razorpay (razorpay.me/@scavexupliftindiafoundation); official receipts issued within 24 hours.
+- [CSR & FCRA](https://www.scavexfoundation.org/csr-and-fcra): Corporate Social Responsibility (CSR) partnerships and FCRA statutory compliance disclosures.
+- [Join With Us](https://www.scavexfoundation.org/join-with-us): Volunteer applications, mentoring, and institutional collaboration.
+- [Gallery](https://www.scavexfoundation.org/gallery): Representative visuals and foundation media archive.
+- [Contact Us](https://www.scavexfoundation.org/contact-us): Official online enquiry portal.
+- [Policies & Disclosures](https://www.scavexfoundation.org/policies): Privacy, Terms, Donation, Refund, Volunteer Disclaimer, and Financial Transparency disclosures.
 
 ## Seven Institutional Pillars
 - **01. Education and Knowledge Development**: Advancing academic education, vocational and skill development, language learning, cinema and media education, traditional herbal knowledge, employability, entrepreneurship, and livelihood opportunities.
@@ -26,9 +26,9 @@ Scavex Uplift India Foundation is an Indian charitable, non-profit foundation de
 
 ## Regional Focus & Service Area
 - **Primary Regions**: Coimbatore, Pollachi, Tamil Nadu, and pan-India outreach.
-- **Official Donation Channel**: Razorpay (https://razorpay.me/@scavexupliftindiafoundation) via [Funds and Donations](https://scavexuplift.org/funds-and-donations). Official receipts are issued within 24 hours.
+- **Official Donation Channel**: Razorpay (https://razorpay.me/@scavexupliftindiafoundation) via [Funds and Donations](https://www.scavexfoundation.org/funds-and-donations). Official receipts are issued within 24 hours.
 - **Statutory Note**: Voluntary donations are received in accordance with applicable Indian laws; 80G/12AB tax exemption claims are not implied unless separately verified and disclosed.
 
 ## Extended Reference & Sitemaps
-- [Full Knowledge Base (llms-full.txt)](https://scavexuplift.org/llms-full.txt): Complete structured details of all focus areas, donation categories, volunteer pathways, charter clauses, and policies.
-- [Master Sitemap Index](https://scavexuplift.org/sitemap-index.xml)
+- [Full Knowledge Base (llms-full.txt)](https://www.scavexfoundation.org/llms-full.txt): Complete structured details of all focus areas, donation categories, volunteer pathways, charter clauses, and policies.
+- [Master Sitemap Index](https://www.scavexfoundation.org/sitemap-index.xml)

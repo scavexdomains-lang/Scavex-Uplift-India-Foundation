@@ -1,4 +1,4 @@
-Contact: https://scavexuplift.org/contact-us
-Canonical: https://scavexuplift.org/.well-known/security.txt
+Contact: https://www.scavexfoundation.org/contact-us
+Canonical: https://www.scavexfoundation.org/.well-known/security.txt
 Preferred-Languages: en
 Expires: 2027-12-31T23:59:59.000Z

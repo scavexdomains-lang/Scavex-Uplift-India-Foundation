@@ -1,0 +1,61 @@
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-Agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-Agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-Agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-Agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-Agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-Agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-Agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-Agent: anthropic-ai
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-Agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-Agent: Applebot-Extended
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+Host: https://www.scavexfoundation.org
+Sitemap: https://www.scavexfoundation.org/sitemap.xml
+Sitemap: https://www.scavexfoundation.org/sitemap-index.xml
+Sitemap: https://www.scavexfoundation.org/sitemap-pages.xml
+Sitemap: https://www.scavexfoundation.org/sitemap-images.xml
+Sitemap: https://www.scavexfoundation.org/sitemap-services.xml

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.scavexfoundation.org</loc>
+    <lastmod>2026-12-21T12:20:19.640Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.scavexfoundation.org/images/og-logo-card.jpg</image:loc>
+      <image:title>Scavex Uplift India Foundation</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.scavexfoundation.org/images/hero-community.webp</image:loc>
+      <image:title>Representative documentary visual of community educators and learners collaborating outdoors</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.scavexfoundation.org/about</loc>
+    <lastmod>2026-12-21T12:20:19.640Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.scavexfoundation.org/charity-services</loc>
+    <lastmod>2026-12-21T12:20:19.640Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.scavexfoundation.org/funds-and-donations</loc>
+    <lastmod>2026-12-21T12:20:19.640Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.scavexfoundation.org/csr-and-fcra</loc>
+    <lastmod>2026-12-21T12:20:19.640Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.scavexfoundation.org/join-with-us</loc>
+    <lastmod>2026-12-21T12:20:19.640Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.scavexfoundation.org/gallery</loc>
+    <lastmod>2026-12-21T12:20:19.640Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.scavexfoundation.org/contact-us</loc>
+    <lastmod>2026-12-21T12:20:19.640Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.scavexfoundation.org/policies</loc>
+    <lastmod>2026-12-21T12:20:19.640Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>
