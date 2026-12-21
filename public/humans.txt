@@ -1,0 +1,8 @@
+/* TEAM */
+Organization: Scavex Uplift India Foundation
+Motto: Igniting India Infinitely
+Location: Coimbatore, Pollachi, Tamil Nadu, India
+Site: https://scavexuplift.org
+
+/* PURPOSE */
+Advancing education, skill development, civic empowerment, environmental sustainability, sustainable agriculture, women welfare, healthcare awareness, cultural heritage preservation, and sports development across India.

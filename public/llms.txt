@@ -24,5 +24,11 @@ Scavex Uplift India Foundation is an Indian charitable, non-profit foundation de
 - **06. Culture, Spirituality and Heritage**: Supporting cultural preservation, traditional knowledge systems, astrology and cultural sciences awareness, spirituality, temple construction initiatives, and spiritual tourism subject to applicable laws.
 - **07. Sports, Cricket and Scientific Awareness**: Promoting sports education, cricket coaching, tournaments, talent identification, sporting infrastructure, lawful collaboration with recognised cricket bodies, alongside science, life sciences, and space research awareness.
 
-## Extended Reference
+## Regional Focus & Service Area
+- **Primary Regions**: Coimbatore, Pollachi, Tamil Nadu, and pan-India outreach.
+- **Official Donation Channel**: Razorpay (https://razorpay.me/@scavexupliftindiafoundation) via [Funds and Donations](https://scavexuplift.org/funds-and-donations). Official receipts are issued within 24 hours.
+- **Statutory Note**: Voluntary donations are received in accordance with applicable Indian laws; 80G/12AB tax exemption claims are not implied unless separately verified and disclosed.
+
+## Extended Reference & Sitemaps
 - [Full Knowledge Base (llms-full.txt)](https://scavexuplift.org/llms-full.txt): Complete structured details of all focus areas, donation categories, volunteer pathways, charter clauses, and policies.
+- [Master Sitemap Index](https://scavexuplift.org/sitemap-index.xml)

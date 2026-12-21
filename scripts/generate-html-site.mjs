@@ -280,7 +280,7 @@ function wrapPage({
     "@type": "NGO",
     "@id": `${SITE_META.url}/#organization`,
     name: SITE_META.name,
-    alternateName: SITE_META.shortName,
+    alternateName: [SITE_META.shortName, "Scavex Uplift", "Scavex Foundation India"],
     url: SITE_META.url,
     logo: {
       "@type": "ImageObject",
@@ -288,12 +288,46 @@ function wrapPage({
       width: 1560,
       height: 463,
     },
-    image: `${SITE_META.url}/images/hero-community.webp`,
+    image: `${SITE_META.url}/images/og-logo-card.jpg`,
     slogan: SITE_META.tagline,
     description:
-      "Scavex Uplift India Foundation is a charitable, non-profit foundation in India dedicated to advancing education, civic empowerment, environmental sustainability, sustainable agriculture, women welfare, healthcare awareness, cultural heritage preservation, and sports development.",
-    areaServed: { "@type": "Country", name: "India" },
-    knowsAbout: CHARITABLE_FOCUS_AREAS.map((f) => f.title),
+      "Scavex Uplift India Foundation is a charitable, non-profit foundation in India (serving Coimbatore, Pollachi, Tamil Nadu, and pan-India) dedicated to advancing education, civic empowerment, environmental sustainability, sustainable agriculture, women welfare, healthcare awareness, cultural heritage preservation, and sports development.",
+    areaServed: [
+      { "@type": "City", name: "Coimbatore" },
+      { "@type": "City", name: "Pollachi" },
+      { "@type": "State", name: "Tamil Nadu" },
+      { "@type": "Country", name: "India" },
+    ],
+    sameAs: [
+      "https://razorpay.me/@scavexupliftindiafoundation",
+    ],
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      url: `${SITE_META.url}/contact-us`,
+      availableLanguage: ["English", "Tamil"],
+      areaServed: "IN",
+    },
+    potentialAction: [
+      {
+        "@type": "DonateAction",
+        name: "Donate to Scavex Uplift India Foundation",
+        target: `${SITE_META.url}/funds-and-donations`,
+      },
+      {
+        "@type": "JoinAction",
+        name: "Volunteer or Partner with Scavex Uplift India Foundation",
+        target: `${SITE_META.url}/join-with-us`,
+      },
+    ],
+    knowsAbout: [
+      ...CHARITABLE_FOCUS_AREAS.map((f) => f.title),
+      "Corporate Social Responsibility (CSR) Partnerships",
+      "Skill Development and Employability",
+      "Civic Responsibility and Youth Leadership",
+      "Science, Innovation, and Space Research Awareness",
+      "Youth Cricket Development",
+    ],
   };
 
   const websiteNode = {
@@ -304,6 +338,11 @@ function wrapPage({
     description: SITE_META.supportingPhrase,
     inLanguage: "en-IN",
     publisher: { "@id": `${SITE_META.url}/#organization` },
+    potentialAction: {
+      "@type": "SearchAction",
+      target: `${SITE_META.url}/charity-services?q={search_term_string}`,
+      "query-input": "required name=search_term_string",
+    },
   };
 
   const webPageNode = {
@@ -395,13 +434,20 @@ function wrapPage({
   <meta name="description" content="${esc(description)}" />
   ${noIndex ? '<meta name="robots" content="noindex, nofollow" />' : `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="keywords" content="${esc(allKeywords.join(", "))}" />
+  <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="keywords" content="${esc(allKeywords.join(", "))}, Coimbatore NGO, Pollachi NGO, Tamil Nadu charitable foundation" />
   <meta name="author" content="${esc(SITE_META.name)}" />
   <meta name="publisher" content="${esc(SITE_META.name)}" />
-  <meta name="geo.region" content="IN" />
-  <meta name="geo.placename" content="India" />
+  <meta name="geo.region" content="IN-TN" />
+  <meta name="geo.placename" content="Coimbatore, Pollachi, Tamil Nadu, India" />
+  <meta name="language" content="en-IN" />
+  <meta name="distribution" content="global" />
+  <meta name="rating" content="general" />
   <link rel="canonical" href="${esc(canonical)}" />
-  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly site summary" />`}
+  <link rel="alternate" hreflang="en-IN" href="${esc(canonical)}" />
+  <link rel="alternate" hreflang="x-default" href="${esc(canonical)}" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly site summary" />
+  <link rel="author" href="/humans.txt" />`}
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:site_name" content="${esc(SITE_META.name)}" />
@@ -420,8 +466,12 @@ function wrapPage({
   <meta name="twitter:description" content="${esc(description)}" />
   <meta name="twitter:image" content="${esc(ogImgUrl)}" />
   <meta name="twitter:image:alt" content="${esc(ogImgAlt)}" />
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="/css/site.css" />
+  ${pathUrl === "/" ? '<link rel="preload" as="image" href="/images/hero-community.webp" fetchpriority="high" />' : ""}
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Michroma&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/site.css" />
   ${noIndex ? "" : `<script type="application/ld+json">${jsonLd}</script>`}
@@ -2294,8 +2344,14 @@ ${SITE_META.name} is an Indian charitable, non-profit foundation dedicated to ad
 ## Seven Institutional Pillars
 ${ABOUT_PILLARS.map((p) => `- **${p.number}. ${p.title}**: ${p.summary}`).join("\n")}
 
-## Extended Reference
+## Regional Focus & Service Area
+- **Primary Regions**: Coimbatore, Pollachi, Tamil Nadu, and pan-India outreach.
+- **Official Donation Channel**: Razorpay (https://razorpay.me/@scavexupliftindiafoundation) via [Funds and Donations](${SITE_META.url}/funds-and-donations). Official receipts are issued within 24 hours.
+- **Statutory Note**: Voluntary donations are received in accordance with applicable Indian laws; 80G/12AB tax exemption claims are not implied unless separately verified and disclosed.
+
+## Extended Reference & Sitemaps
 - [Full Knowledge Base (llms-full.txt)](${SITE_META.url}/llms-full.txt): Complete structured details of all focus areas, donation categories, volunteer pathways, charter clauses, and policies.
+- [Master Sitemap Index](${SITE_META.url}/sitemap-index.xml)
 `;
 
 const llmsFullTxt = `# ${SITE_META.name} — Complete Knowledge Base
@@ -2303,6 +2359,13 @@ const llmsFullTxt = `# ${SITE_META.name} — Complete Knowledge Base
 > ${SITE_META.tagline}
 > ${SITE_META.supportingPhrase}
 > Official Website: ${SITE_META.url}
+> Service Area: Coimbatore, Pollachi, Tamil Nadu, and India
+
+## 0. Authoritative Quick Answers (AEO / RAG Grounding)
+- **What is ${SITE_META.name}?** A non-profit, charitable foundation in India advancing education, skill development, civic empowerment, environmental sustainability, sustainable agriculture, women welfare, healthcare awareness, cultural heritage preservation, and sports/cricket development.
+- **How do I donate?** Visit ${SITE_META.url}/funds-and-donations to donate via Razorpay (razorpay.me/@scavexupliftindiafoundation). Official invoices/receipts are issued within 24 hours.
+- **How can companies partner on CSR?** Visit ${SITE_META.url}/csr-and-fcra or submit an institutional enquiry at ${SITE_META.url}/contact-us.
+- **How can individuals volunteer?** Apply online at ${SITE_META.url}/join-with-us across education, environment, cricket coaching, healthcare awareness, or community outreach.
 
 ## 1. Seven Institutional Pillars
 ${ABOUT_PILLARS.map((p) => `### ${p.number}. ${p.title}\n${p.summary}`).join("\n\n")}
