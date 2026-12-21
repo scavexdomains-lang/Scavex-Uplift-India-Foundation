@@ -1,9 +1,18 @@
+const resolvedSiteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "https://scavexuplift.org")
+).replace(/\/$/, "");
+
 export const SITE_META = {
   name: "Scavex Uplift India Foundation",
   shortName: "Scavex Uplift",
   tagline: "Igniting India Infinitely",
   supportingPhrase: "Education. Empowerment. Sustainability. Social Responsibility.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://scavexuplift.org",
+  url: resolvedSiteUrl,
   // Only populate verified contact details if configured via official environment variables
   verifiedEmail: process.env.NEXT_PUBLIC_VERIFIED_EMAIL || "",
   verifiedPhone: process.env.NEXT_PUBLIC_VERIFIED_PHONE || "",

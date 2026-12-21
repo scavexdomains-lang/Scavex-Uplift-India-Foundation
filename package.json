@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run build:html && next build",
     "start": "next start",
     "build:html": "node scripts/generate-html-site.mjs && node scripts/build-css.mjs",
     "lint": "eslint",
