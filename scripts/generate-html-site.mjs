@@ -262,10 +262,10 @@ function wrapPage({
 }) {
   const fullTitle = pathUrl === "/" ? `${SITE_META.name} | ${SITE_META.tagline}` : `${title} | ${SITE_META.name}`;
   const canonical = `${SITE_META.url}${pathUrl === "/" ? "" : pathUrl}`;
-  const ogImgUrl = `${SITE_META.url}${ogImage?.src || "/images/hero-community.webp"}`;
-  const ogImgW = ogImage?.width || 1600;
-  const ogImgH = ogImage?.height || 900;
-  const ogImgAlt = ogImage?.alt || `${SITE_META.name} — ${SITE_META.tagline}`;
+  const ogImgUrl = `${SITE_META.url}/images/og-logo-card.jpg`;
+  const ogImgW = 1200;
+  const ogImgH = 630;
+  const ogImgAlt = `${SITE_META.name} — ${SITE_META.tagline}`;
   const allKeywords = [
     "Scavex Uplift India Foundation",
     "Scavex Uplift",
@@ -410,9 +410,11 @@ function wrapPage({
   <meta property="og:url" content="${esc(canonical)}" />
   <meta property="og:image" content="${esc(ogImgUrl)}" />
   <meta property="og:image:secure_url" content="${esc(ogImgUrl)}" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="${ogImgW}" />
   <meta property="og:image:height" content="${ogImgH}" />
   <meta property="og:image:alt" content="${esc(ogImgAlt)}" />
+  <meta itemprop="image" content="${esc(ogImgUrl)}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(fullTitle)}" />
   <meta name="twitter:description" content="${esc(description)}" />

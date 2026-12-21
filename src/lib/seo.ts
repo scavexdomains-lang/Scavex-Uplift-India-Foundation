@@ -13,7 +13,7 @@ export function buildPageMetadata(input: {
       ? `${SITE_META.name} | ${SITE_META.tagline}`
       : `${input.title} | ${SITE_META.name}`;
   const canonicalUrl = `${SITE_META.url}${input.path === "/" ? "" : input.path}`;
-  const ogImg = input.image?.src || "/images/hero-community.webp";
+  const ogImg = input.image?.src || "/images/og-logo-card.jpg";
 
   return {
     title: fullTitle,
