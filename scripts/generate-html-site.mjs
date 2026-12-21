@@ -766,6 +766,8 @@ function all87ObjectivesSectionHtml() {
   </div>`;
 }
 
+const RAZORPAY_ME_URL = "https://razorpay.me/@scavexupliftindiafoundation";
+
 // 1. HOME (public/index.html)
 const homeBody = `
 <section class="relative pt-24 pb-14 sm:pt-32 sm:pb-22 light-mesh-hero overflow-hidden border-b border-[#123C32]/10">
@@ -789,7 +791,7 @@ const homeBody = `
           <a href="/about" class="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-6 sm:px-7 py-3.5 rounded-xl bg-white border-2 border-[#C6A052] text-[#123C32] font-bold text-xs sm:text-sm tracking-[0.06em] sm:tracking-[0.08em] uppercase hover:bg-[#FAF6EC] shadow-sm text-center">EXPLORE OUR MANDATE &nearr;</a>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-          <a href="/funds-and-donations" class="p-3.5 rounded-xl bg-white/90 border border-[#123C32]/12 hover:border-[#087D58] transition-all flex sm:block items-center justify-between gap-2"><p class="font-display font-bold text-xs sm:text-sm text-[#123C32]">For Donors &rarr;</p><p class="text-[11px] text-[#252B29]/75 sm:mt-0.5">Razorpay + PDF Receipt</p></a>
+          <a href="${RAZORPAY_ME_URL}" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white/90 border border-[#123C32]/12 hover:border-[#087D58] transition-all flex sm:block items-center justify-between gap-2"><p class="font-display font-bold text-xs sm:text-sm text-[#123C32]">For Donors &rarr;</p><p class="text-[11px] text-[#252B29]/75 sm:mt-0.5">Direct Razorpay Portal</p></a>
           <a href="/join-with-us" class="p-3.5 rounded-xl bg-white/90 border border-[#123C32]/12 hover:border-[#087D58] transition-all flex sm:block items-center justify-between gap-2"><p class="font-display font-bold text-xs sm:text-sm text-[#123C32]">For Volunteers &rarr;</p><p class="text-[11px] text-[#252B29]/75 sm:mt-0.5">6 Participation Paths</p></a>
           <a href="/charity-services" class="p-3.5 rounded-xl bg-white/90 border border-[#123C32]/12 hover:border-[#087D58] transition-all flex sm:block items-center justify-between gap-2"><p class="font-display font-bold text-xs sm:text-sm text-[#123C32]">Service Charter &rarr;</p><p class="text-[11px] text-[#252B29]/75 sm:mt-0.5">${totalCats} Categories • ${totalSubs} Areas</p></a>
         </div>
@@ -813,7 +815,7 @@ const homeBody = `
       <div class="rounded-2xl bg-white/90 border border-[#123C32]/10 p-4 sm:px-5 sm:py-4 shadow-2xs flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4"><span class="font-display font-extrabold text-2xl sm:text-3xl text-[#087D58]">07</span><span class="text-xs sm:text-sm font-semibold text-[#123C32] leading-snug">Institutional Objective Pillars</span></div>
       <div class="rounded-2xl bg-white/90 border border-[#123C32]/10 p-4 sm:px-5 sm:py-4 shadow-2xs flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4"><span class="font-display font-extrabold text-2xl sm:text-3xl text-[#087D58]">${totalCats}</span><span class="text-xs sm:text-sm font-semibold text-[#123C32] leading-snug">Charity Service Categories</span></div>
       <div class="rounded-2xl bg-white/90 border border-[#123C32]/10 p-4 sm:px-5 sm:py-4 shadow-2xs flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4"><span class="font-display font-extrabold text-2xl sm:text-3xl text-[#087D58]">${totalSubs}</span><span class="text-xs sm:text-sm font-semibold text-[#123C32] leading-snug">Stated Focus Initiatives</span></div>
-      <div class="rounded-2xl bg-white/90 border border-[#123C32]/10 p-4 sm:px-5 sm:py-4 shadow-2xs flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4"><span class="font-display font-extrabold text-2xl sm:text-3xl text-[#087D58]">100%</span><span class="text-xs sm:text-sm font-semibold text-[#123C32] leading-snug">Verified Payments &amp; PDF Receipts</span></div>
+      <div class="rounded-2xl bg-white/90 border border-[#123C32]/10 p-4 sm:px-5 sm:py-4 shadow-2xs flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4"><span class="font-display font-extrabold text-2xl sm:text-3xl text-[#087D58]">24h</span><span class="text-xs sm:text-sm font-semibold text-[#123C32] leading-snug">Official Invoice / Receipt Delivery</span></div>
     </div>
 
     <div class="mt-8 rounded-2xl bg-white/95 border border-[#C6A052]/40 p-5 sm:p-6 shadow-sm">
@@ -825,7 +827,7 @@ const homeBody = `
         <ol class="grid sm:grid-cols-3 gap-3 flex-1 max-w-3xl text-xs">
           <li><a href="#core-objectives" class="flex items-start gap-2.5 p-3 rounded-xl bg-[#F8F7F2] hover:bg-[#EAF0E9] border border-[#123C32]/10 transition-colors"><span class="w-6 h-6 rounded-full bg-[#123C32] text-[#E9D8AE] font-mono font-bold flex items-center justify-center shrink-0">1</span><span><strong class="block text-[#123C32]">Explore 7 Pillars</strong><span class="text-[#252B29]/75">See what we work for below</span></span></a></li>
           <li><a href="/charity-services" class="flex items-start gap-2.5 p-3 rounded-xl bg-[#F8F7F2] hover:bg-[#EAF0E9] border border-[#123C32]/10 transition-colors"><span class="w-6 h-6 rounded-full bg-[#123C32] text-[#E9D8AE] font-mono font-bold flex items-center justify-center shrink-0">2</span><span><strong class="block text-[#123C32]">Browse ${totalCats} Categories</strong><span class="text-[#252B29]/75">Search all ${totalSubs} initiatives</span></span></a></li>
-          <li><a href="/funds-and-donations" class="flex items-start gap-2.5 p-3 rounded-xl bg-[#F8F7F2] hover:bg-[#EAF0E9] border border-[#123C32]/10 transition-colors"><span class="w-6 h-6 rounded-full bg-[#087D58] text-white font-mono font-bold flex items-center justify-center shrink-0">3</span><span><strong class="block text-[#123C32]">Donate or Volunteer</strong><span class="text-[#252B29]/75">3 steps + official PDF receipt</span></span></a></li>
+          <li><a href="/funds-and-donations" class="flex items-start gap-2.5 p-3 rounded-xl bg-[#F8F7F2] hover:bg-[#EAF0E9] border border-[#123C32]/10 transition-colors"><span class="w-6 h-6 rounded-full bg-[#087D58] text-white font-mono font-bold flex items-center justify-center shrink-0">3</span><span><strong class="block text-[#123C32]">Donate With Confidence</strong><span class="text-[#252B29]/75">Razorpay + 24h official invoice</span></span></a></li>
         </ol>
       </div>
     </div>
@@ -944,54 +946,38 @@ const homeBody = `
 
 <section class="py-16 sm:py-24 bg-[#F8F7F2] border-b border-[#123C32]/10">
   <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-12">
-    ${headingBox({ eyebrow: "Support Our Mission", title: "Transparent Voluntary Funding & Instant Receipts", description: "Every voluntary contribution is processed via Razorpay with server-side signature verification and acknowledged with an official electronic PDF Donation Receipt.", align: "center", accent: "gold" })}
-    <div id="home-donor-showcase" class="grid lg:grid-cols-12 gap-8 items-stretch">
+    ${headingBox({ eyebrow: "Support Our Mission", title: "Pay With Confidence via Verified Razorpay", description: "Every voluntary contribution is processed directly through Razorpay's encrypted gateway (@scavexupliftindiafoundation), and you will receive your official receipt / invoice within 24 hours.", align: "center", accent: "gold" })}
+    <div class="grid lg:grid-cols-12 gap-8 items-stretch">
       <div class="lg:col-span-7 rounded-3xl bg-white border border-[#C6A052]/45 shadow-[0_18px_50px_rgba(18,60,50,0.08)] p-6 sm:p-9 flex flex-col justify-between space-y-6 relative overflow-hidden">
         <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#087D58] via-[#C6A052] to-[#123C32]"></div>
         <div class="space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="px-3 py-1 rounded-full bg-[#EAF0E9] text-[#087D58] text-xs font-bold uppercase tracking-wider">Direct Voluntary Support</span>
-            <span class="text-xs font-semibold text-[#123C32]/75">Razorpay Verified Gateway</span>
+            <span class="px-3.5 py-1 rounded-full bg-[#EAF0E9] text-[#087D58] text-xs font-bold uppercase tracking-wider">Direct Verified Razorpay Link</span>
+            <span class="text-xs font-semibold text-[#123C32]/75">UPI &bull; Cards &bull; NetBanking</span>
           </div>
           <h3 class="font-display font-bold text-2xl sm:text-3xl text-[#123C32]">Empower Our Charitable Mission Today</h3>
-          <div class="space-y-2.5">
-            <p class="text-xs font-bold uppercase tracking-wider text-[#123C32]">1. Select Suggested Contribution</p>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              ${SUGGESTED_DONATION_AMOUNTS.map((a) => `<button type="button" data-quick-amt="${a}" aria-pressed="${a === 2500 ? "true" : "false"}" class="min-h-[48px] px-3 py-2 rounded-xl text-sm font-bold border border-[#123C32]/12 bg-[#F8F7F2] text-[#123C32]">&#8377;${a.toLocaleString("en-IN")}</button>`).join("")}
-            </div>
-          </div>
-          <div class="space-y-2.5">
-            <label for="home-quick-purpose" class="block text-xs font-bold uppercase tracking-wider text-[#123C32]">2. Select Preferred Charitable Objective</label>
-            <select id="home-quick-purpose" class="field-control font-medium">
-              ${DONATION_CATEGORIES.map((c) => `<option value="${esc(c.title)}" data-desc="${esc(c.description)}">${esc(c.title)}</option>`).join("")}
-            </select>
-            <p data-quick-purpose-desc class="text-xs text-[#252B29]/75"></p>
+          <p class="text-sm sm:text-base text-[#252B29]/85 leading-relaxed">Support education, skill development, sustainability, agriculture, healthcare awareness, women's welfare, cultural preservation, and sports development. Contribute any voluntary amount safely without worry.</p>
+          <div class="rounded-2xl bg-[#EAF0E9]/85 border border-[#087D58]/25 p-4 sm:p-5 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-[#123C32] text-[#E9D8AE] font-bold text-sm flex items-center justify-center shrink-0" aria-hidden="true">&#10003;</span>
+            <p class="text-sm text-[#123C32] leading-relaxed"><strong>Pay With Confidence:</strong> Transactions run on Razorpay's official SSL-encrypted checkout (<span class="font-mono text-xs">@scavexupliftindiafoundation</span>), and you will receive your official donation receipt / invoice within <strong>24 hours</strong>.</p>
           </div>
         </div>
-        <div class="pt-4 border-t border-[#123C32]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div><p class="text-[11px] uppercase tracking-wider text-[#252B29]/60 font-bold">Selected Contribution</p><p data-quick-amt-display class="font-display font-bold text-2xl text-[#087D58]">&#8377;2,500</p></div>
-          <a id="home-quick-proceed" href="/funds-and-donations" class="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md"><span data-quick-proceed-label>Proceed to Contribute &#8377;2,500</span> &rarr;</a>
+        <div class="pt-4 border-t border-[#123C32]/10 flex flex-col sm:flex-row sm:items-center gap-3.5">
+          <a href="${RAZORPAY_ME_URL}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2.5 min-h-[54px] px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md hover:opacity-95 text-center">CLICK HERE TO DONATE US &rarr;</a>
+          <a href="/funds-and-donations" class="inline-flex items-center justify-center min-h-[54px] px-6 py-3.5 rounded-xl bg-white border-2 border-[#C6A052] text-[#123C32] font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#FAF6EC] text-center">View Focus Areas</a>
         </div>
       </div>
       <div class="lg:col-span-5 rounded-3xl bg-gradient-to-br from-[#F8F7F2] via-white to-[#FAF6EC] border border-[#123C32]/12 p-6 sm:p-8 flex flex-col justify-between space-y-6">
-        <div class="rounded-2xl bg-white border border-[#C6A052]/50 shadow-md overflow-hidden">
-          <div class="bg-[#123C32] px-4 py-3 flex items-center justify-between">
-            <div class="bg-white px-2 py-1 rounded"><img src="/images/scavex-logo.webp" alt="Scavex Logo Preview" width="1560" height="463" class="h-4 w-auto object-contain" /></div>
-            <span class="text-[10px] font-bold tracking-widest uppercase text-[#E9D8AE]">Official Receipt</span>
-          </div>
-          <div class="h-1 bg-[#C6A052]"></div>
-          <div class="p-4 space-y-3 text-xs">
-            <div class="flex justify-between pb-2 border-b border-[#123C32]/10"><span class="text-[#252B29]/65">Specimen Reference</span><span class="font-mono font-bold text-[#123C32]">SUIF-RCT-VERIFIED</span></div>
-            <div class="p-3 rounded-lg bg-[#EAF0E9]/70 flex items-center justify-between"><span class="font-semibold text-[#123C32]">Amount Acknowledged</span><span data-specimen-amt class="font-display font-bold text-base text-[#087D58]">&#8377;2,500</span></div>
-            <div class="flex flex-col sm:flex-row sm:justify-between gap-1 text-[11px]"><span>Purpose:</span><span data-specimen-purpose class="font-semibold text-[#123C32] leading-snug">${esc(DONATION_CATEGORIES[0].title)}</span></div>
-          </div>
+        <div class="space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-white border border-[#C6A052]/40 text-[#8B6821] text-[11px] font-bold uppercase tracking-wider">Why Donors Trust This Process</span>
+          <h4 class="font-display font-bold text-xl text-[#123C32]">Simple, Secure &amp; Accountable</h4>
+          <ul class="space-y-3 text-xs sm:text-sm text-[#252B29]/85">
+            <li class="p-3.5 rounded-xl bg-white border border-[#123C32]/10"><strong class="text-[#123C32] block">1. Direct Official Gateway</strong><span>Payments go straight to <span class="font-mono text-[#087D58]">razorpay.me/@scavexupliftindiafoundation</span>.</span></li>
+            <li class="p-3.5 rounded-xl bg-white border border-[#123C32]/10"><strong class="text-[#123C32] block">2. Instant Razorpay Confirmation</strong><span>Razorpay sends an immediate payment acknowledgement upon completion.</span></li>
+            <li class="p-3.5 rounded-xl bg-white border border-[#123C32]/10"><strong class="text-[#123C32] block">3. Official Invoice Within 24 Hours</strong><span>Our foundation desk issues your official donation receipt / invoice within 24 hours.</span></li>
+            <li class="p-3.5 rounded-xl bg-white border border-[#123C32]/10"><strong class="text-[#123C32] block">4. Dedicated Support Desk</strong><span>Reach us anytime via <a href="/contact-us" class="underline font-semibold text-[#087D58]">Contact Us</a> for any contribution query.</span></li>
+          </ul>
         </div>
-        <ol class="grid grid-cols-2 gap-2.5 text-xs">
-          <li class="p-2.5 rounded-xl bg-white border border-[#123C32]/10 font-semibold text-[#123C32]">01. Server Order Validation</li>
-          <li class="p-2.5 rounded-xl bg-white border border-[#123C32]/10 font-semibold text-[#123C32]">02. Razorpay Checkout</li>
-          <li class="p-2.5 rounded-xl bg-white border border-[#123C32]/10 font-semibold text-[#123C32]">03. Cryptographic Verify</li>
-          <li class="p-2.5 rounded-xl bg-white border border-[#123C32]/10 font-semibold text-[#123C32]">04. Official PDF Receipt</li>
-        </ol>
       </div>
     </div>
   </div>
@@ -1003,9 +989,9 @@ const homeBody = `
     <div class="max-w-4xl mx-auto space-y-6">
       <div class="text-center space-y-2"><span class="text-xs font-bold uppercase tracking-[0.2em] text-[#087D58]">Donor &amp; Governance Clarity</span><h2 class="font-display font-bold text-2xl sm:text-3xl text-[#123C32]">Frequently Asked Questions</h2></div>
       <div class="institutional-accordion space-y-3">
-        <details><summary>How are voluntary donations processed and verified?</summary><div class="px-6 pb-5 text-sm text-[#252B29]/85 leading-relaxed">All online contributions are validated on our server before creating a Razorpay order. Our backend cryptographically verifies the Razorpay signature and confirms captured status before issuing your official PDF Donation Receipt.</div></details>
-        <details><summary>Are contributions tied exclusively to a single project or restricted fund?</summary><div class="px-6 pb-5 text-sm text-[#252B29]/85 leading-relaxed">Selecting a category records your preferred charitable focus. Unless a separate restricted-fund agreement is formally executed, voluntary contributions support the foundation's wider charitable objectives under applicable laws.</div></details>
-        <details><summary>What document do I receive after donating?</summary><div class="px-6 pb-5 text-sm text-[#252B29]/85 leading-relaxed">After server-side payment verification, you can immediately download an official electronic <strong>Donation Receipt</strong> (PDF)—not a GST commercial invoice. Tax exemption claims (such as 80G) are not implied unless separately notified.</div></details>
+        <details><summary>Is contributing through the Razorpay link safe?</summary><div class="px-6 pb-5 text-sm text-[#252B29]/85 leading-relaxed">Yes. Clicking Donate opens Razorpay's official SSL-encrypted checkout page (<code>https://razorpay.me/@scavexupliftindiafoundation</code>). Your UPI, card, or bank credentials are handled exclusively by Razorpay's PCI-DSS certified platform.</div></details>
+        <details><summary>When will I receive my official invoice or donation receipt?</summary><div class="px-6 pb-5 text-sm text-[#252B29]/85 leading-relaxed">Pay with confidence: you will receive an immediate payment confirmation from Razorpay, and our foundation will issue your official <strong>Donation Receipt / Invoice within 24 hours</strong> to your registered email/contact details.</div></details>
+        <details><summary>Are contributions tied exclusively to a single project or restricted fund?</summary><div class="px-6 pb-5 text-sm text-[#252B29]/85 leading-relaxed">Unless a separate restricted-fund agreement is formally executed, voluntary contributions support the foundation's wider charitable objectives across education, sustainability, community welfare, healthcare, heritage, and sports in accordance with applicable laws.</div></details>
       </div>
     </div>
     <div class="rounded-3xl bg-gradient-to-br from-[#F8F7F2] via-white to-[#FAF6EC] border-2 border-[#C6A052]/40 p-8 sm:p-12 lg:p-14 text-center space-y-6 shadow-[0_20px_50px_rgba(18,60,50,0.06)]">
@@ -1339,207 +1325,127 @@ const donationsBody = `
       <div class="lg:col-span-7 space-y-6">
         ${headingBox({ eyebrow: "Funds & Voluntary Contributions", title: "Your Contribution Can Support Meaningful Change", tag: "h1", accent: "gold" })}
         <div class="rounded-2xl bg-white/95 border border-[#123C32]/12 p-6 space-y-3 text-base sm:text-lg text-[#252B29]/85 leading-relaxed shadow-2xs">
-          <p>Support the charitable objectives of <span class="font-brand text-[0.82em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span> through voluntary contributions.</p>
+          <p>Support the charitable objectives of <span class="font-brand text-[0.82em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span> through voluntary contributions on our official Razorpay portal.</p>
           <p>Your contribution supports education, environmental sustainability, agricultural development, women's welfare, public health awareness, community development, cultural preservation and sports development.</p>
         </div>
       </div>
       <div class="lg:col-span-5">
         <div class="rounded-3xl bg-white border border-[#C6A052]/50 p-6 sm:p-7 shadow-[0_18px_48px_rgba(18,60,50,0.08)] space-y-5 relative overflow-hidden">
           <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#123C32] via-[#C6A052] to-[#087D58]"></div>
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-3 py-1 rounded-full bg-[#EAF0E9] text-[#087D58] text-xs font-bold uppercase tracking-wider">Verified Gateway</span>
-            <span class="font-mono text-xs font-bold text-[#8B6821]">INR Voluntary Support</span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-[#EAF0E9] text-[#087D58] text-xs font-bold uppercase tracking-wider">Verified Razorpay Portal</span>
+            <span class="font-mono text-[11px] font-bold text-[#8B6821]">@scavexupliftindiafoundation</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#EAF0E9]/70 border border-[#087D58]/25 text-xs sm:text-sm text-[#123C32] leading-relaxed">
+            <strong class="block font-display text-sm text-[#123C32] mb-1">&#10003; Pay With Confidence</strong>
+            Pay with confidence &mdash; you will receive the official invoice / donation receipt within <strong>24 hours</strong> after your contribution is completed.
           </div>
           <div class="grid grid-cols-2 gap-3 text-xs">
-            <div class="p-3.5 rounded-xl bg-[#F8F7F2] border border-[#123C32]/10 font-semibold text-[#123C32]">&#10003; Server Order Check</div>
-            <div class="p-3.5 rounded-xl bg-[#F8F7F2] border border-[#123C32]/10 font-semibold text-[#123C32]">&#10003; Razorpay Checkout</div>
-            <div class="p-3.5 rounded-xl bg-[#F8F7F2] border border-[#123C32]/10 font-semibold text-[#123C32]">&#10003; Cryptographic Verify</div>
-            <div class="p-3.5 rounded-xl bg-[#F8F7F2] border border-[#123C32]/10 font-semibold text-[#123C32]">&#10003; Instant PDF Receipt</div>
+            <div class="p-3.5 rounded-xl bg-[#F8F7F2] border border-[#123C32]/10 font-semibold text-[#123C32]">&#10003; Official Razorpay.me</div>
+            <div class="p-3.5 rounded-xl bg-[#F8F7F2] border border-[#123C32]/10 font-semibold text-[#123C32]">&#10003; Invoice Within 24h</div>
+            <div class="p-3.5 rounded-xl bg-[#F8F7F2] border border-[#123C32]/10 font-semibold text-[#123C32]">&#10003; UPI, Cards &amp; NetBanking</div>
+            <div class="p-3.5 rounded-xl bg-[#F8F7F2] border border-[#123C32]/10 font-semibold text-[#123C32]">&#10003; Bank-Grade Encryption</div>
           </div>
-          <a href="#donation-form" class="flex items-center justify-center gap-2 w-full min-h-[48px] rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs uppercase tracking-wider shadow-sm">Proceed to Contribution Form &darr;</a>
+          <a href="${RAZORPAY_ME_URL}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full min-h-[52px] px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] hover:from-[#087D58] hover:to-[#123C32] text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md transition-all">Click Here to Donate Us &rarr;</a>
         </div>
       </div>
     </div>
-    ${guideBannerHtml("Simple 3-Step Donation Process", [
-      "Step 1: Choose contribution amount & purpose right below (or pick a focus area card further down)",
-      "Step 2: Enter donor particulars & consent",
-      "Step 3: Review summary, complete Razorpay payment & download your official PDF receipt",
+    ${guideBannerHtml("How to Contribute Safely in 3 Simple Steps", [
+      "Step 1: Click 'Click Here to Donate Us' to open our official Razorpay link (razorpay.me/@scavexupliftindiafoundation)",
+      "Step 2: Enter any amount you wish and pay via UPI, Cards, NetBanking, or approved wallets over Razorpay SSL",
+      "Step 3: Pay with confidence — receive your official invoice / donation receipt within 24 hours",
     ])}
   </div>
 </section>
 
-<div id="donation-wizard-root">
-  <section id="don-success-section" hidden tabindex="-1" aria-live="polite" class="py-16 sm:py-24 bg-[#F8F7F2] outline-none">
-    <div class="max-w-3xl mx-auto px-5 sm:px-6">
-      <div class="rounded-3xl bg-white border-2 border-[#C6A052]/50 shadow-xl overflow-hidden">
-        <div class="bg-gradient-to-br from-[#F8F7F2] via-white to-[#EAF0E9] border-b border-[#123C32]/12 p-8 sm:p-10 text-center space-y-4">
-          <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#087D58]">Payment Verified &amp; Receipt Ready</p>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#123C32]">Thank You for Supporting Our Mission</h2>
-          <p class="text-sm sm:text-base text-[#252B29]/80 max-w-xl mx-auto">Your contribution has been successfully received. Your donation receipt is ready to download.</p>
-        </div>
-        <div class="p-8 sm:p-10 space-y-6">
-          <dl class="grid sm:grid-cols-2 gap-4 p-5 rounded-2xl bg-[#F8F7F2] border border-[#123C32]/10 text-sm">
-            <div><dt class="text-xs font-bold uppercase text-[#252B29]/60">Receipt Number</dt><dd id="suc-receipt-no" class="font-mono font-bold text-[#123C32] mt-1"></dd></div>
-            <div><dt class="text-xs font-bold uppercase text-[#252B29]/60">Donation Reference</dt><dd id="suc-don-ref" class="font-mono font-semibold text-[#252B29] mt-1"></dd></div>
-            <div><dt class="text-xs font-bold uppercase text-[#252B29]/60">Contribution Amount</dt><dd id="suc-amount" class="font-bold text-lg text-[#087D58] mt-0.5"></dd></div>
-            <div><dt class="text-xs font-bold uppercase text-[#252B29]/60">Designated Purpose</dt><dd id="suc-purpose" class="font-semibold text-[#123C32] mt-1"></dd></div>
-            <div><dt class="text-xs font-bold uppercase text-[#252B29]/60">Razorpay Payment ID</dt><dd id="suc-pay-id" class="font-mono text-xs text-[#252B29] mt-1"></dd></div>
-            <div><dt class="text-xs font-bold uppercase text-[#252B29]/60">Razorpay Order ID</dt><dd id="suc-order-id" class="font-mono text-xs text-[#252B29] mt-1"></dd></div>
-          </dl>
-          <div class="flex flex-col sm:flex-row gap-4">
-            <a id="suc-download-link" href="#" class="flex-1 inline-flex items-center justify-center min-h-[52px] px-6 py-3.5 rounded-xl bg-[#123C32] text-white font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#087D58] shadow-md">DOWNLOAD DONATION RECEIPT</a>
-            <a href="/" class="inline-flex items-center justify-center min-h-[52px] px-6 py-3.5 rounded-xl border border-[#123C32]/25 text-[#123C32] font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#F8F7F2]">RETURN TO HOME</a>
+<section id="donation-form" class="py-14 sm:py-20 bg-white border-b border-[#123C32]/10 scroll-mt-24">
+  <div class="max-w-[1220px] mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
+    <div class="rounded-3xl bg-gradient-to-br from-[#F8F7F2] via-white to-[#EAF0E9]/85 border-2 border-[#C6A052]/45 p-7 sm:p-12 shadow-[0_22px_60px_rgba(18,60,50,0.08)] relative overflow-hidden">
+      <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#123C32] via-[#C6A052] to-[#087D58]"></div>
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF0E9] border border-[#087D58]/25">
+            <span class="w-2 h-2 rounded-full bg-[#087D58]"></span>
+            <span class="text-xs font-bold uppercase tracking-[0.16em] text-[#087D58]">Official Razorpay Payment Link</span>
           </div>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-[#123C32] leading-tight">Support <span class="font-brand text-[0.78em] block sm:inline mt-1 sm:mt-0">SCAVEX UPLIFT INDIA FOUNDATION</span> Directly &amp; Securely</h2>
+          <p class="text-base sm:text-lg text-[#252B29]/85 leading-relaxed">Click the button below to proceed directly to our verified Razorpay payment portal. Every contribution is voluntary, processed through Razorpay's PCI-DSS certified gateway, and helps advance our charitable objectives across India.</p>
+          <div class="p-5 rounded-2xl bg-white border border-[#087D58]/30 shadow-xs space-y-2">
+            <p class="text-sm sm:text-base font-bold text-[#123C32] flex items-center gap-2"><span aria-hidden="true" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#087D58] text-white text-xs">&#10003;</span> Pay With Confidence &mdash; Official Receipt / Invoice Within 24 Hours</p>
+            <p class="text-xs sm:text-sm text-[#252B29]/80 leading-relaxed">Contribute with complete peace of mind. You will receive an instant payment confirmation from Razorpay upon transaction completion, and our Foundation team will issue your official Donation Receipt / Invoice within <strong>24 hours</strong>.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 pt-1">
+            <a href="${RAZORPAY_ME_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 min-h-[58px] px-8 py-4 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] hover:from-[#087D58] hover:to-[#123C32] text-white font-bold text-sm sm:text-base uppercase tracking-wider shadow-lg transition-all">Click Here to Donate Us &rarr;</a>
+            <a href="/contact-us" class="inline-flex items-center justify-center min-h-[52px] px-6 py-3.5 rounded-xl bg-white border border-[#123C32]/20 hover:border-[#087D58] text-[#123C32] font-bold text-xs uppercase tracking-wider transition-colors">Need Help? Contact Foundation</a>
+          </div>
+          <p class="text-xs font-mono text-[#252B29]/70 break-all">Verified Destination: <a href="${RAZORPAY_ME_URL}" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-[#087D58] hover:text-[#123C32]">https://razorpay.me/@scavexupliftindiafoundation</a></p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="donation-form" class="py-14 sm:py-20 bg-white border-b border-[#123C32]/10 scroll-mt-24">
-    <div class="max-w-[1220px] mx-auto px-5 sm:px-6 lg:px-8">
-      <nav aria-label="Donation progress" class="mb-8 sm:mb-10">
-        <ol class="grid grid-cols-3 gap-2 sm:gap-4 max-w-3xl mx-auto">
-          <li data-step-badge="1" aria-current="step" class="rounded-2xl px-2 py-2.5 sm:p-4 border text-center bg-[#EAF0E9] border-[#087D58]"><span data-step-num class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-bold mb-1 bg-[#123C32] text-[#E9D8AE]">1</span><p class="font-display font-bold text-[11px] sm:text-sm text-[#123C32] leading-tight">Amount &amp; Purpose</p></li>
-          <li data-step-badge="2" class="rounded-2xl px-2 py-2.5 sm:p-4 border text-center bg-[#F8F7F2]/60 border-[#123C32]/10 opacity-75"><span data-step-num class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-bold mb-1 bg-white text-[#123C32] border border-[#123C32]/20">2</span><p class="font-display font-bold text-[11px] sm:text-sm text-[#123C32] leading-tight">Donor Particulars</p></li>
-          <li data-step-badge="3" class="rounded-2xl px-2 py-2.5 sm:p-4 border text-center bg-[#F8F7F2]/60 border-[#123C32]/10 opacity-75"><span data-step-num class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-xs font-bold mb-1 bg-white text-[#123C32] border border-[#123C32]/20">3</span><p class="font-display font-bold text-[11px] sm:text-sm text-[#123C32] leading-tight">Review &amp; Pay</p></li>
-        </ol>
-      </nav>
-
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        <div class="lg:col-span-4 space-y-6 lg:sticky lg:top-28 order-2 lg:order-1">
-          <div class="rounded-3xl bg-gradient-to-br from-white via-[#F8F7F2] to-[#EAF0E9]/85 p-6 sm:p-7 space-y-5 shadow-sm border border-[#C6A052]/45 relative overflow-hidden">
-            <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#087D58] via-[#C6A052] to-[#123C32]"></div>
-            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#087D58]">Contribution Summary</p>
-            <div class="p-4 rounded-2xl bg-white border border-[#123C32]/12">
-              <p class="text-[11px] text-[#087D58] uppercase tracking-wider font-bold">Voluntary Amount</p>
-              <p id="don-summary-amt" class="font-display font-bold text-3xl text-[#123C32] mt-1">&#8377;1,000</p>
-              <p class="text-xs text-[#252B29]/75 mt-2">Purpose: <strong id="don-summary-purpose" class="text-[#123C32]">General Foundation Support</strong></p>
-            </div>
-            <ul class="space-y-2 text-xs text-[#252B29]/80">
-              <li>&#10003; Server-validated order &amp; Razorpay signature check.</li>
-              <li>&#10003; Instant PDF Donation Receipt upon verified payment.</li>
-              <li>&#10003; Supports UPI, Cards, NetBanking &amp; approved wallets.</li>
+        <div class="lg:col-span-5 space-y-4">
+          <div class="rounded-2xl bg-white border border-[#123C32]/12 p-5 sm:p-6 space-y-4 shadow-xs">
+            <h3 class="font-display font-bold text-lg text-[#123C32] border-l-3 border-[#C6A052] pl-3">Why Donors Trust Our Portal</h3>
+            <ul class="space-y-3.5 text-xs sm:text-sm text-[#252B29]/85">
+              <li class="flex items-start gap-3">
+                <span aria-hidden="true" class="mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#EAF0E9] text-[#087D58] font-bold shrink-0">&#10003;</span>
+                <span><strong class="text-[#123C32] block">Verified Merchant Handle</strong> Always verify the URL shows <code class="font-mono text-[#087D58] bg-[#F8F7F2] px-1 py-0.5 rounded">razorpay.me/@scavexupliftindiafoundation</code>.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span aria-hidden="true" class="mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#EAF0E9] text-[#087D58] font-bold shrink-0">&#10003;</span>
+                <span><strong class="text-[#123C32] block">Zero Card Data Stored Here</strong> Your UPI PIN, card number, and bank login are entered strictly inside Razorpay's encrypted environment.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span aria-hidden="true" class="mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#EAF0E9] text-[#087D58] font-bold shrink-0">&#10003;</span>
+                <span><strong class="text-[#123C32] block">Official 24-Hour Invoice / Receipt</strong> Every verified contribution receives a formal Foundation Donation Receipt / Invoice within 24 hours.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span aria-hidden="true" class="mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#EAF0E9] text-[#087D58] font-bold shrink-0">&#10003;</span>
+                <span><strong class="text-[#123C32] block">Dedicated Support Assistance</strong> Any payment question or receipt request is promptly handled via our <a href="/contact-us" class="underline font-semibold text-[#087D58]">Contact Us</a> desk.</span>
+              </li>
             </ul>
-            <a href="#donation-categories-section" class="inline-block text-xs font-bold text-[#087D58] hover:text-[#123C32] underline">Not sure which purpose to pick? Compare all 9 focus areas &darr;</a>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#F8F7F2] border border-[#C6A052]/40 text-xs text-[#252B29]/80 leading-relaxed">
+            <strong>Important Disclosure:</strong> All contributions are voluntary and support the non-profit charitable objectives of <span class="font-brand text-[0.85em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span>. An official <strong>Donation Receipt / Invoice</strong> (not a GST commercial sales invoice) is issued within 24 hours. Tax exemptions (80G/12AB) and FCRA eligibility are not claimed unless separately notified. Please review our <a href="/policies#donation-policy" class="underline font-semibold text-[#123C32]">Donation Policy</a> and <a href="/policies#refund-and-cancellation" class="underline font-semibold text-[#123C32]">Refund Policy</a>.
           </div>
         </div>
-
-        <div class="lg:col-span-8 order-1 lg:order-2">
-          <form id="donation-wizard-form" novalidate class="rounded-3xl bg-[#F8F7F2] border border-[#123C32]/15 p-6 sm:p-10 space-y-6">
-            <input id="don-honeypot" type="text" name="website" tabindex="-1" aria-hidden="true" class="hidden" autocomplete="off" />
-            <div id="don-alert" hidden role="alert"><span id="don-alert-text"></span></div>
-
-            <div id="don-step-1" class="space-y-6">
-              <div><span class="text-xs font-bold uppercase tracking-[0.18em] text-[#087D58]">Step 1 of 3</span><h2 tabindex="-1" class="font-display font-bold text-2xl sm:text-3xl text-[#123C32] mt-1 outline-none">Select Amount &amp; Charitable Purpose</h2></div>
-              <fieldset class="space-y-3">
-                <legend class="text-sm font-semibold text-[#123C32]">Suggested Contribution Values (Not Mandatory Minimums)</legend>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  ${SUGGESTED_DONATION_AMOUNTS.map((a) => `<button type="button" data-don-preset="${a}" aria-pressed="${a === 1000 ? "true" : "false"}" class="min-h-[50px] px-4 py-2.5 rounded-xl text-sm font-bold border border-[#123C32]/15 bg-white text-[#123C32]">&#8377;${a.toLocaleString("en-IN")}</button>`).join("")}
-                  <button type="button" id="don-custom-btn" aria-pressed="false" class="min-h-[50px] px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-white text-[#087D58] border border-[#087D58]/30">Custom Amount</button>
-                </div>
-              </fieldset>
-              <div>
-                <label for="custom-donation-amount" class="block text-sm font-semibold text-[#123C32] mb-1.5">Contribution Amount (INR) *</label>
-                <input id="custom-donation-amount" type="text" inputmode="decimal" value="1000" class="field-control font-bold text-lg text-[#123C32]" />
-              </div>
-              <div>
-                <label for="donation-purpose" class="block text-sm font-semibold text-[#123C32] mb-1.5">Donation Purpose *</label>
-                <select id="donation-purpose" name="purpose" class="field-control">
-                  ${DONATION_CATEGORIES.map((c) => `<option value="${esc(c.title)}" ${c.title === "General Foundation Support" ? "selected" : ""}>${esc(c.title)}</option>`).join("")}
-                </select>
-              </div>
-              <div><button type="button" id="don-to-step-2" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[52px] px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md">Continue to Step 2: Donor Particulars &rarr;</button></div>
-            </div>
-
-            <div id="don-step-2" hidden class="space-y-6">
-              <div><span class="text-xs font-bold uppercase tracking-[0.18em] text-[#087D58]">Step 2 of 3</span><h2 tabindex="-1" class="font-display font-bold text-2xl sm:text-3xl text-[#123C32] mt-1 outline-none">Donor Particulars</h2></div>
-              <fieldset class="space-y-2">
-                <legend class="text-sm font-semibold text-[#123C32]">Donor Type *</legend>
-                <div class="grid grid-cols-2 gap-3">
-                  <label class="flex items-center gap-3 min-h-[48px] px-4 py-2.5 rounded-xl border bg-white border-[#cbd3cf] cursor-pointer"><input type="radio" name="donorType" value="Individual" checked class="accent-[#087D58] w-4 h-4" /><span class="text-sm">Individual</span></label>
-                  <label class="flex items-center gap-3 min-h-[48px] px-4 py-2.5 rounded-xl border bg-white border-[#cbd3cf] cursor-pointer"><input type="radio" name="donorType" value="Organisation" class="accent-[#087D58] w-4 h-4" /><span class="text-sm">Organisation</span></label>
-                </div>
-              </fieldset>
-              <div class="grid sm:grid-cols-2 gap-5">
-                <div class="sm:col-span-2"><label for="donor-full-name" class="block text-sm font-semibold text-[#123C32] mb-1.5">Full Name *</label><input id="donor-full-name" type="text" required autocomplete="name" class="field-control" placeholder="Enter full name" /></div>
-                <div><label for="donor-mobile" class="block text-sm font-semibold text-[#123C32] mb-1.5">Mobile Number *</label><input id="donor-mobile" type="tel" required autocomplete="tel" inputmode="tel" class="field-control" placeholder="+91 98765 43210" /></div>
-                <div><label for="donor-email" class="block text-sm font-semibold text-[#123C32] mb-1.5">Email Address *</label><input id="donor-email" type="email" required autocomplete="email" autocapitalize="none" spellcheck="false" class="field-control" placeholder="name@example.com" /></div>
-                <div><label for="donor-country" class="block text-sm font-semibold text-[#123C32] mb-1.5">Country *</label><input id="donor-country" type="text" required autocomplete="country-name" value="India" class="field-control" /></div>
-                <div><label for="donor-state" class="block text-sm font-semibold text-[#123C32] mb-1.5">State *</label><input id="donor-state" type="text" required autocomplete="address-level1" class="field-control" placeholder="e.g., Tamil Nadu" /></div>
-                <div><label for="donor-city" class="block text-sm font-semibold text-[#123C32] mb-1.5">City *</label><input id="donor-city" type="text" required autocomplete="address-level2" class="field-control" placeholder="e.g., Chennai" /></div>
-                <div><label for="donor-postal" class="block text-sm font-semibold text-[#123C32] mb-1.5">Postal Code (Optional)</label><input id="donor-postal" type="text" autocomplete="postal-code" inputmode="numeric" class="field-control" placeholder="600001" /></div>
-                <div><label for="donor-pan" class="block text-sm font-semibold text-[#123C32] mb-1.5">PAN (Optional)</label><input id="donor-pan" type="text" maxlength="10" class="field-control uppercase font-mono" placeholder="ABCDE1234F" /></div>
-                <div><label for="donor-address" class="block text-sm font-semibold text-[#123C32] mb-1.5">Address (Optional)</label><input id="donor-address" type="text" autocomplete="street-address" class="field-control" placeholder="Street / Locality" /></div>
-              </div>
-              <div class="space-y-3 pt-2 border-t border-[#123C32]/10 text-sm">
-                <div class="flex items-start gap-3"><input id="donor-anonymous" type="checkbox" class="mt-1 w-5 h-5 accent-[#087D58]" /><label for="donor-anonymous" class="cursor-pointer">Keep my contribution anonymous in any public acknowledgements.</label></div>
-                <div class="flex items-start gap-3"><input id="donor-privacy-consent" type="checkbox" required class="mt-1 w-5 h-5 accent-[#087D58]" /><label for="donor-privacy-consent" class="cursor-pointer">I confirm this contribution is voluntary and agree to the <a href="/policies#privacy-policy" class="underline font-semibold text-[#123C32]">Privacy Policy</a>, <a href="/policies#donation-policy" class="underline font-semibold text-[#123C32]">Donation Policy</a>, and <a href="/policies#refund-and-cancellation" class="underline font-semibold text-[#123C32]">Refund Policy</a>. *</label></div>
-                <div class="flex items-start gap-3"><input id="donor-comms-consent" type="checkbox" class="mt-1 w-5 h-5 accent-[#087D58]" /><label for="donor-comms-consent" class="cursor-pointer">I consent to receive donation receipt confirmations and updates.</label></div>
-              </div>
-              <div class="flex flex-col sm:flex-row gap-3 pt-2">
-                <button type="button" id="don-back-to-1" class="min-h-[50px] px-6 py-3 rounded-xl bg-white border border-[#123C32]/20 text-[#123C32] font-bold text-xs uppercase">&larr; Back to Amount</button>
-                <button type="button" id="don-to-step-3" class="flex-1 min-h-[50px] px-8 py-3 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs sm:text-sm uppercase shadow-md">Review &amp; Proceed to Payment &rarr;</button>
-              </div>
-            </div>
-
-            <div id="don-step-3" hidden class="space-y-6">
-              <div><span class="text-xs font-bold uppercase tracking-[0.18em] text-[#087D58]">Step 3 of 3</span><h2 tabindex="-1" class="font-display font-bold text-2xl sm:text-3xl text-[#123C32] mt-1 outline-none">Review &amp; Complete Contribution</h2></div>
-              <dl class="grid sm:grid-cols-2 gap-4 p-5 rounded-2xl bg-white border border-[#123C32]/12 text-sm">
-                <div><dt class="text-xs font-bold uppercase text-[#252B29]/60">Contribution Amount</dt><dd id="rev-amount" class="font-display font-bold text-xl text-[#087D58] mt-0.5"></dd></div>
-                <div><dt class="text-xs font-bold uppercase text-[#252B29]/60">Purpose</dt><dd id="rev-purpose" class="font-semibold text-[#123C32] mt-0.5"></dd></div>
-                <div><dt id="rev-donor-label" class="text-xs font-bold uppercase text-[#252B29]/60">Donor</dt><dd id="rev-donor" class="font-semibold text-[#123C32] mt-0.5"></dd></div>
-                <div><dt class="text-xs font-bold uppercase text-[#252B29]/60">Contact</dt><dd id="rev-contact" class="text-[#252B29] mt-0.5"></dd></div>
-                <div class="sm:col-span-2"><dt class="text-xs font-bold uppercase text-[#252B29]/60">Location</dt><dd id="rev-location" class="text-[#252B29] mt-0.5"></dd></div>
-              </dl>
-              <div class="p-4 rounded-xl bg-white border border-[#C6A052]/40 text-xs text-[#252B29]/80 leading-relaxed"><strong>Important Disclosure:</strong> Voluntary contributions support the charitable objectives of <span class="font-brand text-[0.85em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span>. After server-side verification, an official <strong>Donation Receipt</strong> (not a GST tax invoice) is issued. Tax exemptions (80G/12AB) and FCRA eligibility are not claimed unless separately notified.</div>
-              <div class="flex flex-col sm:flex-row gap-3">
-                <button type="button" id="don-back-to-2" class="min-h-[54px] px-6 py-3.5 rounded-xl bg-white border border-[#123C32]/20 text-[#123C32] font-bold text-xs uppercase">&larr; Edit Details</button>
-                <button type="submit" id="don-submit-btn" class="flex-1 min-h-[54px] px-8 py-4 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-sm uppercase tracking-wider shadow-md"><span data-pay-text>PROCEED TO PAYMENT &mdash; <span id="don-pay-btn-amt">&#8377;1,000</span></span></button>
-              </div>
-            </div>
-          </form>
-        </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="donation-categories-section" class="py-16 sm:py-24 bg-[#F8F7F2] border-b border-[#123C32]/10 scroll-mt-24">
-    <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
-      ${headingBox({ eyebrow: "Compare Charitable Purposes", title: "Areas of Charitable Support", description: "Click any category card below to automatically assign it to Step 1 of the donation form above. Unless a separate restricted-fund arrangement is formally executed, voluntary contributions support the foundation's wider charitable mission.", accent: "emerald" })}
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-        ${DONATION_CATEGORIES.map(
-          (cat, cIdx) => `
-          <article data-cat-card="${esc(cat.title)}" class="obj-tile-highlight rounded-3xl overflow-hidden bg-white border border-[#123C32]/14 shadow-sm flex flex-col justify-between transition-all">
-            <div>
-              <div class="relative h-44 bg-[#EAF0E9]"><img src="${cat.image.src}" alt="${esc(cat.image.alt)}" loading="lazy" class="w-full h-full object-cover" /><span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-white/95 text-[10px] font-mono font-bold text-[#123C32]">AREA ${String(cIdx + 1).padStart(2, "0")}</span><span data-cat-selected-badge hidden class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#087D58] text-white text-[11px] font-bold uppercase tracking-wider shadow">Selected</span></div>
-              <div class="p-6 space-y-2.5"><h3 class="font-display font-bold text-lg text-[#123C32] border-l-3 border-[#087D58] pl-3">${esc(cat.title)}</h3><p class="text-sm text-[#252B29]/80 leading-relaxed">${esc(cat.description)}</p></div>
-            </div>
-            <div class="px-6 pb-6"><button type="button" data-cat-btn class="w-full min-h-[48px] px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#EAF0E9] text-[#123C32]">Select &amp; Use in Form &uarr;</button></div>
-          </article>`
-        ).join("")}
-      </div>
+<section id="donation-categories-section" class="py-16 sm:py-24 bg-[#F8F7F2] border-b border-[#123C32]/10 scroll-mt-24">
+  <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
+    ${headingBox({ eyebrow: "Areas We Advance", title: "Charitable Focus Areas Supported", description: "Explore the nine social-development areas supported by Scavex Uplift India Foundation. Click any area below to donate directly via Razorpay and receive your official invoice / receipt within 24 hours.", accent: "emerald" })}
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+      ${DONATION_CATEGORIES.map(
+        (cat, cIdx) => `
+        <article class="obj-tile-highlight rounded-3xl overflow-hidden bg-white border border-[#123C32]/14 shadow-sm flex flex-col justify-between transition-all">
+          <div>
+            <div class="relative h-44 bg-[#EAF0E9]"><img src="${cat.image.src}" alt="${esc(cat.image.alt)}" loading="lazy" class="w-full h-full object-cover" /><span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-white/95 text-[10px] font-mono font-bold text-[#123C32]">AREA ${String(cIdx + 1).padStart(2, "0")}</span></div>
+            <div class="p-6 space-y-2.5"><h3 class="font-display font-bold text-lg text-[#123C32] border-l-3 border-[#087D58] pl-3">${esc(cat.title)}</h3><p class="text-sm text-[#252B29]/80 leading-relaxed">${esc(cat.description)}</p></div>
+          </div>
+          <div class="px-6 pb-6"><a href="${RAZORPAY_ME_URL}" target="_blank" rel="noopener noreferrer" class="w-full min-h-[48px] px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#EAF0E9] hover:bg-[#123C32] text-[#123C32] hover:text-white inline-flex items-center justify-center transition-colors">Click Here to Donate Us &rarr;</a></div>
+        </article>`
+      ).join("")}
     </div>
-  </section>
-</div>
+  </div>
+</section>
 
 <section class="py-16 sm:py-20 bg-white border-t border-[#123C32]/10">
   <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
     ${headingBox({ eyebrow: "Donation Transparency", title: "Responsible Contributions. Clear Records.", description: "Scavex Uplift India Foundation aims to conduct its activities on a non-profit and charitable basis, applying income towards its stated objectives in accordance with applicable laws.", accent: "emerald" })}
     <div class="grid sm:grid-cols-3 gap-5">
-      <div class="p-6 rounded-2xl bg-[#F8F7F2] border border-[#123C32]/10 space-y-2"><h3 class="font-display font-bold text-base text-[#123C32]">Server-Verified Orders</h3><p class="text-xs sm:text-sm text-[#252B29]/75">Amounts are validated on the server before Razorpay order creation.</p></div>
-      <div class="p-6 rounded-2xl bg-[#F8F7F2] border border-[#123C32]/10 space-y-2"><h3 class="font-display font-bold text-base text-[#123C32]">Signature &amp; Webhook Checks</h3><p class="text-xs sm:text-sm text-[#252B29]/75">Receipts are generated strictly after verified payment capture.</p></div>
-      <div class="p-6 rounded-2xl bg-[#F8F7F2] border border-[#123C32]/10 space-y-2"><h3 class="font-display font-bold text-base text-[#123C32]">Official Donation Receipt</h3><p class="text-xs sm:text-sm text-[#252B29]/75">Downloadable PDF Donation Receipt (not a GST commercial invoice).</p></div>
+      <div class="p-6 rounded-2xl bg-[#F8F7F2] border border-[#123C32]/10 space-y-2"><h3 class="font-display font-bold text-base text-[#123C32]">Verified Razorpay Gateway</h3><p class="text-xs sm:text-sm text-[#252B29]/75">All contributions go directly through our official Razorpay page (<span class="font-mono">@scavexupliftindiafoundation</span>) with bank-grade encryption.</p></div>
+      <div class="p-6 rounded-2xl bg-[#F8F7F2] border border-[#123C32]/10 space-y-2"><h3 class="font-display font-bold text-base text-[#123C32]">Invoice Within 24 Hours</h3><p class="text-xs sm:text-sm text-[#252B29]/75">Pay with confidence &mdash; every verified contributor receives an official Donation Receipt / Invoice within 24 hours.</p></div>
+      <div class="p-6 rounded-2xl bg-[#F8F7F2] border border-[#123C32]/10 space-y-2"><h3 class="font-display font-bold text-base text-[#123C32]">Non-Profit Accountability</h3><p class="text-xs sm:text-sm text-[#252B29]/75">Income is applied strictly towards our charitable objectives in accordance with applicable Indian laws.</p></div>
     </div>
   </div>
 </section>`;
 
 writePageFiles("funds-and-donations", wrapPage({
     title: "Funds and Donations",
-    description: "Support Scavex Uplift India Foundation through secure Razorpay voluntary contributions with official PDF donation receipts.",
+    description: "Support Scavex Uplift India Foundation directly via Razorpay (razorpay.me/@scavexupliftindiafoundation). Pay with confidence and receive your official invoice/receipt within 24 hours.",
     pathUrl: "/funds-and-donations",
     activeNav: "/funds-and-donations",
     bodyHtml: donationsBody,
-    scripts: ["/js/donate.js"],
   })
 );
 
