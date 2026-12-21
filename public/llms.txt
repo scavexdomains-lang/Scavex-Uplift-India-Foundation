@@ -1,0 +1,28 @@
+# Scavex Uplift India Foundation
+
+> Igniting India Infinitely — Education. Empowerment. Sustainability. Social Responsibility.
+
+Scavex Uplift India Foundation is an Indian charitable, non-profit foundation dedicated to advancing education, skill development, civic empowerment, environmental sustainability, sustainable agriculture, women welfare, healthcare awareness, cultural heritage preservation, and sports development.
+
+## Core Pages
+- [Home](https://scavexuplift.org/): Overview of mission, 7 institutional pillars, and charitable programmes.
+- [About](https://scavexuplift.org/about): Institutional profile, vision, mission, philosophy, and 7 core pillars.
+- [Charity Services](https://scavexuplift.org/charity-services): Directory of all 8 charitable focus areas and objectives.
+- [Funds and Donations](https://scavexuplift.org/funds-and-donations): Donate securely via Razorpay (razorpay.me/@scavexupliftindiafoundation); official receipts issued within 24 hours.
+- [CSR & FCRA](https://scavexuplift.org/csr-and-fcra): Corporate Social Responsibility (CSR) partnerships and FCRA statutory compliance disclosures.
+- [Join With Us](https://scavexuplift.org/join-with-us): Volunteer applications, mentoring, and institutional collaboration.
+- [Gallery](https://scavexuplift.org/gallery): Representative visuals and foundation media archive.
+- [Contact Us](https://scavexuplift.org/contact-us): Official online enquiry portal.
+- [Policies & Disclosures](https://scavexuplift.org/policies): Privacy, Terms, Donation, Refund, Volunteer Disclaimer, and Financial Transparency disclosures.
+
+## Seven Institutional Pillars
+- **01. Education and Knowledge Development**: Advancing academic education, vocational and skill development, language learning, cinema and media education, traditional herbal knowledge, employability, entrepreneurship, and livelihood opportunities.
+- **02. Social Welfare, Civic Empowerment and Humanitarian Support**: Supporting community welfare, civic responsibility and political awareness under applicable laws, emergency preparedness, and humanitarian relief activities during natural disasters and crises.
+- **03. Environment and Agricultural Sustainability**: Promoting environmental stewardship, conservation of natural resources, climate awareness, ecological balance, sustainable farming practices, rural advancement, and farmer awareness.
+- **04. Women's Welfare and Entrepreneurship Awareness**: Encouraging women's welfare, entrepreneurship awareness programmes, self-employment readiness, innovation, and stronger community participation.
+- **05. Healthcare and Public Wellbeing**: Promoting preventive healthcare awareness, public health education, yoga, physical and mental wellbeing, and vital public awareness campaigns.
+- **06. Culture, Spirituality and Heritage**: Supporting cultural preservation, traditional knowledge systems, astrology and cultural sciences awareness, spirituality, temple construction initiatives, and spiritual tourism subject to applicable laws.
+- **07. Sports, Cricket and Scientific Awareness**: Promoting sports education, cricket coaching, tournaments, talent identification, sporting infrastructure, lawful collaboration with recognised cricket bodies, alongside science, life sciences, and space research awareness.
+
+## Extended Reference
+- [Full Knowledge Base (llms-full.txt)](https://scavexuplift.org/llms-full.txt): Complete structured details of all focus areas, donation categories, volunteer pathways, charter clauses, and policies.

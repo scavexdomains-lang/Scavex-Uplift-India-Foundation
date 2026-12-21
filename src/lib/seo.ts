@@ -6,18 +6,35 @@ export function buildPageMetadata(input: {
   description: string;
   path: string;
   keywords?: string[];
+  image?: { src: string; width?: number; height?: number; alt?: string };
 }): Metadata {
   const fullTitle =
     input.path === "/"
       ? `${SITE_META.name} | ${SITE_META.tagline}`
       : `${input.title} | ${SITE_META.name}`;
   const canonicalUrl = `${SITE_META.url}${input.path === "/" ? "" : input.path}`;
+  const ogImg = input.image?.src || "/images/hero-community.webp";
 
   return {
     title: fullTitle,
     description: input.description,
+    authors: [{ name: SITE_META.name, url: SITE_META.url }],
+    publisher: SITE_META.name,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
     keywords: [
       "Scavex Uplift India Foundation",
+      "Scavex Uplift",
+      "Igniting India Infinitely",
       "Education and skill development",
       "Environmental awareness",
       "Sustainable agriculture",
@@ -26,11 +43,15 @@ export function buildPageMetadata(input: {
       "Healthcare awareness",
       "Cricket development",
       "Cultural heritage preservation",
+      "CSR partnerships India",
       "Charitable foundation India",
       ...(input.keywords || []),
     ],
     alternates: {
       canonical: canonicalUrl,
+      types: {
+        "text/plain": `${SITE_META.url}/llms.txt`,
+      },
     },
     openGraph: {
       type: "website",
@@ -41,10 +62,10 @@ export function buildPageMetadata(input: {
       locale: "en_IN",
       images: [
         {
-          url: `${SITE_META.url}/images/hero-community.webp`,
-          width: 1600,
-          height: 900,
-          alt: `${SITE_META.name} — ${SITE_META.tagline}`,
+          url: `${SITE_META.url}${ogImg}`,
+          width: input.image?.width || 1600,
+          height: input.image?.height || 900,
+          alt: input.image?.alt || `${SITE_META.name} — ${SITE_META.tagline}`,
         },
       ],
     },
@@ -52,7 +73,11 @@ export function buildPageMetadata(input: {
       card: "summary_large_image",
       title: fullTitle,
       description: input.description,
-      images: [`${SITE_META.url}/images/hero-community.webp`],
+      images: [`${SITE_META.url}${ogImg}`],
+    },
+    other: {
+      "geo.region": "IN",
+      "geo.placename": "India",
     },
   };
 }
@@ -61,12 +86,34 @@ export function getOrganizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "NGO",
+    "@id": `${SITE_META.url}/#organization`,
     name: SITE_META.name,
+    alternateName: SITE_META.shortName,
     url: SITE_META.url,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_META.url}/images/scavex-logo.png`,
+    },
+    image: `${SITE_META.url}/images/hero-community.webp`,
     description:
       "Scavex Uplift India Foundation is a charitable, non-profit foundation dedicated to advancing education, social welfare, environmental sustainability, agriculture, healthcare awareness, cultural heritage preservation, and sports development.",
     slogan: SITE_META.tagline,
-    areaServed: "IN",
+    areaServed: {
+      "@type": "Country",
+      name: "India",
+    },
+    knowsAbout: [
+      "Education and Skill Development",
+      "Environmental Sustainability",
+      "Sustainable Agriculture and Rural Development",
+      "Women Welfare and Entrepreneurship",
+      "Healthcare and Public Wellbeing",
+      "Cultural and Spiritual Heritage Preservation",
+      "Sports, Yoga, and Cricket Development",
+      "Science, Innovation, and Space Awareness",
+      "Corporate Social Responsibility (CSR) Partnerships",
+      "Civic Responsibility and Humanitarian Relief",
+    ],
     ...(SITE_META.verifiedEmail ? { email: SITE_META.verifiedEmail } : {}),
     ...(SITE_META.verifiedPhone ? { telephone: SITE_META.verifiedPhone } : {}),
   };

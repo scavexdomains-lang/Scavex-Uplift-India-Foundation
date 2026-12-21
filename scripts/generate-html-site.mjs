@@ -245,39 +245,184 @@ function writePageFiles(slug, html) {
   }
 }
 
-function wrapPage({ title, description, pathUrl, activeNav, bodyHtml, scripts = [], noIndex = false, includeChrome = true }) {
+function wrapPage({
+  title,
+  description,
+  pathUrl,
+  activeNav,
+  bodyHtml,
+  scripts = [],
+  noIndex = false,
+  includeChrome = true,
+  ogImage = REPRESENTATIVE_IMAGES.heroCommunity,
+  keywords = [],
+  pageType = "WebPage",
+  faqs = [],
+  includeFocusList = false,
+}) {
   const fullTitle = pathUrl === "/" ? `${SITE_META.name} | ${SITE_META.tagline}` : `${title} | ${SITE_META.name}`;
   const canonical = `${SITE_META.url}${pathUrl === "/" ? "" : pathUrl}`;
+  const ogImgUrl = `${SITE_META.url}${ogImage?.src || "/images/hero-community.webp"}`;
+  const ogImgW = ogImage?.width || 1600;
+  const ogImgH = ogImage?.height || 900;
+  const ogImgAlt = ogImage?.alt || `${SITE_META.name} — ${SITE_META.tagline}`;
+  const allKeywords = [
+    "Scavex Uplift India Foundation",
+    "Scavex Uplift",
+    "Igniting India Infinitely",
+    "Indian non-profit foundation",
+    "charitable trust India",
+    "CSR partnerships India",
+    ...keywords,
+  ];
+
+  const orgNode = {
+    "@type": "NGO",
+    "@id": `${SITE_META.url}/#organization`,
+    name: SITE_META.name,
+    alternateName: SITE_META.shortName,
+    url: SITE_META.url,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_META.url}/images/scavex-logo.png`,
+      width: 1560,
+      height: 463,
+    },
+    image: `${SITE_META.url}/images/hero-community.webp`,
+    slogan: SITE_META.tagline,
+    description:
+      "Scavex Uplift India Foundation is a charitable, non-profit foundation in India dedicated to advancing education, civic empowerment, environmental sustainability, sustainable agriculture, women welfare, healthcare awareness, cultural heritage preservation, and sports development.",
+    areaServed: { "@type": "Country", name: "India" },
+    knowsAbout: CHARITABLE_FOCUS_AREAS.map((f) => f.title),
+  };
+
+  const websiteNode = {
+    "@type": "WebSite",
+    "@id": `${SITE_META.url}/#website`,
+    url: SITE_META.url,
+    name: SITE_META.name,
+    description: SITE_META.supportingPhrase,
+    inLanguage: "en-IN",
+    publisher: { "@id": `${SITE_META.url}/#organization` },
+  };
+
+  const webPageNode = {
+    "@type": pageType,
+    "@id": `${canonical}#webpage`,
+    url: canonical,
+    name: fullTitle,
+    description,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": `${SITE_META.url}/#website` },
+    about: { "@id": `${SITE_META.url}/#organization` },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: ogImgUrl,
+      width: ogImgW,
+      height: ogImgH,
+    },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["main h1", "main h2", "main p"],
+    },
+  };
+
+  const breadcrumbItems = [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_META.url },
+    ...(pathUrl !== "/"
+      ? [{ "@type": "ListItem", position: 2, name: title, item: canonical }]
+      : []),
+  ];
+
+  const breadcrumbNode = {
+    "@type": "BreadcrumbList",
+    "@id": `${canonical}#breadcrumb`,
+    itemListElement: breadcrumbItems,
+  };
+
+  const graph = [orgNode, websiteNode, webPageNode, breadcrumbNode];
+
+  if (faqs.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${canonical}#faq`,
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.a,
+        },
+      })),
+    });
+  }
+
+  if (includeFocusList) {
+    graph.push({
+      "@type": "ItemList",
+      "@id": `${canonical}#focus-areas`,
+      name: "Charitable Focus Areas of Scavex Uplift India Foundation",
+      numberOfItems: CHARITABLE_FOCUS_AREAS.length,
+      itemListElement: CHARITABLE_FOCUS_AREAS.map((area, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: area.title,
+        description: area.note,
+        url: `${SITE_META.url}${area.href || "/charity-services"}`,
+      })),
+    });
+  }
+
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
-    "@type": "NGO",
-    name: SITE_META.name,
-    url: SITE_META.url,
-    slogan: SITE_META.tagline,
-    areaServed: "IN",
+    "@graph": graph,
   });
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#123C32" />
+  <meta name="application-name" content="${esc(SITE_META.shortName)}" />
+  <meta name="apple-mobile-web-app-title" content="${esc(SITE_META.shortName)}" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <title>${esc(fullTitle)}</title>
   <meta name="description" content="${esc(description)}" />
-  ${noIndex ? '<meta name="robots" content="noindex, nofollow" />' : `<link rel="canonical" href="${esc(canonical)}" />`}
+  ${noIndex ? '<meta name="robots" content="noindex, nofollow" />' : `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="keywords" content="${esc(allKeywords.join(", "))}" />
+  <meta name="author" content="${esc(SITE_META.name)}" />
+  <meta name="publisher" content="${esc(SITE_META.name)}" />
+  <meta name="geo.region" content="IN" />
+  <meta name="geo.placename" content="India" />
+  <link rel="canonical" href="${esc(canonical)}" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly site summary" />`}
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_IN" />
   <meta property="og:site_name" content="${esc(SITE_META.name)}" />
   <meta property="og:title" content="${esc(fullTitle)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${esc(canonical)}" />
-  <meta property="og:image" content="${esc(SITE_META.url)}/images/hero-community.webp" />
+  <meta property="og:image" content="${esc(ogImgUrl)}" />
+  <meta property="og:image:secure_url" content="${esc(ogImgUrl)}" />
+  <meta property="og:image:width" content="${ogImgW}" />
+  <meta property="og:image:height" content="${ogImgH}" />
+  <meta property="og:image:alt" content="${esc(ogImgAlt)}" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${esc(fullTitle)}" />
+  <meta name="twitter:description" content="${esc(description)}" />
+  <meta name="twitter:image" content="${esc(ogImgUrl)}" />
+  <meta name="twitter:image:alt" content="${esc(ogImgAlt)}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Michroma&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/site.css" />
-  <script type="application/ld+json">${jsonLd}</script>
+  ${noIndex ? "" : `<script type="application/ld+json">${jsonLd}</script>`}
 </head>
 <body class="min-h-screen flex flex-col bg-white text-[#252B29] antialiased selection:bg-[#123C32] selection:text-white">
   ${includeChrome ? '<a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>' : ""}
@@ -1012,6 +1157,23 @@ writePageFiles("index", wrapPage({
     activeNav: "/",
     bodyHtml: homeBody,
     scripts: ["/js/home-charts.js"],
+    ogImage: REPRESENTATIVE_IMAGES.heroCommunity,
+    includeFocusList: true,
+    keywords: ["education NGO India", "skill development", "women empowerment", "cricket development", "environmental sustainability"],
+    faqs: [
+      {
+        q: "What is Scavex Uplift India Foundation?",
+        a: "Scavex Uplift India Foundation is a charitable, non-profit foundation in India guided by the motto 'Igniting India Infinitely'. It advances education, skill development, civic empowerment, environmental sustainability, sustainable agriculture, women welfare, healthcare awareness, cultural heritage preservation, and sports development.",
+      },
+      {
+        q: "How can I donate to Scavex Uplift India Foundation?",
+        a: "You can donate securely online through the Funds and Donations page via Razorpay (razorpay.me/@scavexupliftindiafoundation). Official donation invoices and receipts are issued within 24 hours.",
+      },
+      {
+        q: "How can I volunteer or partner with the foundation?",
+        a: "Individuals, educators, mentors, and institutions can apply through the Join With Us page, while corporate partners can explore CSR collaborations on the CSR & FCRA page.",
+      },
+    ],
   })
 );
 
@@ -1186,6 +1348,19 @@ writePageFiles("about", wrapPage({
     activeNav: "/about",
     bodyHtml: aboutBody,
     scripts: ["/js/home-charts.js"],
+    pageType: "AboutPage",
+    ogImage: REPRESENTATIVE_IMAGES.aboutVision,
+    keywords: ["about Scavex Uplift", "non-profit governance India", "foundation mission and vision", "seven core pillars"],
+    faqs: [
+      {
+        q: "What are the core pillars of Scavex Uplift India Foundation?",
+        a: "The foundation operates across seven core institutional pillars covering Education and Skill Development, Social Welfare and Civic Responsibility, Environmental Sustainability and Agriculture, Women Welfare, Healthcare Awareness, Cultural and Spiritual Heritage, and Sports, Yoga, Cricket, and Science Innovation.",
+      },
+      {
+        q: "Is Scavex Uplift India Foundation operated on a non-profit basis?",
+        a: "Yes. Scavex Uplift India Foundation is operated strictly on a non-profit, charitable basis with transparent governance and documented community programmes.",
+      },
+    ],
   })
 );
 
@@ -1312,6 +1487,16 @@ writePageFiles("charity-services", wrapPage({
     activeNav: "/charity-services",
     bodyHtml: servicesBody,
     scripts: ["/js/home-charts.js"],
+    pageType: "CollectionPage",
+    ogImage: REPRESENTATIVE_IMAGES.educationSkills,
+    includeFocusList: true,
+    keywords: ["charitable services India", "community welfare programmes", "youth cricket coaching", "science and space awareness"],
+    faqs: [
+      {
+        q: "What charitable services does Scavex Uplift India Foundation provide?",
+        a: "The foundation runs programmes across 12 focus areas including Education & Skill Development, Social Welfare & Humanitarian Relief, Civic Responsibility, Environmental Sustainability, Sustainable Agriculture, Women Welfare, Healthcare & Yoga Wellbeing, Cultural Heritage, Sports & Cricket Development, and Science & Space Awareness.",
+      },
+    ],
   })
 );
 
@@ -1446,6 +1631,18 @@ writePageFiles("funds-and-donations", wrapPage({
     pathUrl: "/funds-and-donations",
     activeNav: "/funds-and-donations",
     bodyHtml: donationsBody,
+    ogImage: REPRESENTATIVE_IMAGES.humanitarianSupport,
+    keywords: ["donate to NGO India", "Razorpay charity donation", "official donation receipt"],
+    faqs: [
+      {
+        q: "How do I receive my donation receipt?",
+        a: "Every verified Razorpay contribution receives an official foundation invoice and receipt within 24 hours.",
+      },
+      {
+        q: "Are 80G or 12AB tax exemptions automatically implied?",
+        a: "Voluntary donations are received in accordance with applicable Indian laws. Tax exemption claims such as 80G or 12AB are not implied unless separately verified and disclosed.",
+      },
+    ],
   })
 );
 
@@ -1540,6 +1737,14 @@ writePageFiles("join-with-us", wrapPage({
     activeNav: "/join-with-us",
     bodyHtml: joinBody,
     scripts: ["/js/forms.js"],
+    ogImage: REPRESENTATIVE_IMAGES.womenWelfare,
+    keywords: ["volunteer India NGO", "join Scavex Uplift", "community mentoring", "sports volunteering"],
+    faqs: [
+      {
+        q: "Who can join or volunteer with Scavex Uplift India Foundation?",
+        a: "Students, educators, healthcare and sustainability advocates, sports coaches, and institutional partners across India can apply online via the Join With Us form.",
+      },
+    ],
   })
 );
 
@@ -1612,6 +1817,9 @@ writePageFiles("gallery", wrapPage({
     activeNav: "/gallery",
     bodyHtml: galleryBody,
     scripts: ["/js/gallery.js"],
+    pageType: "CollectionPage",
+    ogImage: REPRESENTATIVE_IMAGES.culturalHeritage,
+    keywords: ["NGO media gallery", "community impact visuals", "Scavex Uplift gallery"],
   })
 );
 
@@ -1698,6 +1906,15 @@ writePageFiles("contact-us", wrapPage({
     activeNav: "/contact-us",
     bodyHtml: contactBody,
     scripts: ["/js/forms.js"],
+    pageType: "ContactPage",
+    ogImage: REPRESENTATIVE_IMAGES.scienceInnovation,
+    keywords: ["contact Scavex Uplift India Foundation", "NGO enquiries India", "institutional partnership contact"],
+    faqs: [
+      {
+        q: "How can I contact Scavex Uplift India Foundation?",
+        a: "You can submit charitable, volunteer, donation, CSR, or institutional enquiries directly through the verified online form on the Contact Us page.",
+      },
+    ],
   })
 );
 
@@ -1731,6 +1948,8 @@ writePageFiles("policies", wrapPage({
     pathUrl: "/policies",
     activeNav: "/policies",
     bodyHtml: policiesBody,
+    ogImage: REPRESENTATIVE_IMAGES.healthcareWellbeing,
+    keywords: ["NGO privacy policy", "donation and refund policy", "financial transparency statement"],
   })
 );
 
@@ -1932,6 +2151,14 @@ writePageFiles("csr-and-fcra", wrapPage({
     pathUrl: "/csr-and-fcra",
     activeNav: "/csr-and-fcra",
     bodyHtml: csrBody,
+    ogImage: REPRESENTATIVE_IMAGES.environmentAgriculture,
+    keywords: ["CSR partnerships India", "FCRA compliance disclosure", "corporate social responsibility NGO"],
+    faqs: [
+      {
+        q: "Does Scavex Uplift India Foundation collaborate on CSR initiatives?",
+        a: "Yes. The foundation welcomes structured Corporate Social Responsibility (CSR) collaborations aligned with education, sustainability, women welfare, healthcare awareness, and sports development, alongside transparent statutory disclosures.",
+      },
+    ],
   })
 );
 
@@ -2041,3 +2268,163 @@ writePageFiles("admin", wrapPage({
 );
 
 console.log("Successfully generated all 9 clean HTML5 pages in public/*.html");
+
+// =============================================================================
+// LLMO (Large Language Model Optimization): /llms.txt & /llms-full.txt
+// =============================================================================
+const llmsTxt = `# ${SITE_META.name}
+
+> ${SITE_META.tagline} — ${SITE_META.supportingPhrase}
+
+${SITE_META.name} is an Indian charitable, non-profit foundation dedicated to advancing education, skill development, civic empowerment, environmental sustainability, sustainable agriculture, women welfare, healthcare awareness, cultural heritage preservation, and sports development.
+
+## Core Pages
+- [Home](${SITE_META.url}/): Overview of mission, 7 institutional pillars, and charitable programmes.
+- [About](${SITE_META.url}/about): Institutional profile, vision, mission, philosophy, and 7 core pillars.
+- [Charity Services](${SITE_META.url}/charity-services): Directory of all ${CHARITABLE_FOCUS_AREAS.length} charitable focus areas and objectives.
+- [Funds and Donations](${SITE_META.url}/funds-and-donations): Donate securely via Razorpay (razorpay.me/@scavexupliftindiafoundation); official receipts issued within 24 hours.
+- [CSR & FCRA](${SITE_META.url}/csr-and-fcra): Corporate Social Responsibility (CSR) partnerships and FCRA statutory compliance disclosures.
+- [Join With Us](${SITE_META.url}/join-with-us): Volunteer applications, mentoring, and institutional collaboration.
+- [Gallery](${SITE_META.url}/gallery): Representative visuals and foundation media archive.
+- [Contact Us](${SITE_META.url}/contact-us): Official online enquiry portal.
+- [Policies & Disclosures](${SITE_META.url}/policies): Privacy, Terms, Donation, Refund, Volunteer Disclaimer, and Financial Transparency disclosures.
+
+## Seven Institutional Pillars
+${ABOUT_PILLARS.map((p) => `- **${p.number}. ${p.title}**: ${p.summary}`).join("\n")}
+
+## Extended Reference
+- [Full Knowledge Base (llms-full.txt)](${SITE_META.url}/llms-full.txt): Complete structured details of all focus areas, donation categories, volunteer pathways, charter clauses, and policies.
+`;
+
+const llmsFullTxt = `# ${SITE_META.name} — Complete Knowledge Base
+
+> ${SITE_META.tagline}
+> ${SITE_META.supportingPhrase}
+> Official Website: ${SITE_META.url}
+
+## 1. Seven Institutional Pillars
+${ABOUT_PILLARS.map((p) => `### ${p.number}. ${p.title}\n${p.summary}`).join("\n\n")}
+
+## 2. Charitable Focus Areas (${CHARITABLE_FOCUS_AREAS.length} Areas)
+${CHARITABLE_FOCUS_AREAS.map((a, idx) => `### ${idx + 1}. ${a.title}\n${a.note}`).join("\n\n")}
+
+## 3. Donation Categories
+${DONATION_CATEGORIES.map((d) => `- **${d.title}**: ${d.description}`).join("\n")}
+
+## 4. Volunteer & Participation Pathways
+${VOLUNTEER_PATHWAYS.map((v) => `- **${v.number}. ${v.title}** (${v.participationType}): ${v.description}`).join("\n")}
+
+## 5. Institutional Charter Clauses
+${CHARTER_CLAUSES.map((c) => `${c.clauseNumber}. **${c.title}**: ${c.subtitle}`).join("\n")}
+
+## 6. Legal & Transparency Policies
+${LEGAL_POLICIES.map((p) => `### ${p.title}\n${p.body}`).join("\n\n")}
+`;
+
+fs.writeFileSync(path.join(OUT_DIR, "llms.txt"), llmsTxt, "utf8");
+fs.writeFileSync(path.join(OUT_DIR, "llms-full.txt"), llmsFullTxt, "utf8");
+console.log("Generated public/llms.txt and public/llms-full.txt");
+
+// =============================================================================
+// SEPARATE XML SITEMAPS: sitemap-pages.xml, sitemap-images.xml, sitemap-services.xml, sitemap-index.xml
+// =============================================================================
+const todayIso = new Date().toISOString();
+const baseUrl = SITE_META.url.replace(/\/$/, "");
+
+const pageEntries = [
+  { path: "/", changefreq: "daily", priority: "1.0" },
+  { path: "/about", changefreq: "weekly", priority: "0.95" },
+  { path: "/charity-services", changefreq: "weekly", priority: "0.95" },
+  { path: "/funds-and-donations", changefreq: "weekly", priority: "0.95" },
+  { path: "/csr-and-fcra", changefreq: "weekly", priority: "0.9" },
+  { path: "/join-with-us", changefreq: "weekly", priority: "0.9" },
+  { path: "/gallery", changefreq: "weekly", priority: "0.85" },
+  { path: "/contact-us", changefreq: "monthly", priority: "0.85" },
+  { path: "/policies", changefreq: "monthly", priority: "0.6" },
+];
+
+const sitemapPagesXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pageEntries
+  .map(
+    (p) => `  <url>
+    <loc>${baseUrl}${p.path === "/" ? "" : p.path}</loc>
+    <lastmod>${todayIso}</lastmod>
+    <changefreq>${p.changefreq}</changefreq>
+    <priority>${p.priority}</priority>
+  </url>`
+  )
+  .join("\n")}
+</urlset>
+`;
+
+const allRepImages = Object.values(REPRESENTATIVE_IMAGES);
+const sitemapImagesXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>${baseUrl}/gallery</loc>
+    <lastmod>${todayIso}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+${allRepImages
+  .map(
+    (img) => `    <image:image>
+      <image:loc>${baseUrl}${img.src}</image:loc>
+      <image:title>${esc(img.caption || img.alt)}</image:title>
+      <image:caption>${esc(img.alt)}</image:caption>
+    </image:image>`
+  )
+  .join("\n")}
+    <image:image>
+      <image:loc>${baseUrl}/images/scavex-logo.png</image:loc>
+      <image:title>${esc(SITE_META.name)} Official Logo</image:title>
+      <image:caption>${esc(SITE_META.name)} — ${esc(SITE_META.tagline)}</image:caption>
+    </image:image>
+  </url>
+</urlset>
+`;
+
+const sitemapServicesXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${CHARITABLE_FOCUS_AREAS.map(
+  (area) => `  <url>
+    <loc>${baseUrl}${esc(area.href || "/charity-services")}</loc>
+    <lastmod>${todayIso}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>${baseUrl}${area.image?.src || "/images/education-skills.webp"}</image:loc>
+      <image:title>${esc(area.title)}</image:title>
+      <image:caption>${esc(area.note)}</image:caption>
+    </image:image>
+  </url>`
+).join("\n")}
+</urlset>
+`;
+
+const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>${baseUrl}/sitemap.xml</loc>
+    <lastmod>${todayIso}</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>${baseUrl}/sitemap-pages.xml</loc>
+    <lastmod>${todayIso}</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>${baseUrl}/sitemap-images.xml</loc>
+    <lastmod>${todayIso}</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>${baseUrl}/sitemap-services.xml</loc>
+    <lastmod>${todayIso}</lastmod>
+  </sitemap>
+</sitemapindex>
+`;
+
+fs.writeFileSync(path.join(OUT_DIR, "sitemap-pages.xml"), sitemapPagesXml, "utf8");
+fs.writeFileSync(path.join(OUT_DIR, "sitemap-images.xml"), sitemapImagesXml, "utf8");
+fs.writeFileSync(path.join(OUT_DIR, "sitemap-services.xml"), sitemapServicesXml, "utf8");
+fs.writeFileSync(path.join(OUT_DIR, "sitemap-index.xml"), sitemapIndexXml, "utf8");
+console.log("Generated separate XML sitemaps: sitemap-pages.xml, sitemap-images.xml, sitemap-services.xml, sitemap-index.xml");
