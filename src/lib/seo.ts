@@ -10,8 +10,8 @@ export function buildPageMetadata(input: {
 }): Metadata {
   const fullTitle =
     input.path === "/"
-      ? `${SITE_META.name} | ${SITE_META.tagline}`
-      : `${input.title} | ${SITE_META.name}`;
+      ? `Scavex — ${SITE_META.name} | ${SITE_META.tagline}`
+      : `${input.title} | Scavex — ${SITE_META.name}`;
   const canonicalUrl = `${SITE_META.url}${input.path === "/" ? "" : input.path}`;
   const ogImg = input.image?.src || "/images/og-logo-card.jpg";
 
@@ -32,9 +32,18 @@ export function buildPageMetadata(input: {
       },
     },
     keywords: [
+      "Scavex",
+      "Scavex Foundation",
       "Scavex Uplift India Foundation",
       "Scavex Uplift",
+      "Scavex India",
+      "Scavex NGO",
       "Igniting India Infinitely",
+      "Scavex Udumalpet",
+      "Scavex Tirupur",
+      "Scavex Coimbatore",
+      "Scavex Pollachi",
+      "Scavex Tamil Nadu",
       "Education and skill development",
       "Environmental awareness",
       "Sustainable agriculture",

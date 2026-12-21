@@ -204,7 +204,7 @@ function footerHtml() {
           </a>
           <p class="font-brand text-[10px] tracking-[0.14em] uppercase text-[#123C32]">${esc(SITE_META.name)}</p>
           <p class="font-editorial italic text-lg text-[#087D58] font-semibold leading-snug">${esc(SITE_META.tagline)}</p>
-          <p class="text-sm text-[#252B29]/80 leading-relaxed">${brandText("Scavex Uplift India Foundation")} is established with a non-profit and charitable vision supporting education, community welfare, environmental sustainability, agriculture, healthcare awareness, cultural preservation, and sports development.</p>
+          <p class="text-sm text-[#252B29]/80 leading-relaxed">${brandText("Scavex Uplift India Foundation")} (Scavex Foundation) is established with a non-profit and charitable vision supporting education, entrepreneurship development, community welfare, environmental sustainability, agriculture, healthcare awareness, cultural preservation, and sports development across Udumalpet, Tirupur, Coimbatore, Pollachi, Tamil Nadu, and India.</p>
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF0E9] border border-[#087D58]/20 text-xs font-semibold text-[#123C32]">Non-Profit Charitable Objectives</div>
         </div>
         <div class="lg:col-span-3">
@@ -260,19 +260,36 @@ function wrapPage({
   faqs = [],
   includeFocusList = false,
 }) {
-  const fullTitle = pathUrl === "/" ? `${SITE_META.name} | ${SITE_META.tagline}` : `${title} | ${SITE_META.name}`;
+  const fullTitle =
+    pathUrl === "/"
+      ? `Scavex — ${SITE_META.name} | ${SITE_META.tagline}`
+      : `${title} | Scavex — ${SITE_META.name}`;
   const canonical = `${SITE_META.url}${pathUrl === "/" ? "" : pathUrl}`;
   const ogImgUrl = `${SITE_META.url}/images/og-logo-card.jpg`;
   const ogImgW = 1200;
   const ogImgH = 630;
   const ogImgAlt = `${SITE_META.name} — ${SITE_META.tagline}`;
   const allKeywords = [
-    "Scavex Uplift India Foundation",
+    "Scavex",
+    "Scavex Foundation",
     "Scavex Uplift",
+    "Scavex Uplift India Foundation",
+    "Scavex India",
+    "Scavex NGO",
+    "Scavex Charity",
+    "scavexfoundation.org",
     "Igniting India Infinitely",
+    "Scavex Udumalpet",
+    "Scavex Tirupur",
+    "Scavex Coimbatore",
+    "Scavex Pollachi",
+    "Scavex Tamil Nadu",
     "Indian non-profit foundation",
     "charitable trust India",
+    "entrepreneurship development",
+    "government welfare scheme awareness",
     "CSR partnerships India",
+    "AI and space science awareness",
     ...keywords,
   ];
 
@@ -280,7 +297,14 @@ function wrapPage({
     "@type": "NGO",
     "@id": `${SITE_META.url}/#organization`,
     name: SITE_META.name,
-    alternateName: [SITE_META.shortName, "Scavex Uplift", "Scavex Foundation India"],
+    alternateName: [
+      "Scavex",
+      "Scavex Foundation",
+      SITE_META.shortName,
+      "Scavex Uplift",
+      "Scavex India",
+      "Scavex Foundation India",
+    ],
     url: SITE_META.url,
     logo: {
       "@type": "ImageObject",
@@ -291,8 +315,10 @@ function wrapPage({
     image: `${SITE_META.url}/images/og-logo-card.jpg`,
     slogan: SITE_META.tagline,
     description:
-      "Scavex Uplift India Foundation is a charitable, non-profit foundation in India (serving Coimbatore, Pollachi, Tamil Nadu, and pan-India) dedicated to advancing education, civic empowerment, environmental sustainability, sustainable agriculture, women welfare, healthcare awareness, cultural heritage preservation, and sports development.",
+      "Scavex (Scavex Uplift India Foundation) is a charitable, non-profit foundation in Tamil Nadu, India (serving Udumalpet, Tirupur, Coimbatore, Pollachi, and pan-India) dedicated to advancing education, entrepreneurship development, civic empowerment, environmental sustainability, sustainable agriculture, women welfare, healthcare awareness, cultural heritage preservation, and sports development.",
     areaServed: [
+      { "@type": "City", name: "Udumalpet" },
+      { "@type": "City", name: "Tirupur" },
       { "@type": "City", name: "Coimbatore" },
       { "@type": "City", name: "Pollachi" },
       { "@type": "State", name: "Tamil Nadu" },
@@ -435,11 +461,11 @@ function wrapPage({
   ${noIndex ? '<meta name="robots" content="noindex, nofollow" />' : `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="keywords" content="${esc(allKeywords.join(", "))}, Coimbatore NGO, Pollachi NGO, Tamil Nadu charitable foundation" />
+  <meta name="keywords" content="${esc(allKeywords.join(", "))}, Udumalpet NGO, Tirupur NGO, Coimbatore NGO, Pollachi NGO, Tamil Nadu charitable foundation" />
   <meta name="author" content="${esc(SITE_META.name)}" />
   <meta name="publisher" content="${esc(SITE_META.name)}" />
   <meta name="geo.region" content="IN-TN" />
-  <meta name="geo.placename" content="Coimbatore, Pollachi, Tamil Nadu, India" />
+  <meta name="geo.placename" content="Udumalpet, Tirupur, Coimbatore, Pollachi, Tamil Nadu, India" />
   <meta name="language" content="en-IN" />
   <meta name="distribution" content="global" />
   <meta name="rating" content="general" />
@@ -980,7 +1006,7 @@ const homeBody = `
 
         <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-[46px] text-[#123C32] leading-[1.13] tracking-tight">Building Opportunities. <span class="text-[#087D58]">Empowering Communities.</span> Creating Lasting Change.</h1>
         <div class="space-y-3 text-[15px] sm:text-[17px] text-[#252B29]/85 leading-relaxed">
-          <p><span class="font-brand text-[0.82em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span> is committed to advancing education, social welfare, environmental sustainability, community development, cultural preservation and public awareness through charitable and development-oriented initiatives.</p>
+          <p><span class="font-brand text-[0.82em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span> (Scavex Foundation) is committed to advancing education, entrepreneurship development, social welfare, environmental sustainability, community development, cultural preservation and public awareness across Udumalpet, Tirupur, Coimbatore, Pollachi, Tamil Nadu, and India.</p>
           <p class="text-[#123C32] font-medium">Our vision is to encourage informed communities, promote opportunities for individuals and support initiatives that contribute to a more sustainable, educated and empowered society.</p>
         </div>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
@@ -1204,18 +1230,18 @@ const homeBody = `
 
 writePageFiles("index", wrapPage({
     title: "Home",
-    description: "Scavex Uplift India Foundation — Igniting India Infinitely. Advancing education, civic empowerment, sustainability, agriculture, healthcare awareness, cultural preservation, and sports development.",
+    description: "Scavex — Scavex Uplift India Foundation (Igniting India Infinitely). Official non-profit foundation serving Udumalpet, Tirupur, Coimbatore, Pollachi, Tamil Nadu, and India across education, entrepreneurship, sustainability, agriculture, healthcare, culture, and cricket.",
     pathUrl: "/",
     activeNav: "/",
     bodyHtml: homeBody,
     scripts: ["/js/home-charts.js"],
     ogImage: REPRESENTATIVE_IMAGES.heroCommunity,
     includeFocusList: true,
-    keywords: ["education NGO India", "skill development", "women empowerment", "cricket development", "environmental sustainability"],
+    keywords: ["Scavex", "Scavex Foundation", "education NGO India", "skill development", "women empowerment", "cricket development", "environmental sustainability", "Udumalpet", "Tirupur", "Coimbatore"],
     faqs: [
       {
-        q: "What is Scavex Uplift India Foundation?",
-        a: "Scavex Uplift India Foundation is a charitable, non-profit foundation in India guided by the motto 'Igniting India Infinitely'. It advances education, skill development, civic empowerment, environmental sustainability, sustainable agriculture, women welfare, healthcare awareness, cultural heritage preservation, and sports development.",
+        q: "What is Scavex (Scavex Uplift India Foundation)?",
+        a: "Scavex Uplift India Foundation (also known as Scavex Foundation) is a charitable, non-profit foundation in Tamil Nadu, India (serving Udumalpet, Tirupur, Coimbatore, Pollachi, and pan-India) guided by the motto 'Igniting India Infinitely'. It advances education, entrepreneurship, skill development, civic empowerment, environmental sustainability, sustainable agriculture, women welfare, healthcare awareness, cultural heritage preservation, and sports development.",
       },
       {
         q: "How can I donate to Scavex Uplift India Foundation?",
@@ -2345,7 +2371,7 @@ ${SITE_META.name} is an Indian charitable, non-profit foundation dedicated to ad
 ${ABOUT_PILLARS.map((p) => `- **${p.number}. ${p.title}**: ${p.summary}`).join("\n")}
 
 ## Regional Focus & Service Area
-- **Primary Regions**: Coimbatore, Pollachi, Tamil Nadu, and pan-India outreach.
+- **Primary Regions**: Udumalpet, Tirupur, Coimbatore, Pollachi, Tamil Nadu, and pan-India outreach.
 - **Official Donation Channel**: Razorpay (https://razorpay.me/@scavexupliftindiafoundation) via [Funds and Donations](${SITE_META.url}/funds-and-donations). Official receipts are issued within 24 hours.
 - **Statutory Note**: Voluntary donations are received in accordance with applicable Indian laws; 80G/12AB tax exemption claims are not implied unless separately verified and disclosed.
 
@@ -2359,7 +2385,7 @@ const llmsFullTxt = `# ${SITE_META.name} — Complete Knowledge Base
 > ${SITE_META.tagline}
 > ${SITE_META.supportingPhrase}
 > Official Website: ${SITE_META.url}
-> Service Area: Coimbatore, Pollachi, Tamil Nadu, and India
+> Service Area: Udumalpet, Tirupur, Coimbatore, Pollachi, Tamil Nadu, and India
 
 ## 0. Authoritative Quick Answers (AEO / RAG Grounding)
 - **What is ${SITE_META.name}?** A non-profit, charitable foundation in India advancing education, skill development, civic empowerment, environmental sustainability, sustainable agriculture, women welfare, healthcare awareness, cultural heritage preservation, and sports/cricket development.
