@@ -5,9 +5,9 @@
   "main": "index.js",
   "scripts": {
     "dev": "next dev",
-    "build": "npm run build:html && next build",
+    "build": "npm run build:seo && next build",
     "start": "next start",
-    "build:html": "node scripts/generate-html-site.mjs && node scripts/build-css.mjs",
+    "build:seo": "node scripts/generate-seo-files.mjs",
     "lint": "eslint",
     "typecheck": "tsc --noEmit"
   },
