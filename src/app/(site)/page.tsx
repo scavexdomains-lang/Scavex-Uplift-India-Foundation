@@ -17,7 +17,7 @@ import {
 import { buildPageJsonLd, buildPageMetadata, type FaqEntry } from "@/lib/seo";
 
 const HOME_DESC =
-  "Uplift India by Scavex Foundation in Udumalpet: private community unit for enterprise mentoring, welfare outreach, and state/central scheme paperwork.";
+  "SCAVEX UPLIFT INDIA FOUNDATION is committed to advancing education, social welfare, environmental sustainability, community development, and public awareness.";
 
 const HOME_FAQS: FaqEntry[] = [
   {

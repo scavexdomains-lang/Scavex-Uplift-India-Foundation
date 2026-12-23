@@ -15,8 +15,8 @@ export function buildPageMetadata(input: {
 }): Metadata {
   const fullTitle =
     input.path === "/"
-      ? "Scavex Foundation | Uplift India Udumalpet Unit"
-      : `${input.title} | Scavex Foundation Uplift India`;
+      ? "Scavex Foundation | Igniting India"
+      : `${input.title} | Scavex Foundation`;
   const canonicalUrl = `${SITE_META.url}${input.path === "/" ? "" : input.path}`;
   const ogImg = `${SITE_META.url}/images/og-logo-card.jpg`;
 
@@ -86,7 +86,7 @@ export function buildPageMetadata(input: {
     },
     openGraph: {
       type: "website",
-      siteName: SITE_META.name,
+      siteName: "Scavex Foundation",
       title: fullTitle,
       description: input.description,
       url: canonicalUrl,
@@ -133,8 +133,8 @@ export function buildPageJsonLd(input: {
 }) {
   const fullTitle =
     input.path === "/"
-      ? "Scavex Foundation | Uplift India Udumalpet Unit"
-      : `${input.title} | Scavex Foundation Uplift India`;
+      ? "Scavex Foundation | Igniting India"
+      : `${input.title} | Scavex Foundation`;
   const canonicalUrl = `${SITE_META.url}${input.path === "/" ? "" : input.path}`;
   const ogImg = `${SITE_META.url}/images/og-logo-card.jpg`;
 
@@ -234,7 +234,8 @@ export function buildPageJsonLd(input: {
     "@type": "WebSite",
     "@id": `${SITE_META.url}/#website`,
     url: SITE_META.url,
-    name: SITE_META.name,
+    name: "Scavex Foundation",
+    alternateName: [SITE_META.name, "Uplift India"],
     description: SITE_META.supportingPhrase,
     inLanguage: "en-IN",
     publisher: { "@id": `${SITE_META.url}/#organization` },
