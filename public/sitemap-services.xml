@@ -1,89 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://www.scavexfoundation.org/charity-services#education-skill-development</loc>
-    <lastmod>2026-12-21T12:33:10.255Z</lastmod>
+    <loc>https://www.scavexfoundation.org/charity-services</loc>
+    <lastmod>2026-12-23T04:30:26.661Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
     <image:image>
-      <image:loc>https://www.scavexfoundation.org/images/education-skills.webp</image:loc>
+      <image:loc>https://www.scavexfoundation.org/images/uplift-india-udumalpet-enterprise-mentoring-skills.webp</image:loc>
       <image:title>Education and Skill Development</image:title>
       <image:caption>Academic education, language learning, vocational skills, employability, and media education.</image:caption>
     </image:image>
-  </url>
-  <url>
-    <loc>https://www.scavexfoundation.org/charity-services#women-welfare-entrepreneurship</loc>
-    <lastmod>2026-12-21T12:33:10.255Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
     <image:image>
-      <image:loc>https://www.scavexfoundation.org/images/women-welfare.webp</image:loc>
+      <image:loc>https://www.scavexfoundation.org/images/uplift-india-udumalpet-women-shg-entrepreneurship.webp</image:loc>
       <image:title>Women Empowerment</image:title>
       <image:caption>Women's welfare, entrepreneurship awareness, self-employment, and community leadership.</image:caption>
     </image:image>
-  </url>
-  <url>
-    <loc>https://www.scavexfoundation.org/charity-services#environmental-sustainability</loc>
-    <lastmod>2026-12-21T12:33:10.255Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
     <image:image>
-      <image:loc>https://www.scavexfoundation.org/images/environment-agriculture.webp</image:loc>
+      <image:loc>https://www.scavexfoundation.org/images/uplift-india-udumalpet-sustainable-agriculture-water.webp</image:loc>
       <image:title>Environmental Protection</image:title>
       <image:caption>Natural resource conservation, climate awareness, and ecological balance initiatives.</image:caption>
     </image:image>
-  </url>
-  <url>
-    <loc>https://www.scavexfoundation.org/charity-services#agriculture-rural-development</loc>
-    <lastmod>2026-12-21T12:33:10.255Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
     <image:image>
-      <image:loc>https://www.scavexfoundation.org/images/environment-agriculture.webp</image:loc>
+      <image:loc>https://www.scavexfoundation.org/images/uplift-india-udumalpet-sustainable-agriculture-water.webp</image:loc>
       <image:title>Agricultural Development</image:title>
       <image:caption>Sustainable farming practices, rural advancement, and farmer awareness programmes.</image:caption>
     </image:image>
-  </url>
-  <url>
-    <loc>https://www.scavexfoundation.org/charity-services#healthcare-public-wellbeing</loc>
-    <lastmod>2026-12-21T12:33:10.255Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
     <image:image>
-      <image:loc>https://www.scavexfoundation.org/images/healthcare-wellbeing.webp</image:loc>
+      <image:loc>https://www.scavexfoundation.org/images/uplift-india-udumalpet-health-yoga-camp.webp</image:loc>
       <image:title>Healthcare Awareness</image:title>
       <image:caption>Preventive health education, yoga, mental wellbeing, and public health campaigns.</image:caption>
     </image:image>
-  </url>
-  <url>
-    <loc>https://www.scavexfoundation.org/charity-services#social-welfare-humanitarian</loc>
-    <lastmod>2026-12-21T12:33:10.255Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
     <image:image>
-      <image:loc>https://www.scavexfoundation.org/images/humanitarian-support.webp</image:loc>
+      <image:loc>https://www.scavexfoundation.org/images/uplift-india-udumalpet-welfare-outreach-drive.webp</image:loc>
       <image:title>Community Welfare</image:title>
       <image:caption>Humanitarian assistance, emergency relief preparedness, and social support initiatives.</image:caption>
     </image:image>
-  </url>
-  <url>
-    <loc>https://www.scavexfoundation.org/charity-services#sports-yoga-cricket</loc>
-    <lastmod>2026-12-21T12:33:10.255Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
     <image:image>
-      <image:loc>https://www.scavexfoundation.org/images/cricket-development.webp</image:loc>
+      <image:loc>https://www.scavexfoundation.org/images/uplift-india-udumalpet-youth-cricket-coaching.webp</image:loc>
       <image:title>Sports and Cricket</image:title>
       <image:caption>Cricket coaching, tournaments, talent identification, and sports infrastructure objectives.</image:caption>
     </image:image>
-  </url>
-  <url>
-    <loc>https://www.scavexfoundation.org/charity-services#cultural-spiritual-heritage</loc>
-    <lastmod>2026-12-21T12:33:10.255Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
     <image:image>
-      <image:loc>https://www.scavexfoundation.org/images/cultural-heritage.webp</image:loc>
+      <image:loc>https://www.scavexfoundation.org/images/uplift-india-tamil-nadu-cultural-heritage.webp</image:loc>
       <image:title>Cultural Heritage</image:title>
       <image:caption>Traditional knowledge systems, spiritual awareness, temple support, and heritage preservation.</image:caption>
     </image:image>

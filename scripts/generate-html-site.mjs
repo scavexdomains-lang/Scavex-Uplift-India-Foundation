@@ -198,21 +198,25 @@ function footerHtml() {
         <div class="lg:col-span-4 space-y-4">
           <a href="/" class="inline-block rounded-lg">
             <span class="inline-flex flex-col items-start px-3 py-1.5 rounded-xl bg-white/95 shadow-sm border border-[#C6A052]/40">
-              <img src="/images/scavex-logo.webp" alt="Scavex Uplift India Foundation Logo" width="1560" height="463" class="h-8 sm:h-10 w-auto object-contain" />
+              <img src="/images/scavex-logo.webp" alt="Scavex Uplift India Foundation Official Logo" width="1560" height="463" class="h-8 sm:h-10 w-auto object-contain" />
               <span class="font-brand mt-1 text-[8px] sm:text-[9px] tracking-[0.18em] uppercase text-[#123C32]">UPLIFT INDIA FOUNDATION</span>
             </span>
           </a>
           <p class="font-brand text-[10px] tracking-[0.14em] uppercase text-[#123C32]">${esc(SITE_META.name)}</p>
           <p class="font-editorial italic text-lg text-[#087D58] font-semibold leading-snug">${esc(SITE_META.tagline)}</p>
-          <p class="text-sm text-[#252B29]/80 leading-relaxed">${brandText("Scavex Uplift India Foundation")} (Scavex Foundation) is established with a non-profit and charitable vision supporting education, entrepreneurship development, community welfare, environmental sustainability, agriculture, healthcare awareness, cultural preservation, and sports development across Udumalpet, Tirupur, Coimbatore, Pollachi, Tamil Nadu, and India.</p>
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF0E9] border border-[#087D58]/20 text-xs font-semibold text-[#123C32]">Non-Profit Charitable Objectives</div>
+          <p class="text-sm text-[#252B29]/80 leading-relaxed">${brandText("Scavex Uplift India Foundation")} (Uplift India / Scavex Foundation) is an independent, private non-profit community unit — never a state or government body — supporting local enterprise mentoring, welfare outreach, and state/central scheme paperwork checklists across Udumalpet (642126), Tirupur, Coimbatore, Pollachi, and Tamil Nadu.</p>
+          <div class="text-xs text-[#252B29]/80 space-y-1 bg-white/80 rounded-xl p-3 border border-[#123C32]/10">
+            <p><strong class="text-[#123C32]">Community Desk:</strong> 1/272 B, Vijaya Nagar, Erippalayam, Udumalpet, Tirupur, Tamil Nadu 642126</p>
+            <p><strong class="text-[#123C32]">Hours:</strong> Monday – Friday, 08:00 AM – 05:00 PM IST (Closed Weekends)</p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF0E9] border border-[#087D58]/20 text-xs font-semibold text-[#123C32]">Private Community Unit &bull; Non-Government</div>
         </div>
         <div class="lg:col-span-3">
           <h2 class="text-xs font-bold uppercase tracking-[0.18em] text-[#087D58] mb-4">Foundation Pages</h2>
           <ul class="space-y-2.5 text-sm">${navLinks}</ul>
         </div>
         <div class="lg:col-span-3">
-          <h2 class="text-xs font-bold uppercase tracking-[0.18em] text-[#087D58] mb-4">Governance &amp; Policies</h2>
+          <h2 class="text-xs font-bold uppercase tracking-[0.18em] text-[#087D58] mb-4">Governance &amp; Ecosystem</h2>
           <ul class="space-y-2.5 text-sm">
             <li><a href="/policies#privacy-policy" class="text-[#252B29]/85 hover:text-[#087D58]">Privacy Policy</a></li>
             <li><a href="/policies#terms-and-conditions" class="text-[#252B29]/85 hover:text-[#087D58]">Terms and Conditions</a></li>
@@ -220,17 +224,22 @@ function footerHtml() {
             <li><a href="/policies#refund-and-cancellation" class="text-[#252B29]/85 hover:text-[#087D58]">Refund &amp; Cancellation Policy</a></li>
             <li><a href="/policies#volunteer-disclaimer" class="text-[#252B29]/85 hover:text-[#087D58]">Volunteer Participation Disclaimer</a></li>
             <li><a href="/policies#financial-transparency" class="text-[#252B29]/85 hover:text-[#087D58]">Financial Transparency Statement</a></li>
+            <li class="pt-2 border-t border-[#123C32]/10"><span class="block text-[11px] font-bold uppercase tracking-wider text-[#087D58] mb-1">Separate Ecosystem Links</span></li>
+            <li><a href="https://www.scavex.in/" target="_blank" rel="noopener noreferrer" class="text-[#252B29]/85 hover:text-[#087D58]">Scavex (Paid Commercial Units) &nearr;</a></li>
+            <li><a href="https://www.josiyar.in/" target="_blank" rel="noopener noreferrer" class="text-[#252B29]/85 hover:text-[#087D58]">Josiyar.in (Separate Commercial Portal) &nearr;</a></li>
+            <li><a href="https://www.senthilbalajip.com/" target="_blank" rel="noopener noreferrer" class="text-[#252B29]/85 hover:text-[#087D58]">P. Senthilbalaji (Founder Profile) &nearr;</a></li>
           </ul>
         </div>
         <div class="lg:col-span-2 space-y-4">
           <h2 class="text-xs font-bold uppercase tracking-[0.18em] text-[#087D58] mb-4">Connect &amp; Support</h2>
-          <p class="text-xs text-[#252B29]/75 leading-relaxed">For official communications, donations, and participation enquiries, please use our verified online portal.</p>
+          <p class="text-xs text-[#252B29]/75 leading-relaxed">For official community desk visits, enterprise mentoring, scheme checklists, donations, and volunteering, use our verified portal.</p>
           <a href="/funds-and-donations" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg bg-[#123C32] text-white font-bold text-xs tracking-wider uppercase hover:bg-[#087D58] transition-colors shadow-sm">Donate Now &rarr;</a>
+          <a href="/sitemap-index.xml" class="inline-block text-[11px] font-semibold text-[#087D58] hover:underline">XML Sitemap Index</a>
         </div>
       </div>
-      <div class="mt-12 pt-8 border-t border-[#123C32]/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 text-xs text-[#252B29]/70">
-        <p>&copy; ${year} ${esc(SITE_META.name)}. All rights reserved. Operated on a non-profit, charitable basis.</p>
-        <p class="max-w-2xl leading-relaxed">Voluntary donations are received in accordance with applicable Indian laws. Tax exemption claims (such as 80G/12AB) are not implied unless separately verified and disclosed.</p>
+      <div class="mt-12 pt-8 border-t border-[#123C32]/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 text-xs text-[#252B29]/75">
+        <p>&copy; ${year} ${esc(SITE_META.name)}. Private non-profit community unit — not a government agency.</p>
+        <p class="max-w-3xl leading-relaxed"><strong>Three-Tier Separation Disclosure:</strong> Uplift India community outreach on ScavexFoundation.org operates strictly separate from commercial divisions on <a href="https://www.scavex.in/" target="_blank" rel="noopener noreferrer" class="underline text-[#087D58]">Scavex</a> and <a href="https://www.josiyar.in/" target="_blank" rel="noopener noreferrer" class="underline text-[#087D58]">Josiyar.in</a>. We do not guarantee grant or subsidy approval. Voluntary donations follow applicable Indian laws; 80G/12AB exemptions are not implied unless separately verified.</p>
       </div>
     </div>
   </footer>`;
@@ -262,34 +271,33 @@ function wrapPage({
 }) {
   const fullTitle =
     pathUrl === "/"
-      ? `Scavex — ${SITE_META.name} | ${SITE_META.tagline}`
-      : `${title} | Scavex — ${SITE_META.name}`;
+      ? "Scavex Foundation | Uplift India Udumalpet Unit"
+      : `${title} | Scavex Foundation Uplift India`;
   const canonical = `${SITE_META.url}${pathUrl === "/" ? "" : pathUrl}`;
   const ogImgUrl = `${SITE_META.url}/images/og-logo-card.jpg`;
   const ogImgW = 1200;
   const ogImgH = 630;
   const ogImgAlt = `${SITE_META.name} — ${SITE_META.tagline}`;
   const allKeywords = [
-    "Scavex",
     "Scavex Foundation",
-    "Scavex Uplift",
+    "Uplift India",
+    "Scavex Uplift Foundation",
     "Scavex Uplift India Foundation",
-    "Scavex India",
-    "Scavex NGO",
-    "Scavex Charity",
-    "scavexfoundation.org",
+    "Scavex Foundation India",
+    "ScavexFoundation.org",
+    "Scavex Foundation Udumalpet",
+    "Scavex Foundation Erippalayam",
+    "Scavex Foundation 642126",
+    "Scavex Foundation Tirupur",
+    "Scavex Foundation Coimbatore",
+    "Scavex Foundation Pollachi",
+    "Scavex Foundation Dharapuram",
+    "Scavex Foundation Palani",
+    "private community unit Tamil Nadu",
+    "local enterprise mentoring Udumalpet",
+    "welfare outreach Tamil Nadu",
+    "state and central scheme paperwork help",
     "Igniting India Infinitely",
-    "Scavex Udumalpet",
-    "Scavex Tirupur",
-    "Scavex Coimbatore",
-    "Scavex Pollachi",
-    "Scavex Tamil Nadu",
-    "Indian non-profit foundation",
-    "charitable trust India",
-    "entrepreneurship development",
-    "government welfare scheme awareness",
-    "CSR partnerships India",
-    "AI and space science awareness",
     ...keywords,
   ];
 
@@ -298,12 +306,12 @@ function wrapPage({
     "@id": `${SITE_META.url}/#organization`,
     name: SITE_META.name,
     alternateName: [
-      "Scavex",
       "Scavex Foundation",
-      SITE_META.shortName,
-      "Scavex Uplift",
-      "Scavex India",
+      "Uplift India",
+      "Scavex Uplift Foundation",
       "Scavex Foundation India",
+      "Scavex Uplift",
+      "Scavex",
     ],
     url: SITE_META.url,
     logo: {
@@ -315,16 +323,43 @@ function wrapPage({
     image: `${SITE_META.url}/images/og-logo-card.jpg`,
     slogan: SITE_META.tagline,
     description:
-      "Scavex (Scavex Uplift India Foundation) is a charitable, non-profit foundation in Tamil Nadu, India (serving Udumalpet, Tirupur, Coimbatore, Pollachi, and pan-India) dedicated to advancing education, entrepreneurship development, civic empowerment, environmental sustainability, sustainable agriculture, women welfare, healthcare awareness, cultural heritage preservation, and sports development.",
+      "Scavex Uplift India Foundation (Uplift India / Scavex Foundation) is an independent, private non-profit community unit — never a state or government body — based in Erippalayam, Udumalpet (642126), serving Tirupur and Coimbatore with local enterprise mentoring, welfare outreach, and state/central scheme paperwork guidance.",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "1/272 B, Vijaya Nagar, Erippalayam",
+      addressLocality: "Udumalpet",
+      addressRegion: "Tamil Nadu",
+      postalCode: "642126",
+      addressCountry: "IN",
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "08:00",
+        closes: "17:00",
+      },
+    ],
+    founder: {
+      "@type": "Person",
+      name: "P. Senthilbalaji",
+      url: "https://www.senthilbalajip.com/",
+      sameAs: ["https://www.senthilbalajip.com/"],
+    },
     areaServed: [
       { "@type": "City", name: "Udumalpet" },
       { "@type": "City", name: "Tirupur" },
       { "@type": "City", name: "Coimbatore" },
       { "@type": "City", name: "Pollachi" },
+      { "@type": "City", name: "Dharapuram" },
+      { "@type": "City", name: "Palani" },
       { "@type": "State", name: "Tamil Nadu" },
       { "@type": "Country", name: "India" },
     ],
     sameAs: [
+      "https://www.scavex.in/",
+      "https://www.josiyar.in/",
+      "https://www.senthilbalajip.com/",
       "https://razorpay.me/@scavexupliftindiafoundation",
     ],
     contactPoint: {
@@ -497,7 +532,7 @@ function wrapPage({
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="/css/site.css" />
-  ${pathUrl === "/" ? '<link rel="preload" as="image" href="/images/hero-community.webp" fetchpriority="high" />' : ""}
+  ${pathUrl === "/" ? `<link rel="preload" as="image" href="${REPRESENTATIVE_IMAGES.heroCommunity.src}" fetchpriority="high" />` : ""}
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Michroma&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/site.css" />
   ${noIndex ? "" : `<script type="application/ld+json">${jsonLd}</script>`}
@@ -1004,10 +1039,10 @@ const homeBody = `
           <p class="font-editorial italic text-lg sm:text-xl font-semibold text-[#087D58] mt-0.5 leading-tight">${esc(SITE_META.tagline)}</p>
         </div>
 
-        <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-[46px] text-[#123C32] leading-[1.13] tracking-tight">Building Opportunities. <span class="text-[#087D58]">Empowering Communities.</span> Creating Lasting Change.</h1>
+        <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-[44px] text-[#123C32] leading-[1.13] tracking-tight">Scavex Uplift India Foundation: <span class="text-[#087D58]">Uplift India</span> in Udumalpet, Tirupur &amp; Coimbatore</h1>
         <div class="space-y-3 text-[15px] sm:text-[17px] text-[#252B29]/85 leading-relaxed">
-          <p><span class="font-brand text-[0.82em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span> (Scavex Foundation) is committed to advancing education, entrepreneurship development, social welfare, environmental sustainability, community development, cultural preservation and public awareness across Udumalpet, Tirupur, Coimbatore, Pollachi, Tamil Nadu, and India.</p>
-          <p class="text-[#123C32] font-medium">Our vision is to encourage informed communities, promote opportunities for individuals and support initiatives that contribute to a more sustainable, educated and empowered society.</p>
+          <p><span class="font-brand text-[0.82em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span> (<strong>Uplift India</strong> / <strong>Scavex Foundation</strong>) is a private, non-government community outreach unit based in Erippalayam, Udumalpet (642126), serving Tirupur, Coimbatore, Pollachi, and Tamil Nadu with local enterprise mentoring, welfare drives, and state/central scheme paperwork checklists.</p>
+          <p class="text-[#123C32] font-medium">We are an independent social initiative — never a state or central government agency — dedicated to honest awareness, skill building, sustainability, and community empowerment.</p>
         </div>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
           <a href="/funds-and-donations" class="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-6 sm:px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#123C32] to-[#087D58] text-white font-bold text-xs sm:text-sm tracking-[0.06em] sm:tracking-[0.08em] uppercase hover:opacity-95 shadow-md text-center">SUPPORT OUR MISSION &rarr;</a>
@@ -1206,15 +1241,63 @@ const homeBody = `
   </div>
 </section>
 
+<section id="udumalpet-outreach" class="py-16 sm:py-24 bg-[#F8F7F2] border-b border-[#123C32]/10 scroll-mt-24">
+  <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-12">
+    ${headingBox({
+      eyebrow: "Udumalpet • Tirupur • Coimbatore • Tamil Nadu",
+      title: "Enterprise Mentoring, Welfare Outreach & Scheme Paperwork Desk",
+      description: "Operating Monday to Friday (08:00 AM – 05:00 PM IST) from Erippalayam, Udumalpet 642126, Scavex Foundation (Uplift India) equips founders, MSMEs, SHGs, farmers, women, youth, and families with practical guidance — strictly as a private, non-government community unit.",
+      accent: "emerald",
+    })}
+    <div class="grid lg:grid-cols-3 gap-6 sm:gap-8">
+      <article class="rounded-3xl bg-white border border-[#123C32]/14 p-6 sm:p-8 space-y-4 shadow-sm">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#EAF0E9] text-[#087D58] text-xs font-bold uppercase tracking-wider">01 • Enterprise Training</span>
+        <h3 class="font-display font-bold text-xl text-[#123C32]">Local Enterprise, MSME, SHG &amp; FPO Mentoring</h3>
+        <p class="text-sm text-[#252B29]/85 leading-relaxed">Practical coaching for first-time founders, artisans, weavers, dairy and millet units, coconut FPOs, and home micro-enterprises across Udumalpet, Pollachi, Tirupur, Coimbatore, Dharapuram, and Palani. Sessions cover business idea validation, bookkeeping ledgers, cashflow, pricing, packaging, Udyam, FSSAI, GST basics, GeM, and ONDC readiness, plus DPR and CMA orientation.</p>
+      </article>
+      <article class="rounded-3xl bg-white border border-[#123C32]/14 p-6 sm:p-8 space-y-4 shadow-sm">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#FAF6EC] border border-[#C6A052]/40 text-[#8B6821] text-xs font-bold uppercase tracking-wider">02 • Welfare &amp; Skills Drives</span>
+        <h3 class="font-display font-bold text-xl text-[#123C32]">Community Welfare, Health, Skills &amp; Ecology</h3>
+        <p class="text-sm text-[#252B29]/85 leading-relaxed">Grassroots outreach covering youth spoken English, computer and AI literacy workshops, school notebook and cycle support, preventive eye/dental/anemia/BP screening camps, morning yoga circles, village cricket coaching, Silambam heritage drives, native sapling planting, tank desilting, rainwater recharge, and waste-sorting awareness.</p>
+      </article>
+      <article class="rounded-3xl bg-white border border-[#123C32]/14 p-6 sm:p-8 space-y-4 shadow-sm">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#EAF0E9] text-[#087D58] text-xs font-bold uppercase tracking-wider">03 • Paperwork Checklists</span>
+        <h3 class="font-display font-bold text-xl text-[#123C32]">State &amp; Central Scheme Paperwork Guidance</h3>
+        <p class="text-sm text-[#252B29]/85 leading-relaxed">Zero-fee eligibility screening and plain-language document checklists (Aadhaar, PAN, ration smartcard, income/community/nativity certificates, patta/chitta, NPCI/DBT linking, e-Sevai preparation) for PMEGP, NEEDS, UYEGP, Mudra, PM-KISAN, e-Shram, Ayushman/CMCHIS, Pudhumai Penn, UDID, and senior/widow pensions — alongside 1930 cyber-fraud safety literacy.</p>
+      </article>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+      <div class="lg:col-span-7 rounded-3xl bg-white border border-[#123C32]/14 p-6 sm:p-8 space-y-4 shadow-sm">
+        <h3 class="font-display font-bold text-xl text-[#123C32] border-l-4 border-[#087D58] pl-3">Kongu Belt &amp; Tamil Nadu Regional Coverage</h3>
+        <p class="text-sm text-[#252B29]/85 leading-relaxed">Headquartered at <strong>1/272 B, Vijaya Nagar, Erippalayam, Udumalpet 642126</strong> (Tirupur District), our community workshops and scheme-literacy camps reach Madathukulam, Gudimangalam, Kaniyur, Komaralingam, Dhali, Bodipatti, Poolankinar, Pollachi, Anamalai, Valparai, Coimbatore, Sulur, Palladam, Avinashi, Kangeyam, Dharapuram, Palani, Erode, Karur, Salem, Dindigul, Madurai, Trichy, and Chennai.</p>
+        <div class="flex flex-wrap gap-2 pt-1 text-xs font-semibold text-[#123C32]">
+          <span class="px-3 py-1.5 rounded-lg bg-[#EAF0E9] border border-[#087D58]/20">Udumalpet • 642126</span>
+          <span class="px-3 py-1.5 rounded-lg bg-[#EAF0E9] border border-[#087D58]/20">Tirupur District</span>
+          <span class="px-3 py-1.5 rounded-lg bg-[#EAF0E9] border border-[#087D58]/20">Coimbatore &amp; Pollachi</span>
+          <span class="px-3 py-1.5 rounded-lg bg-[#EAF0E9] border border-[#087D58]/20">Dharapuram &amp; Palani</span>
+          <span class="px-3 py-1.5 rounded-lg bg-[#FAF6EC] border border-[#C6A052]/40">Mon–Fri • 08:00–17:00 IST</span>
+        </div>
+      </div>
+      <div class="lg:col-span-5 rounded-3xl bg-gradient-to-br from-[#FAF6EC] via-white to-[#EAF0E9]/70 border border-[#C6A052]/45 p-6 sm:p-8 space-y-3 shadow-sm">
+        <span class="inline-block px-3 py-1 rounded-full bg-white border border-[#C6A052]/40 text-[#8B6821] text-xs font-bold uppercase tracking-wider">Private Community Unit Disclosure</span>
+        <h3 class="font-display font-bold text-xl text-[#123C32]">Independent Non-Government Status</h3>
+        <p class="text-sm text-[#252B29]/85 leading-relaxed"><strong>Scavex Uplift India Foundation (Uplift India)</strong> is a private non-profit unit founded by <a href="https://www.senthilbalajip.com/" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-[#087D58]">P. Senthilbalaji</a> — <strong>never a state or central government body</strong>. We do not approve or guarantee grants, subsidies, or loans. Paid commercial services on <a href="https://www.scavex.in/" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-[#087D58]">Scavex</a> and <a href="https://www.josiyar.in/" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-[#087D58]">Josiyar.in</a> are strictly separate from our community outreach.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="py-16 sm:py-24 bg-white">
   <div class="max-w-[1380px] mx-auto px-5 sm:px-6 lg:px-8 space-y-14">
     ${headingBox({ eyebrow: "Governance & Stewardship", title: "A Mission Focused on Social Benefit", description: "Scavex Uplift India Foundation is intended to carry out its activities in a non-profit and charitable manner, applying income strictly towards its stated organisational objectives in accordance with applicable laws.", accent: "emerald" })}
     <div class="max-w-4xl mx-auto space-y-6">
-      <div class="text-center space-y-2"><span class="text-xs font-bold uppercase tracking-[0.2em] text-[#087D58]">Donor &amp; Governance Clarity</span><h2 class="font-display font-bold text-2xl sm:text-3xl text-[#123C32]">Frequently Asked Questions</h2></div>
+      <div class="text-center space-y-2"><span class="text-xs font-bold uppercase tracking-[0.2em] text-[#087D58]">Donor, Scheme &amp; Governance Clarity</span><h2 class="font-display font-bold text-2xl sm:text-3xl text-[#123C32]">Frequently Asked Questions</h2></div>
       <div class="institutional-accordion space-y-3">
-        <details><summary>Is contributing through the Razorpay link safe?</summary><div class="px-6 pb-5 text-sm text-[#252B29]/85 leading-relaxed">Yes. Clicking Donate opens Razorpay's official SSL-encrypted checkout page (<code>https://razorpay.me/@scavexupliftindiafoundation</code>). Your UPI, card, or bank credentials are handled exclusively by Razorpay's PCI-DSS certified platform.</div></details>
-        <details><summary>When will I receive my official invoice or donation receipt?</summary><div class="px-6 pb-5 text-sm text-[#252B29]/85 leading-relaxed">Pay with confidence: you will receive an immediate payment confirmation from Razorpay, and our foundation will issue your official <strong>Donation Receipt / Invoice within 24 hours</strong> to your registered email/contact details.</div></details>
-        <details><summary>Are contributions tied exclusively to a single project or restricted fund?</summary><div class="px-6 pb-5 text-sm text-[#252B29]/85 leading-relaxed">Unless a separate restricted-fund agreement is formally executed, voluntary contributions support the foundation's wider charitable objectives across education, sustainability, community welfare, healthcare, heritage, and sports in accordance with applicable laws.</div></details>
+        <details open><summary>Is Uplift India (Scavex Foundation) a government or state body?</summary><div class="px-6 pb-5 text-sm text-[#252B29]/85 leading-relaxed">No. Scavex Uplift India Foundation (Uplift India / Scavex Foundation) is an independent, private non-profit community unit based in Erippalayam, Udumalpet (642126) — never a state or central government body. Community outreach here is kept strictly separate from paid commercial units on <a href="https://www.scavex.in/" target="_blank" rel="noopener noreferrer" class="underline text-[#087D58]">Scavex</a> and <a href="https://www.josiyar.in/" target="_blank" rel="noopener noreferrer" class="underline text-[#087D58]">Josiyar.in</a>.</div></details>
+        <details><summary>Does Scavex Foundation guarantee grant, loan, or welfare scheme approval?</summary><div class="px-6 pb-5 text-sm text-[#252B29]/85 leading-relaxed">No. We provide honest public scheme awareness, eligibility checklists, and document preparation guidance without guaranteeing approvals, subsidies, or loans. Final decisions rest solely with the respective official government portals or banks.</div></details>
+        <details><summary>How can residents in Udumalpet, Tirupur, or Coimbatore join mentoring or scheme-checklist sessions?</summary><div class="px-6 pb-5 text-sm text-[#252B29]/85 leading-relaxed">Residents can visit our Udumalpet community desk (1/272 B, Vijaya Nagar, Erippalayam, Udumalpet, Tirupur, Tamil Nadu 642126) during weekday hours (Monday to Friday, 08:00 AM – 05:00 PM IST), or register online via <a href="/join-with-us" class="underline text-[#087D58]">Join With Us</a> and <a href="/contact-us" class="underline text-[#087D58]">Contact Us</a>.</div></details>
+        <details><summary>Is contributing through the Razorpay link safe, and when do I receive my receipt?</summary><div class="px-6 pb-5 text-sm text-[#252B29]/85 leading-relaxed">Yes. Clicking Donate opens Razorpay's official SSL-encrypted checkout page (<code>https://razorpay.me/@scavexupliftindiafoundation</code>). Our foundation issues your official <strong>Donation Receipt / Invoice within 24 hours</strong>.</div></details>
       </div>
     </div>
     <div class="rounded-3xl bg-gradient-to-br from-[#F8F7F2] via-white to-[#FAF6EC] border-2 border-[#C6A052]/40 p-8 sm:p-12 lg:p-14 text-center space-y-6 shadow-[0_20px_50px_rgba(18,60,50,0.06)]">
@@ -1230,26 +1313,38 @@ const homeBody = `
 
 writePageFiles("index", wrapPage({
     title: "Home",
-    description: "Scavex — Scavex Uplift India Foundation (Igniting India Infinitely). Official non-profit foundation serving Udumalpet, Tirupur, Coimbatore, Pollachi, Tamil Nadu, and India across education, entrepreneurship, sustainability, agriculture, healthcare, culture, and cricket.",
+    description: "Uplift India by Scavex Foundation in Udumalpet: private community unit for enterprise mentoring, welfare outreach, and state/central scheme paperwork.",
     pathUrl: "/",
     activeNav: "/",
     bodyHtml: homeBody,
     scripts: ["/js/home-charts.js"],
     ogImage: REPRESENTATIVE_IMAGES.heroCommunity,
     includeFocusList: true,
-    keywords: ["Scavex", "Scavex Foundation", "education NGO India", "skill development", "women empowerment", "cricket development", "environmental sustainability", "Udumalpet", "Tirupur", "Coimbatore"],
+    keywords: [
+      "Uplift India",
+      "Scavex Foundation",
+      "Udumalpet enterprise mentoring",
+      "Tirupur welfare outreach",
+      "Coimbatore NGO",
+      "state and central scheme paperwork help",
+      "private community unit",
+    ],
     faqs: [
       {
-        q: "What is Scavex (Scavex Uplift India Foundation)?",
-        a: "Scavex Uplift India Foundation (also known as Scavex Foundation) is a charitable, non-profit foundation in Tamil Nadu, India (serving Udumalpet, Tirupur, Coimbatore, Pollachi, and pan-India) guided by the motto 'Igniting India Infinitely'. It advances education, entrepreneurship, skill development, civic empowerment, environmental sustainability, sustainable agriculture, women welfare, healthcare awareness, cultural heritage preservation, and sports development.",
+        q: "Is Uplift India (Scavex Foundation) a government or state body?",
+        a: "No. Scavex Uplift India Foundation (Uplift India / Scavex Foundation) is a private, independent non-profit community unit based in Erippalayam, Udumalpet (642126) — never a state or central government body. Its outreach is separate from paid commercial services on Scavex (https://www.scavex.in/) and Josiyar.in (https://www.josiyar.in/).",
+      },
+      {
+        q: "Does Scavex Foundation guarantee grant or subsidy approval?",
+        a: "No. Uplift India provides awareness, eligibility screening, and scheme-checklist paperwork guidance without guaranteeing approval of any grant, loan, or government scheme.",
+      },
+      {
+        q: "How can local residents in Udumalpet, Tirupur, and Coimbatore join mentoring or scheme-checklist sessions?",
+        a: "Residents can visit our Udumalpet community desk at 1/272 B, Vijaya Nagar, Erippalayam, Udumalpet, Tamil Nadu 642126 during weekday hours (Monday–Friday, 08:00–17:00 IST) or register online via Join With Us or Contact Us.",
       },
       {
         q: "How can I donate to Scavex Uplift India Foundation?",
         a: "You can donate securely online through the Funds and Donations page via Razorpay (razorpay.me/@scavexupliftindiafoundation). Official donation invoices and receipts are issued within 24 hours.",
-      },
-      {
-        q: "How can I volunteer or partner with the foundation?",
-        a: "Individuals, educators, mentors, and institutions can apply through the Join With Us page, while corporate partners can explore CSR collaborations on the CSR & FCRA page.",
       },
     ],
   })
@@ -1323,8 +1418,8 @@ const aboutBody = `
           <span class="font-editorial italic text-base text-[#087D58]">${esc(SITE_META.tagline)}</span>
         </div>
         <div class="rounded-2xl bg-white/95 border border-[#123C32]/12 p-6 sm:p-8 shadow-sm space-y-4 text-base sm:text-lg text-[#252B29]/85 leading-relaxed">
-          <p><span class="font-brand text-[0.82em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span> is an organisation established with a broad social-development vision encompassing education, civic empowerment, public awareness, environmental sustainability, agricultural advancement, cultural preservation, sports development and community welfare.</p>
-          <p>Its objectives bring together multiple areas of social responsibility with the intention of supporting informed communities, encouraging individual development and promoting sustainable progress.</p>
+          <p><span class="font-brand text-[0.82em] text-[#123C32]">SCAVEX UPLIFT INDIA FOUNDATION</span> (<strong>Uplift India</strong> / <strong>Scavex Foundation</strong>) is a private, non-government community unit founded by <a href="https://www.senthilbalajip.com/" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-[#087D58]">P. Senthilbalaji</a>, operating from <strong>1/272 B, Vijaya Nagar, Erippalayam, Udumalpet, Tirupur, Tamil Nadu 642126</strong> (Monday–Friday, 08:00 AM – 05:00 PM IST).</p>
+          <p>Serving Udumalpet, Tirupur, Coimbatore, Pollachi, and Tamil Nadu, the foundation advances local enterprise mentoring, welfare outreach, and state/central scheme paperwork checklists while staying strictly separate from paid commercial units on <a href="https://www.scavex.in/" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-[#087D58]">Scavex</a> and <a href="https://www.josiyar.in/" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-[#087D58]">Josiyar.in</a>.</p>
         </div>
       </div>
       <div class="lg:col-span-5 space-y-5">
@@ -1421,7 +1516,7 @@ const aboutBody = `
 
 writePageFiles("about", wrapPage({
     title: "About",
-    description: "Institutional profile, vision, mission, non-profit philosophy, and seven core organisational pillars of Scavex Uplift India Foundation.",
+    description: "About Uplift India by Scavex Foundation in Udumalpet: private non-government community unit serving Tirupur & Coimbatore with enterprise & scheme mentoring.",
     pathUrl: "/about",
     activeNav: "/about",
     bodyHtml: aboutBody,
@@ -1560,7 +1655,7 @@ ${catSections}
 
 writePageFiles("charity-services", wrapPage({
     title: "Charity Services",
-    description: "Comprehensive directory of all eleven charitable service categories and objectives of Scavex Uplift India Foundation.",
+    description: "Uplift India charity services by Scavex Foundation: enterprise mentoring, welfare drives, youth skills, health camps & scheme paperwork checklists.",
     pathUrl: "/charity-services",
     activeNav: "/charity-services",
     bodyHtml: servicesBody,
@@ -1705,7 +1800,7 @@ const donationsBody = `
 
 writePageFiles("funds-and-donations", wrapPage({
     title: "Funds and Donations",
-    description: "Support Scavex Uplift India Foundation directly via Razorpay (razorpay.me/@scavexupliftindiafoundation). Pay with confidence and receive your official invoice/receipt within 24 hours.",
+    description: "Support Scavex Foundation (Uplift India) via verified Razorpay (@scavexupliftindiafoundation). Official donation receipt issued within 24 hours.",
     pathUrl: "/funds-and-donations",
     activeNav: "/funds-and-donations",
     bodyHtml: donationsBody,
@@ -1810,7 +1905,7 @@ const joinBody = `
 
 writePageFiles("join-with-us", wrapPage({
     title: "Join With Us",
-    description: "Express your interest in volunteering, education support, environmental initiatives, cricket development, or institutional collaboration.",
+    description: "Volunteer or join Uplift India by Scavex Foundation in Udumalpet, Tirupur & Coimbatore for enterprise mentoring, welfare drives & scheme guidance.",
     pathUrl: "/join-with-us",
     activeNav: "/join-with-us",
     bodyHtml: joinBody,
@@ -1890,7 +1985,7 @@ const galleryBody = `
 
 writePageFiles("gallery", wrapPage({
     title: "Gallery",
-    description: "Editorial gallery showcasing foundation media archives and representative thematic visuals across ten development areas.",
+    description: "Uplift India gallery by Scavex Foundation showcasing Udumalpet, Tirupur & Coimbatore community workshops, youth sports, health & ecology drives.",
     pathUrl: "/gallery",
     activeNav: "/gallery",
     bodyHtml: galleryBody,
@@ -1965,7 +2060,13 @@ const contactBody = `
           <li class="p-3.5 rounded-xl bg-white border border-[#123C32]/10"><strong class="text-[#123C32]">Donation-Related Enquiries:</strong> <span class="text-xs text-[#252B29]/75 block mt-0.5">Assistance with voluntary contributions, receipt verification, or payment queries.</span></li>
         </ul>
       </div>
-      <div class="rounded-2xl bg-[#EAF0E9] border border-[#087D58]/20 p-6 space-y-2">
+      <div class="rounded-2xl bg-[#EAF0E9] border border-[#087D58]/20 p-6 space-y-2.5">
+        <h3 class="font-display font-bold text-base text-[#123C32]">Udumalpet Community Desk &amp; Hours</h3>
+        <p class="text-xs sm:text-sm text-[#252B29]/85 leading-relaxed"><strong>Address:</strong> 1/272 B, Vijaya Nagar, Erippalayam, Udumalpet, Tirupur, Tamil Nadu 642126</p>
+        <p class="text-xs sm:text-sm text-[#252B29]/85 leading-relaxed"><strong>Weekday Hours:</strong> Monday – Friday, 08:00 AM – 05:00 PM IST (Closed Saturday &amp; Sunday)</p>
+        <p class="text-xs text-[#252B29]/75 leading-relaxed">Private non-government community unit — never a state body. Paid services belong separately on <a href="https://www.scavex.in/" target="_blank" rel="noopener noreferrer" class="underline text-[#087D58]">Scavex</a> and <a href="https://www.josiyar.in/" target="_blank" rel="noopener noreferrer" class="underline text-[#087D58]">Josiyar.in</a>.</p>
+      </div>
+      <div class="rounded-2xl bg-[#F8F7F2] border border-[#123C32]/12 p-6 space-y-2">
         <h3 class="font-display font-bold text-base text-[#123C32]">Donation &amp; Receipt Assistance</h3>
         <p class="text-xs sm:text-sm text-[#252B29]/80">For questions regarding a past contribution or receipt, please submit a Donation Enquiry with your donation reference number.</p>
       </div>
@@ -1979,7 +2080,7 @@ const contactBody = `
 
 writePageFiles("contact-us", wrapPage({
     title: "Contact Us",
-    description: "Connect with Scavex Uplift India Foundation for charitable, volunteer, donation, and institutional enquiries.",
+    description: "Contact Uplift India (Scavex Foundation) in Erippalayam, Udumalpet 642126 (Mon–Fri 08:00–17:00 IST) for mentoring, welfare & scheme checklists.",
     pathUrl: "/contact-us",
     activeNav: "/contact-us",
     bodyHtml: contactBody,
@@ -2022,7 +2123,7 @@ const policiesBody = `
 
 writePageFiles("policies", wrapPage({
     title: "Policies & Disclosures",
-    description: "Privacy Policy, Terms, Donation Policy, Refund Policy, Volunteer Disclaimer, and Financial Transparency Statement.",
+    description: "Scavex Foundation policies: non-government status, no-guarantee scheme guidance, commercial separation from Scavex.in & Josiyar.in, privacy & terms.",
     pathUrl: "/policies",
     activeNav: "/policies",
     bodyHtml: policiesBody,
@@ -2225,7 +2326,7 @@ const csrBody = `
 
 writePageFiles("csr-and-fcra", wrapPage({
     title: "CSR & FCRA",
-    description: "Corporate Social Responsibility (CSR) strategic partnerships, community impact vision, and FCRA statutory compliance disclosures of Scavex Uplift India Foundation.",
+    description: "CSR partnerships & FCRA disclosures for Scavex Foundation (Uplift India), a private community unit serving Udumalpet, Tirupur & Coimbatore.",
     pathUrl: "/csr-and-fcra",
     activeNav: "/csr-and-fcra",
     bodyHtml: csrBody,
@@ -2370,8 +2471,14 @@ ${SITE_META.name} is an Indian charitable, non-profit foundation dedicated to ad
 ## Seven Institutional Pillars
 ${ABOUT_PILLARS.map((p) => `- **${p.number}. ${p.title}**: ${p.summary}`).join("\n")}
 
-## Regional Focus & Service Area
-- **Primary Regions**: Udumalpet, Tirupur, Coimbatore, Pollachi, Tamil Nadu, and pan-India outreach.
+## Regional Focus, Address & Institutional Separation
+- **Private Non-Government Status**: ${SITE_META.name} (Uplift India / Scavex Foundation) is an independent, private non-profit community unit — never a state or central government body.
+- **No Grant Guarantees**: We offer free/charitable scheme awareness, eligibility checklists, and document preparation guidance without guaranteeing grants, loans, or subsidy approvals.
+- **Commercial Separation**: Paid commercial services on [Scavex](https://www.scavex.in/) and [Josiyar.in](https://www.josiyar.in/) are strictly separate from community outreach on ${SITE_META.url}.
+- **Founder**: [P. Senthilbalaji](https://www.senthilbalajip.com/)
+- **Udumalpet Desk Address**: 1/272 B, Vijaya Nagar, Erippalayam, Udumalpet, Tirupur, Tamil Nadu 642126, India
+- **Weekday Hours**: Monday – Friday, 08:00 AM – 05:00 PM IST (Closed Saturday & Sunday)
+- **Primary Regions**: Udumalpet, Tirupur, Coimbatore, Pollachi, Dharapuram, Palani, Tamil Nadu, and pan-India outreach.
 - **Official Donation Channel**: Razorpay (https://razorpay.me/@scavexupliftindiafoundation) via [Funds and Donations](${SITE_META.url}/funds-and-donations). Official receipts are issued within 24 hours.
 - **Statutory Note**: Voluntary donations are received in accordance with applicable Indian laws; 80G/12AB tax exemption claims are not implied unless separately verified and disclosed.
 
@@ -2385,13 +2492,16 @@ const llmsFullTxt = `# ${SITE_META.name} — Complete Knowledge Base
 > ${SITE_META.tagline}
 > ${SITE_META.supportingPhrase}
 > Official Website: ${SITE_META.url}
-> Service Area: Udumalpet, Tirupur, Coimbatore, Pollachi, Tamil Nadu, and India
+> Community Desk: 1/272 B, Vijaya Nagar, Erippalayam, Udumalpet, Tirupur, Tamil Nadu 642126 (Mon–Fri, 08:00–17:00 IST)
+> Founder: P. Senthilbalaji (https://www.senthilbalajip.com/)
 
 ## 0. Authoritative Quick Answers (AEO / RAG Grounding)
-- **What is ${SITE_META.name}?** A non-profit, charitable foundation in India advancing education, skill development, civic empowerment, environmental sustainability, sustainable agriculture, women welfare, healthcare awareness, cultural heritage preservation, and sports/cricket development.
+- **Is Uplift India / Scavex Foundation a government or state body?** No. Scavex Uplift India Foundation is an independent, private non-profit community unit — never a state or central government body.
+- **Does Scavex Foundation guarantee grant or subsidy approval?** No. We provide honest awareness, eligibility screening, and state/central scheme paperwork checklists without guaranteeing approvals.
+- **Are paid commercial services offered on ScavexFoundation.org?** No. Paid units on Scavex (https://www.scavex.in/) and Josiyar.in (https://www.josiyar.in/) are strictly separate from community outreach.
+- **How can residents in Udumalpet, Tirupur, or Coimbatore join mentoring or scheme-checklist sessions?** Visit 1/272 B, Vijaya Nagar, Erippalayam, Udumalpet 642126 on weekdays (08:00–17:00 IST) or register online at ${SITE_META.url}/join-with-us or ${SITE_META.url}/contact-us.
 - **How do I donate?** Visit ${SITE_META.url}/funds-and-donations to donate via Razorpay (razorpay.me/@scavexupliftindiafoundation). Official invoices/receipts are issued within 24 hours.
 - **How can companies partner on CSR?** Visit ${SITE_META.url}/csr-and-fcra or submit an institutional enquiry at ${SITE_META.url}/contact-us.
-- **How can individuals volunteer?** Apply online at ${SITE_META.url}/join-with-us across education, environment, cricket coaching, healthcare awareness, or community outreach.
 
 ## 1. Seven Institutional Pillars
 ${ABOUT_PILLARS.map((p) => `### ${p.number}. ${p.title}\n${p.summary}`).join("\n\n")}
@@ -2477,19 +2587,19 @@ ${allRepImages
 
 const sitemapServicesXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${CHARITABLE_FOCUS_AREAS.map(
-  (area) => `  <url>
-    <loc>${baseUrl}${esc(area.href || "/charity-services")}</loc>
+  <url>
+    <loc>${baseUrl}/charity-services</loc>
     <lastmod>${todayIso}</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>${baseUrl}${area.image?.src || "/images/education-skills.webp"}</image:loc>
+    <priority>0.95</priority>
+${CHARITABLE_FOCUS_AREAS.map(
+  (area) => `    <image:image>
+      <image:loc>${baseUrl}${area.image?.src || REPRESENTATIVE_IMAGES.educationSkills.src}</image:loc>
       <image:title>${esc(area.title)}</image:title>
       <image:caption>${esc(area.note)}</image:caption>
-    </image:image>
-  </url>`
+    </image:image>`
 ).join("\n")}
+  </url>
 </urlset>
 `;
 

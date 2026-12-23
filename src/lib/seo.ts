@@ -10,15 +10,18 @@ export function buildPageMetadata(input: {
 }): Metadata {
   const fullTitle =
     input.path === "/"
-      ? `Scavex — ${SITE_META.name} | ${SITE_META.tagline}`
-      : `${input.title} | Scavex — ${SITE_META.name}`;
+      ? "Scavex Foundation | Uplift India Udumalpet Unit"
+      : `${input.title} | Scavex Foundation Uplift India`;
   const canonicalUrl = `${SITE_META.url}${input.path === "/" ? "" : input.path}`;
   const ogImg = input.image?.src || "/images/og-logo-card.jpg";
 
   return {
     title: fullTitle,
     description: input.description,
-    authors: [{ name: SITE_META.name, url: SITE_META.url }],
+    authors: [
+      { name: SITE_META.name, url: SITE_META.url },
+      { name: SITE_META.founder.name, url: SITE_META.founder.url },
+    ],
     publisher: SITE_META.name,
     robots: {
       index: true,
@@ -32,28 +35,20 @@ export function buildPageMetadata(input: {
       },
     },
     keywords: [
-      "Scavex",
       "Scavex Foundation",
+      "Uplift India",
+      "Scavex Uplift Foundation",
       "Scavex Uplift India Foundation",
-      "Scavex Uplift",
-      "Scavex India",
-      "Scavex NGO",
-      "Igniting India Infinitely",
-      "Scavex Udumalpet",
-      "Scavex Tirupur",
-      "Scavex Coimbatore",
-      "Scavex Pollachi",
-      "Scavex Tamil Nadu",
-      "Education and skill development",
-      "Environmental awareness",
-      "Sustainable agriculture",
-      "Women welfare",
-      "Community development",
-      "Healthcare awareness",
-      "Cricket development",
-      "Cultural heritage preservation",
+      "Scavex Foundation Udumalpet",
+      "Scavex Foundation Tirupur",
+      "Scavex Foundation Coimbatore",
+      "Scavex Foundation 642126",
+      "Uplift India Udumalpet",
+      "private community unit Tamil Nadu",
+      "local enterprise mentoring Udumalpet",
+      "state and central scheme paperwork help",
+      "welfare outreach Tamil Nadu",
       "CSR partnerships India",
-      "Charitable foundation India",
       ...(input.keywords || []),
     ],
     alternates: {
@@ -72,8 +67,8 @@ export function buildPageMetadata(input: {
       images: [
         {
           url: `${SITE_META.url}${ogImg}`,
-          width: input.image?.width || 1600,
-          height: input.image?.height || 900,
+          width: input.image?.width || 1200,
+          height: input.image?.height || 630,
           alt: input.image?.alt || `${SITE_META.name} — ${SITE_META.tagline}`,
         },
       ],
@@ -85,8 +80,8 @@ export function buildPageMetadata(input: {
       images: [`${SITE_META.url}${ogImg}`],
     },
     other: {
-      "geo.region": "IN",
-      "geo.placename": "India",
+      "geo.region": "IN-TN",
+      "geo.placename": "Udumalpet, Tirupur, Coimbatore, Tamil Nadu, India",
     },
   };
 }
@@ -97,31 +92,56 @@ export function getOrganizationJsonLd() {
     "@type": "NGO",
     "@id": `${SITE_META.url}/#organization`,
     name: SITE_META.name,
-    alternateName: SITE_META.shortName,
+    alternateName: [
+      "Scavex Foundation",
+      "Uplift India",
+      "Scavex Uplift Foundation",
+      "Scavex Foundation India",
+      "Scavex Uplift",
+    ],
     url: SITE_META.url,
     logo: {
       "@type": "ImageObject",
       url: `${SITE_META.url}/images/scavex-logo.png`,
     },
-    image: `${SITE_META.url}/images/hero-community.webp`,
+    image: `${SITE_META.url}/images/og-logo-card.jpg`,
     description:
-      "Scavex Uplift India Foundation is a charitable, non-profit foundation dedicated to advancing education, social welfare, environmental sustainability, agriculture, healthcare awareness, cultural heritage preservation, and sports development.",
+      "Scavex Uplift India Foundation (Uplift India / Scavex Foundation) is a private, non-government community unit in Erippalayam, Udumalpet (642126), serving Tirupur and Coimbatore with local enterprise mentoring, welfare outreach, and state/central scheme paperwork checklists.",
     slogan: SITE_META.tagline,
-    areaServed: {
-      "@type": "Country",
-      name: "India",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: SITE_META.address.street,
+      addressLocality: SITE_META.address.locality,
+      addressRegion: SITE_META.address.region,
+      postalCode: SITE_META.address.postalCode,
+      addressCountry: SITE_META.address.country,
     },
-    knowsAbout: [
-      "Education and Skill Development",
-      "Environmental Sustainability",
-      "Sustainable Agriculture and Rural Development",
-      "Women Welfare and Entrepreneurship",
-      "Healthcare and Public Wellbeing",
-      "Cultural and Spiritual Heritage Preservation",
-      "Sports, Yoga, and Cricket Development",
-      "Science, Innovation, and Space Awareness",
-      "Corporate Social Responsibility (CSR) Partnerships",
-      "Civic Responsibility and Humanitarian Relief",
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "08:00",
+        closes: "17:00",
+      },
+    ],
+    founder: {
+      "@type": "Person",
+      name: SITE_META.founder.name,
+      url: SITE_META.founder.url,
+      sameAs: [SITE_META.founder.url],
+    },
+    sameAs: [
+      SITE_META.ecosystemLinks.scavex,
+      SITE_META.ecosystemLinks.josiyar,
+      SITE_META.ecosystemLinks.founder,
+    ],
+    areaServed: [
+      { "@type": "City", name: "Udumalpet" },
+      { "@type": "City", name: "Tirupur" },
+      { "@type": "City", name: "Coimbatore" },
+      { "@type": "City", name: "Pollachi" },
+      { "@type": "State", name: "Tamil Nadu" },
+      { "@type": "Country", name: "India" },
     ],
     ...(SITE_META.verifiedEmail ? { email: SITE_META.verifiedEmail } : {}),
     ...(SITE_META.verifiedPhone ? { telephone: SITE_META.verifiedPhone } : {}),
